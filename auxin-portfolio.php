@@ -1,6 +1,6 @@
 <?php
 /**
- * Portfolio for themes with auxin framework
+ * Premium Portfolio for Phlox theme
  *
  * 
  * @package    Auxin
@@ -11,8 +11,8 @@
  *
  * Plugin Name:       Auxin Portfolio
  * Plugin URI:        http://averta.net/phlox/
- * Description:       Showcase your works beautifully in Phlox theme
- * Version:           0.7.0
+ * Description:       Showcase your projects beautifully in Phlox theme
+ * Version:           0.8.0
  * Author:            averta
  * Author URI:        http://averta.net
  * Text Domain:       auxin-portfolio

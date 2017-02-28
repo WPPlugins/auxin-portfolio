@@ -1,4 +1,4 @@
-=== Portfolio for Phlox theme ===
+=== Premium Portfolio Features for Phlox theme ===
 Contributors: averta
 Donate link: http://averta.net/
 License: GPLv3
@@ -6,16 +6,15 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: ajaxload, page-builder, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
 Requires at least: 4.3
 Tested up to: 4.7.2
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
-Showcase your works beautifully in Phlox theme
+Showcase your projects beautifully in Phlox theme
 
 == Description ==
 
 = Overview =
-
 When using a theme with auxin framework (like [Phlox Theme](http://averta.net/phlox/wordpress-theme/ "Phlox Theme")), this plugin adds portfolio and corresponding theme options that makes you able to showcase and present your projects in an elegant way.
 
 
@@ -36,7 +35,7 @@ When using a theme with auxin framework (like [Phlox Theme](http://averta.net/ph
 * [Portfolio](http://averta.net/phlox/demo/portfolio/)
 
 = Compatible Browsers =
-* IE8+
+* IE9+
 * Firefox
 * Safari
 * Opera
@@ -121,12 +120,12 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Changelog ==
 
-= Version 0.7.0 / (24.2.2017) =
+= Version 0.8.0 / (28.2.2017) =
 - Initial release
 
 
 
 == Upgrade Notice ==
 
-= 0.7.0 =
+= 0.8.0 =
 -
