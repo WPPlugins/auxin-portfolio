@@ -55,7 +55,7 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
         // get the shortcode base portfolio page
         $result = auxin_widget_recent_portfolios_grid_callback( $args );
     } else {
-        $result = __('To enable this feature, please install "Auxin Portfolio" plugin.', 'auxin-portfolio' );
+        $result = __('To enable this feature, please install "Auxin Portfolio" plugin.', '' );
     }
 
 // if it is normal portfolio archive loop

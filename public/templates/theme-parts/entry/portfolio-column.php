@@ -54,15 +54,15 @@
                                         <?php $tax_name = 'portfolio-cat';
                                               if( $cat_terms = wp_get_post_terms( $post->ID, $tax_name ) ){
                                                   foreach( $cat_terms as $term ){
-                                                      echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
+                                                      echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.__("View all posts in ", ''). $term->name .'" rel="category" >'. $term->name .'</a>';
                                                   }
                                               }
                                         ?>
                                     </span>
                                     <?php if( ! empty($cat_terms) ){
-                                            edit_post_link(__("Edit", 'auxin-portfolio'), '<i> | </i>', '');
+                                            edit_post_link(__("Edit", ''), '<i> | </i>', '');
                                         } else {
-                                            edit_post_link(__("Edit", 'auxin-portfolio'), '', '');
+                                            edit_post_link(__("Edit", ''), '', '');
                                         } 
                                     ?>
                                 </div>

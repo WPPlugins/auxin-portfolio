@@ -51,8 +51,8 @@ get_header(); ?>
                                 $next_prev_skin = auxin_get_option( 'portfolio_single_next_prev_nav_skin', false );
                             }
                             auxin_single_page_navigation( array(
-                                'prev_text'      => __( 'Previous Portfolio', 'auxin-portfolio' ),
-                                'next_text'      => __( 'Next Portfolio'    , 'auxin-portfolio' ),
+                                'prev_text'      => __( 'Previous Portfolio', '' ),
+                                'next_text'      => __( 'Next Portfolio'    , '' ),
                                 'taxonomy'       => 'portfolio-cat',
                                 'skin'           => $next_prev_skin // minimal, thumb-no-arrow, thumb-arrow, boxed-image
                             ));
@@ -77,7 +77,7 @@ get_header(); ?>
 
                 // get title_label option
                 if( 'default' == $related_title_label = auxin_get_post_meta( $post->ID, '_related_posts_label', 'default' ) ) {
-                    $related_title_label = auxin_get_option( 'portfolio_related_posts_label', __( 'Related Projects', 'auxin-portfolio' ) );
+                    $related_title_label = auxin_get_option( 'portfolio_related_posts_label', __( 'Related Projects', '' ) );
                 }
 
                 // get desktop_cnum option

@@ -14,89 +14,84 @@ function auxpfo_metabox_fields_portfolio_metadata(){
 
     $model            = new Auxin_Metabox_Model();
     $model->id        = 'portfolio-metadata';
-    $model->title     = __('Portfolio Information', 'auxin-portfolio');
+    $model->title     = __('Portfolio Information', '');
     $model->css_class = 'aux-portfolio-metadata-tab';
     $model->fields    = array(
 
         // array(
-        //     'title'         => __('Featured Image', 'auxin-portfolio' ),
+        //     'title'         => __('Featured Image', '' ),
         //     'description'   => __('Specifies the main cover image for this portfolio.'),
         //     'id'            => '_thumbnail_id',
         //     'type'          => 'image',
         //     'default'       => ''
         // ),
         array(
-            'title'         => __('Featured Image (Secondary)', 'auxin-portfolio' ),
+            'title'         => __('Featured Image (Secondary)', '' ),
             'description'   => __('Specifies the secondary cover image for this portfolio.'),
             'id'            => '_thumbnail_id2',
             'type'          => 'image',
             'default'       => ''
         ),
         array(
-            'title'         => __('Hide featured image.', 'auxin-portfolio'),
-            'description'   => __('Enable this option to remove the featured image from single page of this portfolio. Useful when you intent to display images that vary from the featured image.', 'auxin-portfolio'),
+            'title'         => __('Hide featured image.', ''),
+            'description'   => __('Enable this option to remove the featured image from single page of this portfolio. Useful when you intent to display images that vary from the featured image.', ''),
             'id'            => '_no_feature_image_in_single',
             'type'          => 'switch',
             'default'       => '0'
         ),
 
         array(
-            'title'         => __('Overview', 'auxin-portfolio'),
-            'description'   => __('Specifies a short description about the project.', 'auxin-portfolio'),
+            'title'         => __('Overview', ''),
+            'description'   => __('Specifies a short description about the project.', ''),
             'id'            => '_overview',
             'type'          => 'editor',
             'default'       => ''
         ),
 
         array(
-            'title'         => __('Info Layout', 'auxin-portfolio'),
-            'description'   => __('Specifies the alignment of metadata column. (Default: "right" for LTR websites and "left" for RTL ones)', 'auxin-portfolio'),
+            'title'         => __('Info Layout', ''),
+            'description'   => __('Specifies the alignment of metadata column. (Default: "right" for LTR websites and "left" for RTL ones)', ''),
             'id'            => '_side_info_pos',
-            'id_deprecated' => 'page_layout',
             'type'          => 'radio-image',
             'default'       => 'default',
             'choices'       => array(
                 'default'   => array(
-                    'label' => __('Default', 'auxin-portfolio'),
+                    'label' => __('Default', ''),
                     'image' => AUX_URL . 'images/visual-select/default4.svg'
                 ),
                 'right'   => array(
-                    'label' => __('Right', 'auxin-portfolio'),
+                    'label' => __('Right', ''),
                     'image' => AUX_URL . 'images/visual-select/portfolio-single-classic.svg'
                 ),
                 'left'   => array(
-                    'label' => __('Left', 'auxin-portfolio'),
+                    'label' => __('Left', ''),
                     'image' => AUX_URL . 'images/visual-select/portfolio-single-classic-left-algin.svg'
                 ),
-                'top'   => array(
-                    'label' => __('Top', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/portfolio-single-wide.svg'
-                ),
                 'bottom'   => array(
-                    'label' => __('Bottom', 'auxin-portfolio'),
+                    'label' => __('Bottom', ''),
                     'image' => AUX_URL . 'images/visual-select/portfolio-single-wide.svg'
                 )
-            )
+            ),
         ),
 
         // @TODO: we should add this in future
         // array(
-        //     'title'       => __('Content Style', 'auxin-portfolio'),
-        //     'description' => __('You can reduce the width of text lines and increase the readability of context in single portfolio of portfolio (does not affect the width of media).', 'auxin-portfolio'),
+        //     'title'       => __('Content Style', ''),
+        //     'description' => __('You can reduce the width of text lines and increase the readability of context in single portfolio of portfolio (does not affect the width of media).', ''),
         //     'id'          => 'portfolio_single_content_style',
         //     'section'     => 'portfolio-setting-section-single',
         //     'dependency'  => array(),
         //     'choices'     => array(
         //         'default'   => array(
-        //             'label' => __('Default', 'auxin-portfolio'),
+        //             'label' => __('Default', ''),
         //             'image' => AUX_URL . 'images/visual-select/default4.svg'
         //         ),
         //         'simple'  => array(
-        //             'label'  => __( 'Normal' , 'auxin-portfolio'),
+        //             'label'  => __( 'Normal' , ''),
         //             'image' => AUX_URL . 'images/visual-select/content-normal.svg'
         //         ),
         //         'narrow' => array(
-        //             'label'  => __( 'Narrow Content' , 'auxin-portfolio'),
+        //             'label'  => __( 'Narrow Content' , ''),
         //             'image' => AUX_URL . 'images/visual-select/content-less.svg'
         //         )
         //     ),
@@ -107,22 +102,22 @@ function auxpfo_metabox_fields_portfolio_metadata(){
         // ),
 
         array(
-            'title'       => __( 'Display Next & Previous portfolios', 'auxin-portfolio' ),
+            'title'       => __( 'Display Next & Previous portfolios', '' ),
             'description' => __( 'Enable it to display links to next and previous portfolios on single portfolio page.' ),
             'id'          => '_show_next_prev_nav',
             'dependency'  => '',
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
+                'yes'   => __('Yes', ''),
+                'no'   =>  __('No', ''),
             )
         ),
 
         array(
-            'title'       => __('Skin for Next & Previous Links', 'auxin-portfolio'),
-            'description' => __('Specifies the skin for next and previous navigation block.', 'auxin-portfolio'),
+            'title'       => __('Skin for Next & Previous Links', ''),
+            'description' => __('Specifies the skin for next and previous navigation block.', ''),
             'id'          => '_next_prev_nav_skin',
             'dependency'  => array(
                 array(
@@ -133,31 +128,31 @@ function auxpfo_metabox_fields_portfolio_metadata(){
             ),
             'choices'     => array(
                 'default'   => array(
-                    'label' => __('Default', 'auxin-portfolio'),
+                    'label' => __('Default', ''),
                     'image' => AUX_URL . 'images/visual-select/default4.svg'
                 ),
                 'minimal' => array(
-                    'label'     => __('Minimal (default)', 'auxin-portfolio'),
+                    'label'     => __('Minimal (default)', ''),
                     'image' => AUX_URL . 'images/visual-select/post-navigation-1.svg'
                 ),
                 'thumb-arrow' => array(
-                    'label'     => __('Thumbnail with Arrow', 'auxin-portfolio'),
+                    'label'     => __('Thumbnail with Arrow', ''),
                     'image' => AUX_URL . 'images/visual-select/post-navigation-2.svg'
                 ),
                 'thumb-no-arrow' => array(
-                    'label'     => __('Thumbnail without Arrow', 'auxin-portfolio'),
+                    'label'     => __('Thumbnail without Arrow', ''),
                     'image' => AUX_URL . 'images/visual-select/post-navigation-3.svg'
                 ),
                 'boxed-image' => array(
-                    'label'     => __('Navigation with Light Background', 'auxin-portfolio'),
+                    'label'     => __('Navigation with Light Background', ''),
                     'image' => AUX_URL . 'images/visual-select/post-navigation-4.svg'
                 ),
                 'boxed-image-dark' => array(
-                    'label'     => __('Navigation with Dark Background', 'auxin-portfolio'),
+                    'label'     => __('Navigation with Dark Background', ''),
                     'image' => AUX_URL . 'images/visual-select/post-navigation-5.svg'
                 ),
                 'thumb-arrow-sticky' => array(
-                    'label'     => __('Sticky Thumbnail with Arrow', 'auxin-portfolio'),
+                    'label'     => __('Sticky Thumbnail with Arrow', ''),
                     'image' => AUX_URL . 'images/visual-select/post-navigation-6.svg'
                 )
             ),
@@ -167,47 +162,47 @@ function auxpfo_metabox_fields_portfolio_metadata(){
 
 
         array(
-            'title'         => __('Sticky Side Area', 'auxin-portfolio'),
-            'description'   => __('Enable it to stick the side area on page while scrolling.', 'auxin-portfolio'),
+            'title'         => __('Sticky Side Area', ''),
+            'description'   => __('Enable it to stick the side area on page while scrolling.', ''),
             'id'            => '_sticky_sidebar',
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
+                'yes'   => __('Yes', ''),
+                'no'   =>  __('No', ''),
             ),
         ),
 
         array(
-            'title'         => __('Display Single Portfolio Categories', 'auxin-portfolio'),
-            'description'   => __('Specifies whether to display catetory section or not.', 'auxin-portfolio'),
+            'title'         => __('Display Single Portfolio Categories', ''),
+            'description'   => __('Specifies whether to display catetory section or not.', ''),
             'id'            => '_side_info_dicplay_cat',
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
+                'yes'   => __('Yes', ''),
+                'no'   =>  __('No', ''),
             ),
         ),
 
         array(
-            'title'         => __('Display Single Portfolio Tags', 'auxin-portfolio'),
-            'description'   => __('Specifies whether to display tag section or not.', 'auxin-portfolio'),
+            'title'         => __('Display Single Portfolio Tags', ''),
+            'description'   => __('Specifies whether to display tag section or not.', ''),
             'id'            => '_side_info_dicplay_tag',
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
+                'yes'   => __('Yes', ''),
+                'no'   =>  __('No', ''),
             ),
         ),
 
         array(
-            'title'         => __('URL for Launch Button', 'auxin-portfolio'),
-            'description'   => __('Specifies an URL for action button in order to lunch the project\'s webpage. Leave it empty if you don`t need Lunch Project Button.', 'auxin-portfolio'),
+            'title'         => __('Lunch Project Button', ''),
+            'description'   => __('Specifies an URL for action button in order to lunch the project\'s webpage. Leave it empty if you don`t need Lunch Project Button.', ''),
             'id'            => '_lunch_button_url',
             'type'          => 'text',
             'default'       => ''

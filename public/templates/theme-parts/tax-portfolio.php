@@ -57,7 +57,7 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
         // get the shortcode base portfolio taxonomy page
         $result = auxin_widget_recent_portfolios_grid_callback( $args );
     } else {
-        $result = __('To enable this feature, please install "Auxin Portfolio" plugin.', 'auxin-portfolio' );
+        $result = __('To enable this feature, please install "Auxin Portfolio" plugin.', '' );
     }
 
 // if template type is default means land
@@ -76,7 +76,7 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
 if( true === $result ){
 
     while ( have_posts() ) : the_post();
-        auxpfo_get_template_part( 'theme-parts/entry/portfolio', 'land' );
+        include 'theme-parts/entry/portfolio-land.php';
     endwhile; // end of the loop.
 
 // if it is a shortcode base blog page

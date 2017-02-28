@@ -5,8 +5,6 @@ if ( ! defined('ABSPATH') ) {
     die();
 }
 
-//die( "MJ" );
-
 // theme name
 if( ! defined( 'THEME_NAME' ) ){
     $theme_data = wp_get_theme();
@@ -14,7 +12,7 @@ if( ! defined( 'THEME_NAME' ) ){
 }
 
 
-define( 'AUXPFO_VERSION'        , '0.9.0' );
+define( 'AUXPFO_VERSION'        , '0.7.0' );
 
 define( 'AUXPFO_SLUG'           , 'auxin-portfolio' );
 

@@ -14,27 +14,27 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
 
     $model            = new Auxin_Metabox_Model();
     $model->id        = 'portfolio-metadata';
-    $model->title     = __('Related Portfolio', 'auxin-portfolio');
+    $model->title     = __('Related Portfolio', '');
     $model->css_class = 'aux-portfolio-metadata-tab';
     $model->fields    = array(
 
         array(
-            'title'       => __('Display Related Portfolios', 'auxin-portfolio'),
+            'title'       => __('Display Related Portfolios', ''),
             'description' => __( 'Enable it to display related porfolios section on single portfolio page.'),
             'id'          => '_display_related',
             'dependency'  => '',
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
+                'yes'   => __('Yes', ''),
+                'no'   =>  __('No', ''),
             )
         ),
 
         array(
-            'title'         => __('Label of Related Section', 'auxin-portfolio'),
-            'description'   => __('Specifies the label of related items section.', 'auxin-portfolio'),
+            'title'         => __('Label of Related Section', ''),
+            'description'   => __('Specifies the label of related items section.', ''),
             'id'            => '_related_posts_label',
             'dependency'  => array(
                 array(
@@ -48,7 +48,7 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
         ),
 
         array(
-            'title'       => __('Related Items Type', 'auxin-portfolio'),
+            'title'       => __('Related Items Type', ''),
             'description' => __( 'Specifies the appearance type for related portfolio element.'),
             'id'          => '_related_posts_preview_mode',
             'dependency'  => array(
@@ -61,14 +61,14 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
-                'grid'   => __('Grid', 'auxin-portfolio'),
-                'carousel'   =>  __('Carousel', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
+                'grid'   => __('Grid', ''),
+                'carousel'   =>  __('Carousel', ''),
             )
         ),
 
         array(
-            'title'       => __('Number of Columns', 'auxin-portfolio'),
+            'title'       => __('Number of Columns', ''),
             'description' => '',
             'id'          => '_related_posts_column_number',
             'dependency'  => array(
@@ -81,7 +81,7 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
                 '1'   =>  '1',
                 '2'   =>  '2',
                 '3'   =>  '3'
@@ -89,7 +89,7 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
         ),
 
         array(
-            'title'       => __('Align Center', 'auxin-portfolio'),
+            'title'       => __('Align Center', ''),
             'description' => __( 'Enable it to make related portfolios section text center.'),
             'id'          => '_related_posts_align_center',
             'dependency'  => array(
@@ -102,14 +102,14 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
             'type'        => 'select',
             'default'     => 'default',
             'choices'     => array(
-                'default' => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'default' => __('Theme Default', ''),
+                'yes'   => __('Yes', ''),
+                'no'   =>  __('No', ''),
             )
         ),
 
         array(
-            'title'       => __('Full Width Related Section', 'auxin-portfolio'),
+            'title'       => __('Full Width Related Section', ''),
             'description' => __( 'Enable it to make related portfolios section full width.' ),
             'id'          => '_related_posts_full_width',
             'dependency'  => array(
@@ -122,14 +122,14 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
+                'yes'   => __('Yes', ''),
+                'no'   =>  __('No', ''),
             )
         ),
 
         array(
-            'title'       => __('Snap Related Items', 'auxin-portfolio'),
+            'title'       => __('Snap Related Items', ''),
             'description' => __( 'Enable it to remove space between related portfolio items.' ),
             'id'          => '_related_posts_snap_items',
             'dependency'  => array(
@@ -142,14 +142,14 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'default'   => __('Theme Default', ''),
+                'yes'   => __('Yes', ''),
+                'no'   =>  __('No', ''),
             )
         ),
 
         array(
-            'title'       => __('Display Portfolio Categories', 'auxin-portfolio'),
+            'title'       => __('Display Portfolio Categories', ''),
             'description' => __( 'Enable it to display the categories of each portfolio item in related portfolios section.'),
             'id'          => '_related_posts_display_taxonomies',
             'dependency'  => array(
@@ -162,9 +162,9 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
-                    'default'   => __('Theme Default', 'auxin-portfolio'),
-                    'yes'   => __('Yes', 'auxin-portfolio'),
-                    'no'   =>  __('No', 'auxin-portfolio'),
+                    'default'   => __('Theme Default', ''),
+                    'yes'   => __('Yes', ''),
+                    'no'   =>  __('No', ''),
                 )
         )
 
