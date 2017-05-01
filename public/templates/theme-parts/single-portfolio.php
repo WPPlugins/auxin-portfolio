@@ -9,14 +9,4 @@ while ( have_posts() ) : the_post();
 
     auxpfo_get_template_part( 'theme-parts/entry/single', 'portfolio');
 
-
-    // load the corresponding template part
-	if( $media_layout === "classic" ) {
-	//auxpfo_get_template_part( 'theme-parts/entry/single', 'portfolio');
-	} elseif ( in_array( $media_layout, array( 'grid', 'tile', 'masonry', 'land' ) ) ) {
-	//auxpfo_get_template_part( 'theme-parts/entry/single-portfolio', $media_layout );
-	}
-
 endwhile; // end of the loop.
-
-?>

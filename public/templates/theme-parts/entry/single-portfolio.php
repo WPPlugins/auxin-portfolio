@@ -49,7 +49,7 @@
                          <div class="aux-single-portfolio-share">
                              <div class="aux-tooltip-socials aux-tooltip-dark aux-socials aux-icon-left aux-medium">
                                  <span class="aux-icon auxicon-share"></span>
-                                 <span class="aux-text"><?php _e( 'Share', '' ); ?></span>
+                                 <span class="aux-text"><?php _e( 'Share', 'auxin-portfolio' ); ?></span>
                              </div>
                          </div>
                     <?php
@@ -102,7 +102,7 @@
 
                         echo '<dd><span class="entry-tax">';
                         foreach( $cat_terms as $term ){
-                             echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.__("View all posts in ", ''). $term->name .'" rel="category" >'. $term->name .'</a>';
+                             echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
                         }
                         echo '</span></dd>';
                     }
@@ -114,7 +114,7 @@
 
                         echo '<dd><span class="entry-tax">';
                         foreach( $tag_terms as $term ){
-                             echo '<a href="'. get_term_link( $term->slug, $tax_name_tag ) .'" title="'.__("View all posts in ", ''). $term->name .'" rel="category" >'. $term->name .'</a>';
+                             echo '<a href="'. get_term_link( $term->slug, $tax_name_tag ) .'" title="'.__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
                         }
                         echo '</span></dd>';
                     }
@@ -133,7 +133,7 @@
                 ?>
                 <a href="<?php echo $lunch_btn_url; ?>" class="aux-button aux-black aux-medium aux-curve">
                     <span class="aux-overlay"></span>
-                    <span class="aux-text"><?php _e( 'Lunch Project', '' ); ?></span>
+                    <span class="aux-text"><?php _e( 'Lunch Project', 'auxin-portfolio' ); ?></span>
                 </a>
                 <?php }
                 } // End of displaying condition

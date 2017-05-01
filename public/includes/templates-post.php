@@ -181,7 +181,7 @@ function auxpfo_get_portfolio_related_posts( $args = array() ){
 
     // the recent posts args
     $defaults = array(
-        'title'                       => auxin_get_option('portfolio_related_posts_label', __( 'Related Projects', '' ) ),
+        'title'                       => auxin_get_option('portfolio_related_posts_label', __( 'Related Projects', 'auxin-portfolio' ) ),
         'taxonomy_name'               => 'portfolio-cat', // the taxonomy that we intent to display in post info
         'taxonomy'                    => array( 'portfolio-cat', 'portfolio-tag' ),
         'desktop_cnum'                => auxin_get_option('portfolio_related_posts_column_number', 3 ),
@@ -236,9 +236,8 @@ function auxpfo_get_portfolio_related_posts( $args = array() ){
     if( 'default' == $full_width = auxin_get_post_meta( $post->ID, '_related_posts_full_width', 'default' ) ) {
         $full_width = auxin_get_option( 'portfolio_related_posts_full_width', false );
     }
-    $full_width = auxin_is_true( $full_width )? true: false;
 
-    if( $full_width ){
+    if( auxin_is_true( $full_width ) ){
          $defaults['container_start_tag']  = '<div class="container">';
     }
 

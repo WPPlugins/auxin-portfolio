@@ -307,9 +307,9 @@ class AUXPFO {
      * @since    1.0.0
      */
     public function load_plugin_textdomain() {
-        $locale = apply_filters( 'plugin_locale', get_locale(), '' );
-        load_textdomain( '', trailingslashit( WP_LANG_DIR ) . '' . '/' . '' . '-' . $locale . '.mo' );
-        load_plugin_textdomain( '', FALSE, basename( AUXPFO_DIR ) . '/languages/' );
+        $locale = apply_filters( 'plugin_locale', get_locale(), 'auxin-portfolio' );
+        load_textdomain( 'auxin-portfolio', trailingslashit( WP_LANG_DIR ) . 'auxin-portfolio' . '/' . 'auxin-portfolio' . '-' . $locale . '.mo' );
+        load_plugin_textdomain( 'auxin-portfolio', FALSE, basename( AUXPFO_DIR ) . '/languages/' );
     }
 
 }

@@ -17,29 +17,7 @@
  * @param string $name (default: '')
  */
 function auxpfo_get_template_part( $slug, $name = '' ) {
-    $template = '';
-
-    // Look in yourtheme/templates/slug-name.php
-    if ( $name ) {
-        $template = locate_template( array( "templates/{$slug}-{$name}.php", AUXPFO()->template_path() . "{$slug}-{$name}.php" ) );
-    }
-
-    // Get default slug-name.php
-    if ( ! $template && $name && file_exists( AUXPFO()->template_path() . "{$slug}-{$name}.php" ) ) {
-        $template = AUXPFO()->template_path() . "{$slug}-{$name}.php";
-    }
-
-    // If template file doesn't exist, look in yourtheme/templates/slug.php
-    if ( ! $template ) {
-        $template = locate_template( array( "templates/{$slug}.php", AUXPFO()->template_path() . "{$slug}.php" ) );
-    }
-
-    // Allow developers to filter template file from their plugin.
-    $template = apply_filters( 'auxin_portfolio_get_template_part', $template, $slug, $name );
-
-    if ( $template ) {
-        load_template( $template, false );
-    }
+    auxin_get_template_part( $slug, $name, AUXPFO()->template_path() );
 }
 
 

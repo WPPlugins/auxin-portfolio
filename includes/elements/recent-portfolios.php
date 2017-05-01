@@ -17,16 +17,18 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                                     'hide_empty' => true
     ));
 
-    $categories_list = array( '' => __('All Categories', '' ) )  ;
-    foreach ( $categories as $key => $value ) {
-     //   $categories_list[$value->term_id] = $value->name;
-    }
+    $categories_list = array( ' ' => __('All Categories', 'auxin-portfolio' ) )  ;
+    // @TODO: this taxonomy has not registered till here so we need to fix it.
+    // foreach ( $categories as $key => $value ) {
+    //    $categories_list[$value->term_id] = $value->name;
+    // }
+
 
     $master_array['aux_recent_portfolios_grid'] = array(
-        'name'                          => __('[Phlox] Recent Portfolio on Grid, Tile and Masonry', '' ),
+        'name'                          => __('[Phlox] Recent Portfolio on Grid, Tile and Masonry', 'auxin-portfolio' ),
         'auxin_output_callback'         => 'auxin_widget_recent_portfolios_grid_callback',
         'base'                          => 'aux_recent_portfolios_grid',
-        'description'                   => __('It adds recent portfolio items in gird, tile or masonry style.', '' ),
+        'description'                   => __('It adds recent portfolio items in gird, tile or masonry style.', 'auxin-portfolio' ),
         'class'                         => 'aux-widget-recent-portfolios',
         'show_settings_on_create'       => true,
         'weight'                        => 1,
@@ -50,157 +52,167 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
         'as_child'                      => '',
         'params' => array(
             array(
-                'heading'           => __('Title','' ),
-                'description'       => __('Recent items title, leave it empty if you don`t need title.', ''),
+                'heading'           => __('Title', 'auxin-portfolio' ),
+                'description'       => __('Recent items title, leave it empty if you don`t need title.', 'auxin-portfolio'),
                 'param_name'        => 'title',
                 'type'              => 'textfield',
-                'std'               => '',
                 'value'             => '',
                 'holder'            => 'textfield',
                 'class'             => 'title',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
                 'group'             => '' ,
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Categories', ''),
-                'description'       => __('Specifies a category that you want to show portfolio items from it.', '' ),
+                'heading'           => __('Categories', 'auxin-portfolio'),
+                'description'       => __('Specifies a category that you want to show portfolio items from it.', 'auxin-portfolio' ),
                 'param_name'        => 'cat',
-                'type'              => 'dropdown',
+                'type'              => 'aux_select2_multiple',
                 'def_value'         => '',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'class'             => 'cat',
                 'value'             => $categories_list,
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Query',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Number of items to show', ''),
-                'description'       => __('Leave it empty to show all items', ''),
+                'heading'           => __('Number of items to show', 'auxin-portfolio'),
+                'description'       => __('Leave it empty to show all items', 'auxin-portfolio'),
                 'param_name'        => 'num',
                 'type'              => 'textfield',
-                'def_value'         => '',
-                'holder'            => 'textfield',
+                'value'             => '8',
+                'holder'            => '',
                 'class'             => 'num',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Query',
                 'edit_field_class'  => ''
             ),
-
             array(
-                'heading'           => __('Only portfolios',AUXELS_DOMAIN ),
-                'description'       => __('If you intend to display ONLY specific portfolios, you should specify them here. You have to insert the post IDs that are separated by comma (eg. 53,34,87,25).', AUXELS_DOMAIN ),
+                'heading'           => __('Exclude portfolios without media','auxin-portfolio' ),
+                'description'       => '',
+                'param_name'        => 'exclude_without_media',
+                'type'              => 'aux_switch',
+                'value'             => '1',
+                'class'             => '',
+                'admin_label'       => false,
+                'dependency'        => '',
+                'weight'            => '',
+                'group'             => 'Query',
+                'edit_field_class'  => ''
+            ),
+             array(
+                'heading'            => __('Order by', 'auxin-portfolio'),
+                'description'        => '',
+                'param_name'         => 'order_by',
+                'type'               => 'dropdown',
+                'def_value'          => 'date',
+                'holder'             => '',
+                'class'              => 'order_by',
+                'value'              => array (
+                    'date'            => __('Date', 'auxin-portfolio'),
+                    'menu_order date' => __('Menu Order', 'auxin-portfolio'),
+                    'title'           => __('Title', 'auxin-portfolio'),
+                    'ID'              => __('ID', 'auxin-portfolio'),
+                    'rand'            => __('Random', 'auxin-portfolio'),
+                    'comment_count'   => __('Comments', 'auxin-portfolio'),
+                    'modified'        => __('Date Modified', 'auxin-portfolio'),
+                    'author'          => __('Author', 'auxin-portfolio'),
+                    'post__in'        => __('Inserted Post IDs', 'auxin-portfolio')
+                ),
+                'admin_label'       => false,
+                'dependency'        => '',
+                'weight'            => '',
+                'group'             => 'Query',
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Order', 'auxin-portfolio'),
+                'description'       => '',
+                'param_name'        => 'order',
+                'type'              => 'dropdown',
+                'def_value'         => 'DESC',
+                'holder'            => '',
+                'class'             => 'order',
+                'value'             =>array (
+                    'DESC'          => __('Descending', 'auxin-portfolio'),
+                    'ASC'           => __('Ascending', 'auxin-portfolio'),
+                ),
+                'admin_label'       => false,
+                'dependency'        => '',
+                'weight'            => '',
+                'group'             => 'Query',
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Only portfolios','auxin-portfolio' ),
+                'description'       => __('If you intend to display ONLY specific portfolios, you should specify them here. You have to insert the post IDs that are separated by comma (eg. 53,34,87,25).', 'auxin-portfolio' ),
                 'param_name'        => 'only_posts__in',
                 'type'              => 'textfield',
                 'value'             => '',
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Query',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Include portfolios',AUXELS_DOMAIN ),
-                'description'       => __('If you intend to include additional portfolios, you should specify them here. You have to insert the Post IDs that are separated by comma (eg. 53,34,87,25)', AUXELS_DOMAIN ),
+                'heading'           => __('Include portfolios','auxin-portfolio' ),
+                'description'       => __('If you intend to include additional portfolios, you should specify them here. You have to insert the Post IDs that are separated by comma (eg. 53,34,87,25)', 'auxin-portfolio' ),
                 'param_name'        => 'include',
                 'type'              => 'textfield',
                 'value'             => '',
                 'holder'            => 'textfield',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Query',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Exclude posts',AUXELS_DOMAIN ),
-                'description'       => __('If you intend to exclude specific posts from result, you should specify the posts here. You have to insert the Post IDs that are separated by comma (eg. 53,34,87,25)', AUXELS_DOMAIN ),
+                'heading'           => __('Exclude posts','auxin-portfolio' ),
+                'description'       => __('If you intend to exclude specific posts from result, you should specify the posts here. You have to insert the Post IDs that are separated by comma (eg. 53,34,87,25)', 'auxin-portfolio' ),
                 'param_name'        => 'exclude',
                 'type'              => 'textfield',
                 'value'             => '',
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Query',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'            => __('Order by', AUXELS_DOMAIN),
-                'description'        => '',
-                'param_name'         => 'order_by',
-                'type'               => 'dropdown',
-                'def_value'          => 'menu_order date',
-                'holder'             => 'dropdown',
-                'class'              => 'order_by',
-                'value'              => array (
-                    'date'            => __('Date', AUXELS_DOMAIN),
-                    'menu_order date' => __('Menu Order', AUXELS_DOMAIN),
-                    'title'           => __('Title', AUXELS_DOMAIN),
-                    'ID'              => __('ID', AUXELS_DOMAIN),
-                    'rand'            => __('Random', AUXELS_DOMAIN),
-                    'comment_count'   => __('Comments', AUXELS_DOMAIN),
-                    'modified'        => __('Date Modified', AUXELS_DOMAIN),
-                    'author'          => __('Author', AUXELS_DOMAIN),
-                    'post__in'        => __('Inserted Post IDs', AUXELS_DOMAIN)
-                ),
-                'admin_label'       => true,
-                'dependency'        => '',
-                'weight'            => '',
-                'group'             => '' ,
-                'edit_field_class'  => ''
-            ),
-
-            array(
-                'heading'           => __('Order', ''),
-                'description'       => '',
-                'param_name'        => 'order',
-                'type'              => 'dropdown',
-                'def_value'         => 'DESC',
-                'holder'            => 'dropdown',
-                'class'             => 'order',
-                'value'             =>array (
-                    'DESC'          => __('Descending', ''),
-                    'ASC'           => __('Ascending', ''),
-                ),
-                'admin_label'       => true,
-                'dependency'        => '',
-                'weight'            => '',
-                'group'             => '' ,
-                'edit_field_class'  => ''
-            ),
-            array(
-                'heading'           => __('Start offset','' ),
-                'description'       => __('Number of post to displace or pass over.', '' ),
+                'heading'           => __('Start offset','auxin-portfolio' ),
+                'description'       => __('Number of post to displace or pass over.', 'auxin-portfolio' ),
                 'param_name'        => 'offset',
                 'type'              => 'textfield',
                 'value'             => '',
                 'holder'            => 'textfield',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Query',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Layout', ''),
-                'description'       => __('Different layout types of appearing items.', ''),
+                'heading'           => __('Layout', 'auxin-portfolio'),
+                'description'       => __('Different layout types of appearing items.', 'auxin-portfolio'),
                 'param_name'        => 'layout',
                 'type'              => 'aux_visual_select',
                 'def_value'         => 'grid',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'class'             => 'num',
                 'value'             => array(
                     'grid'          => 'Grid',
@@ -209,40 +221,39 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 ),
                 'choices'           => array (
                     'grid'          => array(
-                            'label' => __('Grid', ''),
+                            'label' => __('Grid', 'auxin-portfolio'),
                             'image' => AUX_URL . 'images/visual-select/portfolio-grid.svg'
                     ),
                     'masonry'       => array(
-                            'label' => __('Masonry', ''),
+                            'label' => __('Masonry', 'auxin-portfolio'),
                             'image' => AUX_URL . 'images/visual-select/portfolio-masonry.svg'
                     ),
                     'tiles'         => array(
-                            'label' => __('Tiles', ''),
+                            'label' => __('Tiles', 'auxin-portfolio'),
                             'image' => AUX_URL . 'images/visual-select/blog-layout-11.svg'
                     )
                 ),
-
                 'admin_label'       => true,
                 'dependency'        => '',
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => '',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Image aspect ratio', ''),
+                'heading'           => __('Image aspect ratio', 'auxin-portfolio'),
                 'description'       => '',
                 'param_name'        => 'image_aspect_ratio',
                 'type'              => 'dropdown',
                 'def_value'         => '0.75',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'class'             => 'order',
                 'value'             => array (
-                    '0.75'          => __('Horizontal 4:3' , ''),
-                    '0.56'          => __('Horizontal 16:9', ''),
-                    '1.00'          => __('Square 1:1'     , ''),
-                    '1.33'          => __('Vertical 3:4'   , '')
+                    '0.75'          => __('Horizontal 4:3' , 'auxin-portfolio'),
+                    '0.56'          => __('Horizontal 16:9', 'auxin-portfolio'),
+                    '1.00'          => __('Square 1:1'     , 'auxin-portfolio'),
+                    '1.33'          => __('Vertical 3:4'   , 'auxin-portfolio')
                 ),
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'layout',
                     'value'         => array( 'grid' )
@@ -252,26 +263,12 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Exclude portfolios without media',AUXELS_DOMAIN ),
-                'description'       => '',
-                'param_name'        => 'exclude_without_media',
-                'type'              => 'aux_switch',
-                'value'             => '1',
-                'class'             => '',
-                'admin_label'       => true,
-                'dependency'        => '',
-                'weight'            => '',
-                'group'             => '' ,
-                'edit_field_class'  => ''
-            ),
-
-            array(
-                'heading'           => __('Portfolio hover type','' ),
+                'heading'           => __('Portfolio hover type','auxin-portfolio' ),
                 'description'       => '',
                 'param_name'        => 'item_style',
                 'type'              => 'dropdown',
                 'def_value'         => 'classic',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'layout',
@@ -280,22 +277,22 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'edit_field_class'  => '',
                 'value'             => array(
-                    'classic'                => __('Classic', '' ),
-                    'classic-lightbox'       => __('Classic with lightbox style 1', '' ),
-                    'classic-lightbox-boxed' => __('Classic with lightbox style 2', '' ),
-                    'overlay'                => __('Overlay title style 1', '' ),
-                    'overlay-boxed'          => __('Overlay title style 2', '' ),
-                    'overlay-lightbox'       => __('Overlay title with lightbox style 1', '' ),
-                    'overlay-lightbox-boxed' => __('Overlay title with lightbox style 2', '' ),
+                    'classic'                => __('Classic', 'auxin-portfolio' ),
+                    'classic-lightbox'       => __('Classic with lightbox style 1', 'auxin-portfolio' ),
+                    'classic-lightbox-boxed' => __('Classic with lightbox style 2', 'auxin-portfolio' ),
+                    'overlay'                => __('Overlay title style 1', 'auxin-portfolio' ),
+                    'overlay-boxed'          => __('Overlay title style 2', 'auxin-portfolio' ),
+                    'overlay-lightbox'       => __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
+                    'overlay-lightbox-boxed' => __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
                 )
             ),
             array(
-                'heading'           => __('Portfolio item type','' ),
+                'heading'           => __('Portfolio tiles hover type','auxin-portfolio' ),
                 'description'       => '',
                 'param_name'        => 'tiles_item_style',
                 'type'              => 'dropdown',
                 'def_value'         => 'overlay',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'layout',
@@ -304,85 +301,85 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'edit_field_class'  => '',
                 'value'             => array(
-                    'overlay'                => __('Overlay title style 1', '' ),
-                    'overlay-boxed'          =>  __('Overlay title style 2', '' ),
-                    'overlay-lightbox'       =>  __('Overlay title with lightbox style 1', '' ),
-                    'overlay-lightbox-boxed' =>  __('Overlay title with lightbox style 2', '' ),
+                    'overlay'                => __('Overlay title style 1', 'auxin-portfolio' ),
+                    'overlay-boxed'          =>  __('Overlay title style 2', 'auxin-portfolio' ),
+                    'overlay-lightbox'       =>  __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
+                    'overlay-lightbox-boxed' =>  __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
                 )
             ),
             array(
-                'heading'           => __('Insert portfolio title','' ),
+                'heading'           => __('Insert portfolio title','auxin-portfolio' ),
                 'description'       => '',
                 'param_name'        => 'show_title',
                 'type'              => 'aux_switch',
                 'value'             => '1',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => '',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Insert portfolio meta','' ),
+                'heading'           => __('Insert portfolio meta','auxin-portfolio' ),
                 'description'       => '',
                 'param_name'        => 'show_info',
                 'type'              => 'aux_switch',
                 'value'             => '1',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => '',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Show filters','' ),
+                'heading'           => __('Show filters','auxin-portfolio' ),
                 'description'       => '',
                 'param_name'        => 'show_filters',
                 'type'              => 'aux_switch',
                 'value'             => '1',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Filter',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Filter by', ''),
-                'description'       => __('Filter by categories or tags', '' ),
+                'heading'           => __('Filter by', 'auxin-portfolio'),
+                'description'       => __('Filter by categories or tags', 'auxin-portfolio' ),
                 'param_name'        => 'filter_by',
                 'type'              => 'dropdown',
                 'def_value'         => 'portfolio-cat',
                 'holder'            => 'dropdown',
                 'value'             =>array (
-                    'portfolio-cat' => __('Categories', ''),
-                    'portfolio-tag' => __('Tags', '')
+                    'portfolio-cat' => __('Categories', 'auxin-portfolio'),
+                    'portfolio-tag' => __('Tags', 'auxin-portfolio')
                 ),
                 'dependency'        => array(
                     'element'       => 'show_filters',
                     'value'         => '1'
                 ),
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Filter',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Filter Control Alignment', ''),
+                'heading'           => __('Filter Control Alignment', 'auxin-portfolio'),
                 'param_name'        => 'filter_align',
                 'type'              => 'aux_visual_select',
                 'def_value'         => 'aux-center',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'choices'           => array(
                     'aux-left'      => array(
-                        'label'     => __('Left' , ''),
+                        'label'     => __('Left' , 'auxin-portfolio'),
                         'image'     => AUX_URL . 'images/visual-select/filter-left.svg'
                     ),
                     'aux-center'    => array(
-                        'label'     => __('Center' , ''),
+                        'label'     => __('Center' , 'auxin-portfolio'),
                         'image'     => AUX_URL . 'images/visual-select/filter-mid.svg'
                     ),
                     'aux-right'     => array(
-                        'label'     => __('Right' , ''),
+                        'label'     => __('Right' , 'auxin-portfolio'),
                         'image'     => AUX_URL . 'images/visual-select/filter-right.svg'
                     )
                 ),
@@ -391,74 +388,71 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                     'value'         => '1'
                 ),
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => 'Filter',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Filter button style', ''),
-                'description'       => __('Style of filter buttons.', '' ),
+                'heading'           => __('Filter button style', 'auxin-portfolio'),
+                'description'       => __('Style of filter buttons.', 'auxin-portfolio' ),
                 'param_name'        => 'filter_style',
                 'type'              => 'dropdown',
                 'def_value'         => 'aux-slideup',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'dependency'        => array(
                     'element'       => 'show_filters',
                     'value'         => '1'
                 ),
                 'weight'            => '',
-                'group'             => '',
+                'group'             => 'Filter',
                 'edit_field_class'  => '',
                 'value'             => array (
-                    'aux-slideup'   => __('Slide up', ''),
-                    'aux-fill'      => __('Fill', ''),
-                    'aux-cube'      => __('Cube', ''),
-                    'aux-underline' => __('Underline', ''),
-                    'aux-overlay'   => __('Float frame', ''),
-                    'aux-borderd'   => __('Borderd', ''),
-                    'aux-overlay aux-underline-anim'    => __('Float underline', '')
+                    'aux-slideup'   => __('Slide up', 'auxin-portfolio'),
+                    'aux-fill'      => __('Fill', 'auxin-portfolio'),
+                    'aux-cube'      => __('Cube', 'auxin-portfolio'),
+                    'aux-underline' => __('Underline', 'auxin-portfolio'),
+                    'aux-overlay'   => __('Float frame', 'auxin-portfolio'),
+                    'aux-borderd'   => __('Borderd', 'auxin-portfolio'),
+                    'aux-overlay aux-underline-anim'    => __('Float underline', 'auxin-portfolio')
                 )
             ),
-
-
             array(
-                'heading'           => __('Display like button','' ),
-                'description'       => sprintf(__('Enable it to display %s like button%s on gride template blog. Please note WP Ulike plugin needs to be activaited to use this option.', ''), '<strong>', '</strong>'),
+                'heading'           => __('Display like button','auxin-portfolio' ),
+                'description'       => sprintf(__('Enable it to display %s like button%s on gride template blog. Please note WP Ulike plugin needs to be activaited to use this option.', 'auxin-portfolio'), '<strong>', '</strong>'),
                 'param_name'        => 'display_like',
                 'type'              => 'aux_switch',
                 'value'             => '1',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'class'             => 'display_like',
-                'admin_label'       => 1,
+                'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'item_style',
                     'value'         => array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' )
                 ),
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => '',
                 'edit_field_class'  => ''
             ),
-
             array(
-                'heading'           => __('Deeplink','' ),
-                'description'       => __('Enables the deeplink feature, it updates URL based on page and filter status.', '' ),
+                'heading'           => __('Deeplink','auxin-portfolio' ),
+                'description'       => __('Enables the deeplink feature, it updates URL based on page and filter status.', 'auxin-portfolio' ),
                 'param_name'        => 'deeplink',
                 'type'              => 'aux_switch',
                 'value'             => '0',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => '',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Deeplink slug', '' ),
-                'description'       => __('Specifies the deeplink slug value in address bar.', '' ),
+                'heading'           => __('Deeplink slug', 'auxin-portfolio' ),
+                'description'       => __('Specifies the deeplink slug value in address bar.', 'auxin-portfolio' ),
                 'param_name'        => 'deeplink_slug',
                 'type'              => 'textfield',
                 'value'             => uniqid('portfolio-'),
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'deeplink',
                     'value'         => '1'
@@ -468,123 +462,123 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Paginate','' ),
-                'description'       => __('Paginates the portfolio items', '' ),
+                'heading'           => __('Paginate','auxin-portfolio' ),
+                'description'       => __('Paginates the portfolio items', 'auxin-portfolio' ),
                 'param_name'        => 'paginate',
                 'type'              => 'aux_switch',
                 'value'             => '1',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => '',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Items number perpage', '' ),
+                'heading'           => __('Items number perpage', 'auxin-portfolio' ),
                 'param_name'        => 'perpage',
                 'type'              => 'textfield',
                 'value'             => '10',
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'paginate',
                     'value'         => '1'
                 ),
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => '',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Space', '' ),
-                'description'       => __('Specifies space between items in pixels.', '' ),
+                'heading'           => __('Space', 'auxin-portfolio' ),
+                'description'       => __('Specifies space between items in pixels.', 'auxin-portfolio' ),
                 'param_name'        => 'space',
                 'type'              => 'textfield',
                 'value'             => '30',
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => '',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'layout',
                     'value'         => array( 'grid', 'masonry' )
                 ),
                 'weight'            => '',
-                'group'             => '' ,
+                'group'             => '',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Number of columns', ''),
+                'heading'           => __('Number of columns', 'auxin-portfolio'),
                 'description'       => '',
                 'param_name'        => 'desktop_cnum',
                 'type'              => 'dropdown',
                 'def_value'         => '4',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'class'             => 'num',
                 'value'             => array(
                     '1'  => '1' , '2' => '2'  , '3' => '3' ,
                     '4'  => '4' , '5' => '5'  , '6' => '6'
                 ),
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'layout',
                     'value'         => array( 'grid', 'masonry' )
                 ),
                 'weight'            => '',
-                'group'             => 'Layout' ,
+                'group'             => 'Layout',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Number of columns in tablet size', ''),
+                'heading'           => __('Number of columns in tablet size', 'auxin-portfolio'),
                 'description'       => '',
                 'param_name'        => 'tablet_cnum',
                 'type'              => 'dropdown',
                 'def_value'         => 'inherit',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'class'             => 'num',
                 'value'             => array(
                     'inherit'       => 'Inherited from larger',
                     '1'  => '1', '2' => '2', '3' => '3',
                     '4'  => '4', '5' => '5', '6' => '6'
                 ),
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'layout',
                     'value'         => array( 'grid', 'masonry' )
                 ),
                 'weight'            => '',
-                'group'             => 'Layout' ,
+                'group'             => 'Layout',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Number of columns in phone size', ''),
+                'heading'           => __('Number of columns in phone size', 'auxin-portfolio'),
                 'description'       => '',
                 'param_name'        => 'phone_cnum',
                 'type'              => 'dropdown',
                 'def_value'         => 'inherit',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'class'             => 'num',
                 'value'             => array(
                     '1' => '1' , '2' => '2', '3' => '3'
                 ),
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => array(
                     'element'       => 'layout',
                     'value'         => array( 'grid', 'masonry' )
                 ),
                 'weight'            => '',
-                'group'             => 'Layout' ,
+                'group'             => 'Layout',
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Extra class name','' ),
-                'description'       => __('If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.', '' ),
+                'heading'           => __('Extra class name','auxin-portfolio' ),
+                'description'       => __('If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.', 'auxin-portfolio' ),
                 'param_name'        => 'extra_classes',
                 'type'              => 'textfield',
                 'value'             => '',
                 'def_value'         => '',
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => 'extra_classes',
-                'admin_label'       => true,
+                'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
                 'group'             => '',
@@ -614,19 +608,19 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     // Defining default attributes
     $default_atts = array(
         'title'                       => '', // header title
-        'cat'                         => '',
-        'num'                         => '', // max generated entry
+        'cat'                         => ' ',
+        'num'                         => '8', // max generated entry
         'only_posts__in'              => '', // display only these post IDs. array or string comma separated
         'include'                     => '', // include these post IDs in result too. array or string comma separated
         'exclude'                     => '', // exclude these post IDs from result. array or string comma separated
         'posts_per_page'              => -1,
         'offset'                      => '',
         'paged'                       => '',
-        'order_by'                    => 'menu_order date',
-        'order'                       => 'desc',
+        'order_by'                    => 'date',
+        'order'                       => 'DESC',
         'exclude_without_media'       => 0,
-        'display_like'                => true,
-        'deeplink'                    => false,
+        'display_like'                => 1,
+        'deeplink'                    => 0,
         'deeplink_slug'               => uniqid('portfolio-'),
         'show_filters'                => 1,
         'filter_by'                   => 'portfolio-cat',
@@ -721,43 +715,43 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             $frame_effect_classes = 'aux-frame-darken aux-frame-zoom';
             $hover_classes = 'aux-hover-active aux-hover-twoway';
             $show_lightbox = true;
-            $tamplate_file = 'portfolio-column.php';
+            $tamplate_file = 'column';
             break;
         case 'classic-lightbox-boxed':
             $frame_effect_classes = 'aux-frame-boxed-darken aux-frame-zoom';
             $hover_classes = 'aux-hover-active aux-hover-twoway';
             $show_lightbox = true;
-            $tamplate_file = 'portfolio-column.php';
+            $tamplate_file = 'column';
             break;
         case 'overlay':
             $frame_effect_classes = 'aux-frame-darken aux-frame-zoom';
             $hover_classes = 'aux-hover-active';
             $show_lightbox = false;
-            $tamplate_file = 'portfolio-column-overlay.php';
+            $tamplate_file = 'column-overlay';
             break;
         case 'overlay-boxed':
             $frame_effect_classes = 'aux-frame-boxed-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
             $hover_classes = 'aux-hover-active';
             $show_lightbox = false;
-            $tamplate_file = 'portfolio-column-overlay.php';
+            $tamplate_file = 'column-overlay';
             break;
         case 'overlay-lightbox':
             $frame_effect_classes = 'aux-frame-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
             $hover_classes = 'aux-hover-active aux-hover-twoway';
             $show_lightbox = true;
-            $tamplate_file = 'portfolio-column-overlay.php';
+            $tamplate_file = 'column-overlay';
             break;
         case 'overlay-lightbox-boxed':
             $frame_effect_classes = 'aux-frame-boxed-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
             $hover_classes = 'aux-hover-active aux-hover-twoway';
             $show_lightbox = true;
-            $tamplate_file = 'portfolio-column-overlay.php';
+            $tamplate_file = 'column-overlay';
             break;
         default:
             $frame_effect_classes = '';
             $hover_classes = '';
             $show_lightbox = false;
-            $tamplate_file = 'portfolio-column.php';
+            $tamplate_file = 'portfolio-column';
     }
 
         // generate columns class
@@ -801,7 +795,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
             if ( $terms ) {
                 ?><div class="aux-filters <?php echo $filter_style . ' ' . $filter_align; ?> aux-togglable aux-isotope-filters" data-isotope="<?php echo $isotope_id; ?>"><div class="aux-select-overlay"></div><ul><?php
-                echo '<li data-filter="all"><a href="#"><span data-select="'.__('all', '').'">'.__('all', '').'</span></a></li>';
+                echo '<li data-filter="all"><a href="#"><span data-select="'.__('all', 'auxin-portfolio').'">'.__('all', 'auxin-portfolio').'</span></a></li>';
                 foreach ( $terms as $term ) {
                     echo '<li data-filter="iso-filter-'.$term->name.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
                 }
@@ -894,26 +888,25 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                 }
             }
 
-            // lightbox attributes
+            // Lightbox attributes
             if ( $show_lightbox ) {
                 $attach_id = get_post_thumbnail_id($post->ID);
-                $image_primary_meta     = wp_get_attachment_metadata( $attach_id );
+                $image_primary_meta = wp_get_attachment_metadata( $attach_id );
                 $lightbox_attrs = 'data-original-width="' . $image_primary_meta['width'] . '" data-original-height="' . $image_primary_meta['height'] . '" ' .
                                   'data-caption="' . auxin_attachment_caption( $attach_id ) . '"';
             }
 
             if ( $paginate && $post_counter > $perpage ) {
-                ?> <div class="aux-iso-item aux-iso-hidden aux-loading <?php echo $item_classes; ?>"> <?php
+                ?><div class="aux-iso-item aux-iso-hidden aux-loading <?php echo $item_classes; ?>"><?php
             } else {
-                ?> <div class="aux-iso-item aux-loading <?php echo $item_classes; ?>"> <?php
+                ?><div class="aux-iso-item aux-loading <?php echo $item_classes; ?>"><?php
             }
-             include( AUXPFO_DIR . '/public/templates/theme-parts/entry/' . $tamplate_file );
-            ?> </div> <?php
+            include auxin_get_template_file( 'theme-parts/entry/portfolio', $tamplate_file, AUXPFO()->template_path() );
+            ?></div><?php
         }
-
-        ?>
+    ?>
         </div>
-        <?php
+    <?php
     }
 
     if( $reset_query ){
