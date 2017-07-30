@@ -12,17 +12,6 @@
 
 function auxin_get_recent_portfolios_master_array( $master_array ) {
 
-    $categories = get_terms( array( 'taxonomy'   => 'portfolio-cat',
-                                    'orderby'    => 'count',
-                                    'hide_empty' => true
-    ));
-
-    $categories_list = array( ' ' => __('All Categories', 'auxin-portfolio' ) )  ;
-    // @TODO: this taxonomy has not registered till here so we need to fix it.
-    // foreach ( $categories as $key => $value ) {
-    //    $categories_list[$value->term_id] = $value->name;
-    // }
-
 
     $master_array['aux_recent_portfolios_grid'] = array(
         'name'                          => __('[Phlox] Recent Portfolio on Grid, Tile and Masonry', 'auxin-portfolio' ),
@@ -69,11 +58,12 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'heading'           => __('Categories', 'auxin-portfolio'),
                 'description'       => __('Specifies a category that you want to show portfolio items from it.', 'auxin-portfolio' ),
                 'param_name'        => 'cat',
-                'type'              => 'aux_select2_multiple',
-                'def_value'         => '',
+                'type'              => 'aux_taxonomy',
+                'taxonomy'          => 'portfolio-cat',
+                'def_value'         => ' ',
                 'holder'            => '',
                 'class'             => 'cat',
-                'value'             => $categories_list,
+                'value'             => ' ', // should use the taxonomy name
                 'admin_label'       => false,
                 'dependency'        => '',
                 'weight'            => '',
@@ -222,15 +212,15 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'choices'           => array (
                     'grid'          => array(
                             'label' => __('Grid', 'auxin-portfolio'),
-                            'image' => AUX_URL . 'images/visual-select/portfolio-grid.svg'
+                            'image' => AUXIN_URL . 'images/visual-select/portfolio-grid.svg'
                     ),
                     'masonry'       => array(
                             'label' => __('Masonry', 'auxin-portfolio'),
-                            'image' => AUX_URL . 'images/visual-select/portfolio-masonry.svg'
+                            'image' => AUXIN_URL . 'images/visual-select/portfolio-masonry.svg'
                     ),
                     'tiles'         => array(
                             'label' => __('Tiles', 'auxin-portfolio'),
-                            'image' => AUX_URL . 'images/visual-select/blog-layout-11.svg'
+                            'image' => AUXIN_URL . 'images/visual-select/blog-layout-11.svg'
                     )
                 ),
                 'admin_label'       => true,
@@ -372,15 +362,15 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'choices'           => array(
                     'aux-left'      => array(
                         'label'     => __('Left' , 'auxin-portfolio'),
-                        'image'     => AUX_URL . 'images/visual-select/filter-left.svg'
+                        'image'     => AUXIN_URL . 'images/visual-select/filter-left.svg'
                     ),
                     'aux-center'    => array(
                         'label'     => __('Center' , 'auxin-portfolio'),
-                        'image'     => AUX_URL . 'images/visual-select/filter-mid.svg'
+                        'image'     => AUXIN_URL . 'images/visual-select/filter-mid.svg'
                     ),
                     'aux-right'     => array(
                         'label'     => __('Right' , 'auxin-portfolio'),
-                        'image'     => AUX_URL . 'images/visual-select/filter-right.svg'
+                        'image'     => AUXIN_URL . 'images/visual-select/filter-right.svg'
                     )
                 ),
                 'dependency'        => array(
@@ -652,6 +642,25 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
     ob_start();
 
+
+    if( gettype( $cat ) === "string" ) {
+        if( empty( $cat ) || $cat == " " ) {
+         $tax_args = "";
+        } else {
+            $cat = explode( ",", $cat);
+        }
+    }
+
+    if(!empty($tax_args)) {
+        $tax_args = array(
+            array(
+                'taxonomy' => 'portfolio-cat',
+                'field'    => 'term_id',
+                'terms'    => $cat
+            )
+        );
+    }
+
     global $wp_query;
 
     if( ! $use_wp_query ) {
@@ -662,7 +671,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             'order'                 => $order,
             'offset'                => $offset,
             'paged'                 => $paged,
-            'cat'                   => $cat,
+            'tax_query'             => $tax_args,
             'post_status'           => 'publish',
             'posts_per_page'        => $posts_per_page,
             'ignore_sticky_posts'   => 1,
@@ -793,11 +802,23 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                 )
             );
 
+
             if ( $terms ) {
                 ?><div class="aux-filters <?php echo $filter_style . ' ' . $filter_align; ?> aux-togglable aux-isotope-filters" data-isotope="<?php echo $isotope_id; ?>"><div class="aux-select-overlay"></div><ul><?php
                 echo '<li data-filter="all"><a href="#"><span data-select="'.__('all', 'auxin-portfolio').'">'.__('all', 'auxin-portfolio').'</span></a></li>';
                 foreach ( $terms as $term ) {
-                    echo '<li data-filter="iso-filter-'.$term->name.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
+                    if( $filter_by === "portfolio-cat" ) {
+
+                        if( (! is_array($cat) ) && !( empty($cat) || $cat == " " ) ) {
+                            $cat = array($cat);
+                        }
+
+                        if ( ( empty($cat) || $cat == " " ) || in_array($term->term_id, $cat) ) {
+                            echo '<li data-filter="iso-filter-'.$term->name.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
+                        }
+                    } else {
+                         echo '<li data-filter="iso-filter-'.$term->name.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
+                    }
                 }
                 ?></ul></div><?php
             }

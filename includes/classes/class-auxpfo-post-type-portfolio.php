@@ -14,8 +14,6 @@
 if ( ! defined('ABSPATH') )  exit;
 
 
-include AUXPFO_INC_DIR   . '/classes/class-auxin-post-type-base.php';
-
 
 /**
  * Register Portfolio post type and taxonomies

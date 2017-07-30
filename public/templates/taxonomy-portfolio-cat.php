@@ -14,7 +14,7 @@ get_header();?>
 
     <main id="main" <?php auxin_content_main_class(); ?> >
         <div class="aux-wrapper">
-            <div class="container aux-fold clearfix">
+            <div class="aux-container aux-fold clearfix">
 
                 <div id="primary" class="aux-primary">
                     <div class="content" role="main" data-target="archive">

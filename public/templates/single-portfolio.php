@@ -16,7 +16,7 @@ get_header(); ?>
 
     <main id="main" <?php auxin_content_main_class(); ?> >
         <div class="aux-wrapper">
-            <div class="container aux-fold">
+            <div class="aux-container aux-fold">
 
                 <div id="primary" class="aux-primary" >
                     <div class="content" role="main"  >
@@ -45,7 +45,7 @@ get_header(); ?>
                             $display_next_pre = auxin_get_option( 'show_portfolio_single_next_prev_nav', false );
                         }
                         $display_next_pre = auxin_is_true( $display_next_pre )? true: false;
-                           
+
                         if( $display_next_pre ) {
                             if( 'default' == $next_prev_skin = auxin_get_post_meta( $post->ID, '_next_prev_nav_skin', 'default' ) ){
                                 $next_prev_skin = auxin_get_option( 'portfolio_single_next_prev_nav_skin', false );
@@ -67,7 +67,7 @@ get_header(); ?>
 
             </div><!-- end container -->
 
-        <?php 
+        <?php
             // get display_related option
             if( 'default' == $display_related = auxin_get_post_meta( $post->ID, '_display_related', 'default' ) ) {
                 $display_related = auxin_get_option( 'show_portfolio_related_posts', true );
@@ -101,8 +101,8 @@ get_header(); ?>
                     $display_categories = auxin_get_option( 'portfolio_related_posts_display_taxonomies', true );
                 }
                 $display_categories = auxin_is_true( $display_categories )? true: false;
-               
-              
+
+
                 // set arguments
                 $defaults = array(
                     'title'                       => $related_title_label,
@@ -111,7 +111,7 @@ get_header(); ?>
                     'extra_classes'               => ( $extra_classes ) ? 'aux-text-align-center': '',
                     'display_categories'          => $display_categories
                 );
-                echo auxpfo_get_portfolio_related_posts( $defaults ); 
+                echo auxpfo_get_portfolio_related_posts( $defaults );
             }
         ?>
         </div><!-- end wrapper -->

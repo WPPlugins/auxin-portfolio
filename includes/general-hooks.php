@@ -34,7 +34,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     // Portfolio section ==================================================================
 
     $sections[] = array(
-        'id'          => 'portfolio-setting-section',
+        'id'          => 'portfolio-section',
         'parent'      => '', // section parent's id
         'title'       => __( 'Portfolio', 'auxin-portfolio'),
         'description' => __( 'Portfolio Setting', 'auxin-portfolio'),
@@ -44,8 +44,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     // Sub section - Portfolio Single Page -------------------------------
 
     $sections[] = array(
-        'id'          => 'portfolio-setting-section-single',
-        'parent'      => 'portfolio-setting-section', // section parent's id
+        'id'          => 'portfolio-section-single',
+        'parent'      => 'portfolio-section', // section parent's id
         'title'       => __( 'Single Portfolio', 'auxin-portfolio'),
         'description' => __( 'Single Portfolio Setting', 'auxin-portfolio')
     );
@@ -55,20 +55,20 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Single Portfolio Style', 'auxin-portfolio'),
         'description' => __('Specifies position of sidebar on single portfolio.', 'auxin-portfolio'),
         'id'          => 'portfolio_single_side_pos',
-        'section'     => 'portfolio-setting-section-single',
+        'section'     => 'portfolio-section-single',
         'dependency'  => array(),
         'choices'     => array(
             'right'   => array(
                 'label'     => __('Right', 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/portfolio-single-classic.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/portfolio-single-classic.svg'
             ),
             'left'    => array(
                 'label'     => __('Left', 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/portfolio-single-classic-left-algin.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/portfolio-single-classic-left-algin.svg'
             ),
             'bottom'  => array(
                 'label'     => __('Bottom', 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/portfolio-single-wide.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
             )
         ),
         'default'     => 'right',
@@ -80,7 +80,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Sticky Side Area', 'auxin-portfolio'),
         'description' => __( 'Enable it to stick the side area on page while scrolling..'),
         'id'          => 'portfolio_single_stcky_sidebar',
-        'section'     => 'portfolio-setting-section-single',
+        'section'     => 'portfolio-section-single',
         'dependency'  => array(
             array(
                  'id'      => 'portfolio_single_side_pos',
@@ -97,7 +97,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Single portfolio Sidebar Position', 'auxin-portfolio'),
         'description' => __('Specifies position of sidebar on single portfolio.', 'auxin-portfolio'),
         'id'          => 'portfolio_single_sidebar_position',
-        'section'     => 'portfolio-setting-section-single',
+        'section'     => 'portfolio-section-single',
         'dependency'  => array(),
         'post_js'     => '$(".single-portfolio main.aux-single").alterClass( "*-sidebar", to );',
         'choices'     => array(
@@ -138,7 +138,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Single portfolio Sidebar Style', 'auxin-portfolio'),
         'description' => 'Specifies style of sidebar on single portfolio.',
         'id'          => 'portfolio_single_sidebar_decoration',
-        'section'     => 'portfolio-setting-section-single',
+        'section'     => 'portfolio-section-single',
         'dependency'  => array(
             array(
                  'id'      => 'portfolio_single_sidebar_position',
@@ -151,15 +151,15 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'choices'     => array(
             'simple'        => array(
                 'label'     => __( 'Simple' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/sidebar-style-1.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-1.svg'
             ),
             'border'        => array(
                 'label'     => __( 'Bordered Sidebar' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/sidebar-style-2.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-2.svg'
             ),
             'overlap'       => array(
                 'label'     => __( 'Overlap Background' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/sidebar-style-3.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-3.svg'
             )
         ),
         'type'       => 'radio-image',
@@ -171,16 +171,16 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     //     'title'       => __('Content Style', 'auxin-portfolio'),
     //     'description' => __('You can reduce the width of text lines and increase the readability of context in single portfolio of portfolio (does not affect the width of media).', 'auxin-portfolio'),
     //     'id'          => 'portfolio_single_content_style',
-    //     'section'     => 'portfolio-setting-section-single',
+    //     'section'     => 'portfolio-section-single',
     //     'dependency'  => array(),
     //     'choices'     => array(
     //         'simple'  => array(
     //             'label'  => __( 'Default' , 'auxin-portfolio'),
-    //             'image' => AUX_URL . 'images/visual-select/content-normal.svg'
+    //             'image' => AUXIN_URL . 'images/visual-select/content-normal.svg'
     //         ),
     //         'narrow' => array(
     //             'label'  => __( 'Narrow Content' , 'auxin-portfolio'),
-    //             'image' => AUX_URL . 'images/visual-select/content-less.svg'
+    //             'image' => AUXIN_URL . 'images/visual-select/content-less.svg'
     //         )
     //     ),
     //     'transport' => 'postMessage',
@@ -193,7 +193,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __( 'Display Next & Previous portfolios', 'auxin-portfolio' ),
         'description' => __( 'Enable it to display links to next and previous portfolios on single portfolio page.' ),
         'id'          => 'show_portfolio_single_next_prev_nav',
-        'section'     => 'portfolio-setting-section-single',
+        'section'     => 'portfolio-section-single',
         'dependency'  => '',
         'transport'   => 'refresh',
         // 'post_js'     => '$(".single .aux-next-prev-posts").toggle( to );',
@@ -205,7 +205,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Skin for Next & Previous Links', 'auxin-portfolio'),
         'description' => __('Specifies the skin for next and previous navigation block.', 'auxin-portfolio'),
         'id'          => 'portfolio_single_next_prev_nav_skin',
-        'section'     => 'portfolio-setting-section-single',
+        'section'     => 'portfolio-section-single',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_single_next_prev_nav',
@@ -217,27 +217,27 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'choices'     => array(
             'minimal'       => array(
                 'label'     => __('Minimal (default)', 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/post-navigation-1.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/post-navigation-1.svg'
             ),
             'thumb-arrow'   => array(
                 'label'     => __('Thumbnail with Arrow', 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/post-navigation-2.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/post-navigation-2.svg'
             ),
             'thumb-no-arrow'        => array(
                 'label'             => __('Thumbnail without Arrow', 'auxin-portfolio'),
-                'image'             => AUX_URL . 'images/visual-select/post-navigation-3.svg'
+                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-3.svg'
             ),
             'boxed-image'           => array(
                 'label'             => __('Navigation with Light Background', 'auxin-portfolio'),
-                'image'             => AUX_URL . 'images/visual-select/post-navigation-4.svg'
+                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-4.svg'
             ),
             'boxed-image-dark'      => array(
                 'label'             => __('Navigation with Dark Background', 'auxin-portfolio'),
-                'image'             => AUX_URL . 'images/visual-select/post-navigation-5.svg'
+                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-5.svg'
             ),
             'thumb-arrow-sticky'    => array(
                 'label'             => __('Sticky Thumbnail with Arrow', 'auxin-portfolio'),
-                'image'             => AUX_URL . 'images/visual-select/post-navigation-6.svg'
+                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
             )
         ),
         'type'       => 'radio-image',
@@ -248,7 +248,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Display Single Portfolio Categories', 'auxin-portfolio'),
         'description' => __( 'Enable it to display category section in single portfolio.'),
         'id'          => 'portfolio_single_display_category',
-        'section'     => 'portfolio-setting-section-single',
+        'section'     => 'portfolio-section-single',
         'dependency'  => '',
         'transport'   => 'refresh',
         'default'     => '0',
@@ -259,7 +259,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Display Single Portfolio Tags', 'auxin-portfolio'),
         'description' => __( 'Enable it to display Tag section in single portfolio.'),
         'id'          => 'portfolio_single_display_tag',
-        'section'     => 'portfolio-setting-section-single',
+        'section'     => 'portfolio-section-single',
         'dependency'  => '',
         'transport'   => 'refresh',
         'default'     => '0',
@@ -270,8 +270,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     // Sub section - related portfolios section -------------------------------
 
     $sections[] = array(
-        'id'          => 'portfolio-setting-section-single-related',
-        'parent'      => 'portfolio-setting-section', // section parent's id
+        'id'          => 'portfolio-section-single-related',
+        'parent'      => 'portfolio-section', // section parent's id
         'title'       => __( 'Related Portfolios', 'auxin-portfolio'),
         'description' => __( 'Setting for Related Portfolios Section in Single Page', 'auxin-portfolio')
     );
@@ -281,7 +281,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __( 'Display Related Portfolios', 'auxin-portfolio' ),
         'description' => __( 'Enable it to display related portfolios section on single portfolio page.' ),
         'id'          => 'show_portfolio_related_posts',
-        'section'     => 'portfolio-setting-section-single-related',
+        'section'     => 'portfolio-section-single-related',
         'dependency'  => '',
         'transport'   => 'postMessage',
         'post_js'     => '$(".single-portfolio .aux-widget-related-posts").toggle( to );',
@@ -293,7 +293,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Label of Related Section', 'auxin-portfolio'),
         'description' => __('Specifies the label of related items section.', 'auxin-portfolio'),
         'id'          => 'portfolio_related_posts_label',
-        'section'     => 'portfolio-setting-section-single-related',
+        'section'     => 'portfolio-section-single-related',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_related_posts',
@@ -311,7 +311,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Related Items Type', 'auxin-portfolio'),
         'description' => __('Specifies the appearance type for related portfolio element.', 'auxin-portfolio'),
         'id'          => 'portfolio_related_posts_preview_mode',
-        'section'     => 'portfolio-setting-section-single-related',
+        'section'     => 'portfolio-section-single-related',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_related_posts',
@@ -332,7 +332,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Number of Columns', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_related_posts_column_number',
-        'section'     => 'portfolio-setting-section-single-related',
+        'section'     => 'portfolio-section-single-related',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_related_posts',
@@ -352,7 +352,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Align Center', 'auxin-portfolio'),
         'description' => __( 'Enable it to make related portfolios section text center.'),
         'id'          => 'portfolio_related_posts_align_center',
-        'section'     => 'portfolio-setting-section-single-related',
+        'section'     => 'portfolio-section-single-related',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_related_posts',
@@ -370,7 +370,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Full Width Related Section', 'auxin-portfolio'),
         'description' => __( 'Enable it to make related portfolios section full width.' ),
         'id'          => 'portfolio_related_posts_full_width',
-        'section'     => 'portfolio-setting-section-single-related',
+        'section'     => 'portfolio-section-single-related',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_related_posts',
@@ -379,7 +379,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             )
         ),
         'transport'   => 'postMessage',
-        'post_js'     => '$(".single-portfolio .aux-widget-related-posts").closest(".container").toggleClass( "aux-fold", ! to );',
+        'post_js'     => '$(".single-portfolio .aux-widget-related-posts").closest(".aux-container").toggleClass( "aux-fold", ! to );',
         'default'     => '0',
         'type'        => 'switch'
     );
@@ -388,7 +388,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Snap Related Items', 'auxin-portfolio'),
         'description' => __( 'Enable it to remove space between related portfolio items.' ),
         'id'          => 'portfolio_related_posts_snap_items',
-        'section'     => 'portfolio-setting-section-single-related',
+        'section'     => 'portfolio-section-single-related',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_related_posts',
@@ -406,7 +406,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Display Portfolio Categories', 'auxin-portfolio'),
         'description' => __( 'Enable it to display the categories of each portfolio item in related portfolios section.'),
         'id'          => 'portfolio_related_posts_display_taxonomies',
-        'section'     => 'portfolio-setting-section-single-related',
+        'section'     => 'portfolio-section-single-related',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_related_posts',
@@ -424,7 +424,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     /*$options[] = array( 'title'     => __('View All button link', 'auxin-portfolio'),
                         'description'   => __('Specifies a link for "view all" button to portfolio listing page (the button that comes at the end of latest from portfolio element ) ', 'auxin-portfolio'),
                         'id'        => 'portfolio_view_all_btn_link',
-                        'section'   => 'portfolio-setting-section-single',
+                        'section'   => 'portfolio-section-single',
                         'dependency'=> array(),
                         'default'   => home_url(),
                         'type'      => 'text' );*/
@@ -434,8 +434,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     // Sub section - portfolio Archive Page -------------------------------
 
     $sections[] = array(
-        'id'          => 'portfolio-setting-section-archive',
-        'parent'      => 'portfolio-setting-section', // section parent's id
+        'id'          => 'portfolio-section-archive',
+        'parent'      => 'portfolio-section', // section parent's id
         'title'       => __( 'Portfolio Page', 'auxin-portfolio'),
         'description' => __( 'Setting for portfolio Archive Page', 'auxin-portfolio')
     );
@@ -445,26 +445,26 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Portfolio Template', 'auxin-portfolio'),
         'description' => __('Choose your portfolio template.', 'auxin-portfolio'),
         'id'          => 'portfolio_index_template_type',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(),
         'transport'   => 'refresh',
         'choices'     => array(
              // default template
             'grid-1'        => array(
                 'label'     => __('Grid' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/portfolio-grid.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/portfolio-grid.svg'
             ),
             'masonry-1'     => array(
                 'label'     => __('Masonry' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/portfolio-masonry.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/portfolio-masonry.svg'
             ),
             'tiles-1'       => array(
                 'label'     => __('Tiles' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/blog-layout-11.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/blog-layout-11.svg'
             ),
             'land-1'        => array(
                 'label'     => __('Land', 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/blog-layout-10.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/blog-layout-10.svg'
             )
         ),
         'type'         => 'radio-image',
@@ -475,7 +475,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Image Aspect Ratio', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_image_aspect_ratio',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_index_template_type',
@@ -498,7 +498,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Portfolio Hover Type', 'auxin-portfolio'),
         'description' => __('Specifies the portfolio item type.', 'auxin-portfolio'),
         'id'          => 'portfolio_archive_grid_item_type',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(
                 array(
                     'id'      => 'portfolio_index_template_type',
@@ -524,7 +524,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Tile Portfolio Item Type', 'auxin-portfolio'),
         'description' => __('Specifies the portfolio item type.', 'auxin-portfolio'),
         'id'          => 'portfolio_archive_tile_item_type',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(
             array(
                'id'      => 'portfolio_index_template_type',
@@ -547,7 +547,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Space', 'auxin-portfolio'),
         'description' => __('Specifies space between items in pixels.', 'auxin-portfolio'),
         'id'          => 'portfolio_archive_grid_space',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(
                 array(
                     'id'      => 'portfolio_index_template_type',
@@ -566,7 +566,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Number of Columns', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_archive_column_number',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_index_template_type',
@@ -587,7 +587,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Number of Columns in Tablet', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_archive_column_number_tablet',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_index_template_type',
@@ -609,7 +609,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'title'       => __('Number of Columns in Mobile', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_archive_column_number_mobile',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_index_template_type',
@@ -630,7 +630,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
             'title'       => __('Display Like Button', 'auxin-portfolio'),
             'description' => sprintf(__('Enable it to display %s like button%s on portfolio portfolios. Please note WP Ulike plugin needs to be activaited to use this option.', 'auxin-portfolio'), '<strong>', '</strong>'),
             'id'          => 'show_portfolio_archive_like_button',
-            'section'     => 'portfolio-setting-section-archive',
+            'section'     => 'portfolio-section-archive',
             'dependency'  => array(
                 array(
                     'id'      => 'portfolio_index_template_type',
@@ -648,7 +648,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Portfolio Sidebar Position', 'auxin-portfolio'),
         'description' => __('Specifies the position of sidebar on portfolio page.', 'auxin-portfolio'),
         'id'          => 'portfolio_index_sidebar_position',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(),
         'choices'     => array(
             'no-sidebar'            => array(
@@ -691,7 +691,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Portfolio Sidebar Style', 'auxin-portfolio'),
         'description' => __('Specifies the style of sidebar on portfolio page.', 'auxin-portfolio'),
         'id'          => 'portfolio_index_sidebar_decoration',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(
             array(
                  'id'      => 'portfolio_index_sidebar_position',
@@ -704,15 +704,15 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'choices'     => array(
             'simple'        => array(
                 'label'     => __('Simple' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/sidebar-style-1.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-1.svg'
             ),
             'border'        => array(
                 'label'     => __('Bordered Sidebar' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/sidebar-style-2.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-2.svg'
             ),
             'overlap'       => array(
                 'label'     => __('Overlap Background' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/sidebar-style-3.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-3.svg'
             )
         ),
         'type'       => 'radio-image',
@@ -723,7 +723,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Number of Portfolios Per Page', 'auxin-portfolio'),
         'description' => __('Specifies the number of portfolios items to show on each page.', 'auxin-portfolio'),
         'id'          => 'portfolio_archive_items_perpage',
-        'section'     => 'portfolio-setting-section-archive',
+        'section'     => 'portfolio-section-archive',
         'dependency'  => array(),
         'transport'   => 'refresh',
         'default'     => '12',
@@ -734,8 +734,8 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
     // Sub section - Portfolio Taxonomy Page -------------------------------
 
     $sections[] = array(
-        'id'          => 'portfolio-setting-section-taxonomy',
-        'parent'      => 'portfolio-setting-section', // section parent's id
+        'id'          => 'portfolio-section-taxonomy',
+        'parent'      => 'portfolio-section', // section parent's id
         'title'       => __( 'Portfolio Category & tag', 'auxin-portfolio'),
         'description' => __( 'Portfolio Category & tag page Setting', 'auxin-portfolio')
     );
@@ -744,26 +744,26 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Taxonomy Page Template', 'auxin-portfolio'),
         'description' => 'Choose your category & tag page template.',
         'id'          => 'portfolio_taxonomy_template_type',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(),
         'transport'   => 'refresh',
        'choices'     => array(
              // default template
             'grid-1'             => array(
                 'label'     => __('Grid' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/portfolio-grid.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/portfolio-grid.svg'
             ),
             'masonry-1'             => array(
                 'label'     => __('Masonry' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/portfolio-masonry.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/portfolio-masonry.svg'
             ),
             'tiles-1'             => array(
                 'label'     => __('Tiles' , 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/blog-layout-11.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/blog-layout-11.svg'
             ),
             'land-1'       => array(
                 'label'     => __('Land', 'auxin-portfolio'),
-                'image'     => AUX_URL . 'images/visual-select/blog-layout-10.svg'
+                'image'     => AUXIN_URL . 'images/visual-select/blog-layout-10.svg'
             )
         ),
         'type'          => 'radio-image',
@@ -774,7 +774,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Image Aspect Ratio', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_taxonomy_image_aspect_ratio',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_taxonomy_template_type',
@@ -797,7 +797,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Portfolio Hover Type', 'auxin-portfolio'),
         'description' => __('Specifies the portfolio item type.', 'auxin-portfolio'),
         'id'          => 'portfolio_taxonomy_grid_item_type',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
                 array(
                     'id'      => 'portfolio_taxonomy_template_type',
@@ -823,7 +823,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Tile Portfolio Item Type', 'auxin-portfolio'),
         'description' => __('Specifies the portfolio item type.', 'auxin-portfolio'),
         'id'          => 'portfolio_taxonomy_tile_item_type',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
             array(
                'id'      => 'portfolio_taxonomy_template_type',
@@ -846,7 +846,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Space', 'auxin-portfolio'),
         'description' => __('Specifies space between items in pixels.', 'auxin-portfolio'),
         'id'          => 'portfolio_taxonomy_grid_space',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
                 array(
                     'id'      => 'portfolio_taxonomy_template_type',
@@ -863,7 +863,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Number of Columns', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_taxonomy_column_number',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_taxonomy_template_type',
@@ -884,7 +884,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Number of Columns in Tablet', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_taxonomy_column_number_tablet',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_taxonomy_template_type',
@@ -906,7 +906,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Number of Columns in Mobile', 'auxin-portfolio'),
         'description' => '',
         'id'          => 'portfolio_taxonomy_column_number_mobile',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_taxonomy_template_type',
@@ -927,7 +927,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
             'title'       => __('Display Like Button', 'auxin-portfolio'),
             'description' => sprintf(__('Enable it to display %s like button%s on portfolio portfolios. Please note WP Ulike plugin needs to be activaited to use this option.', 'auxin-portfolio'), '<strong>', '</strong>'),
             'id'          => 'show_portfolio_taxonomy_like_button',
-            'section'     => 'portfolio-setting-section-taxonomy',
+            'section'     => 'portfolio-section-taxonomy',
             'dependency'  => array(
                 array(
                     'id'      => 'portfolio_taxonomy_template_type',
@@ -953,7 +953,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Taxonomy Page Sidebar Position', 'auxin-portfolio'),
         'description' => 'Specifies the position of sidebar on category & tag page.',
         'id'          => 'portfolio_taxonomy_sidebar_position',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(),
         'post_js'     => '$(".archive.tag main, .archive.tax-portfolio-cat main").alterClass( "*-sidebar", to );',
         'choices'     => array(
@@ -994,7 +994,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Sidebar Style', 'auxin-portfolio'),
         'description' => __('Specifies the style of sidebar on category & tag page.', 'auxin-portfolio'),
         'id'          => 'portfolio_taxonomy_archive_sidebar_decoration',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
             array(
                  'id'      => 'portfolio_taxonomy_sidebar_position',
@@ -1006,15 +1006,15 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'choices'    => array(
             'simple' => array(
                 'label'  => __('Simple' , 'auxin-portfolio'),
-                'image' => AUX_URL . 'images/visual-select/sidebar-style-1.svg'
+                'image' => AUXIN_URL . 'images/visual-select/sidebar-style-1.svg'
             ),
             'border' => array(
                 'label'  => __('Bordered Sidebar' , 'auxin-portfolio'),
-                'image' => AUX_URL . 'images/visual-select/sidebar-style-2.svg'
+                'image' => AUXIN_URL . 'images/visual-select/sidebar-style-2.svg'
             ),
             'overlap' => array(
                 'label'  => __('Overlap Background' , 'auxin-portfolio'),
-                'image' => AUX_URL . 'images/visual-select/sidebar-style-3.svg'
+                'image' => AUXIN_URL . 'images/visual-select/sidebar-style-3.svg'
             )
         ),
         'type'          => 'radio-image',
@@ -1025,7 +1025,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Taxonomy content length', 'auxin-portfolio'),
         'description' => sprintf(__('Whether to display%1$ssummary%2$sor%1$sfull%2$scontent for each portfolio on category & tag page.', 'auxin-portfolio'), '<code>', '</code>'),
         'id'          => 'portfolio_taxonomy_archive_content_on_listing',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(),
         'transport'   => 'refresh',
         'choices'     => array(
@@ -1047,7 +1047,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         'title'       => __('Summery length', 'auxin-portfolio'),
         'description' => __('Specifies summary character length on category & tag page.', 'auxin-portfolio'),
         'id'          => 'portfolio_taxonomy_archive_on_listing_length',
-        'section'     => 'portfolio-setting-section-taxonomy',
+        'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
             array(
                  'id'      => 'post_taxonomy_archive_content_on_listing',
@@ -1063,17 +1063,29 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
     // -------------------------------------------------------------------------
 
     $sections[] = array(
-        'id'          => 'portfolio-setting-section-metadata',
-        'parent'      => 'portfolio-setting-section', // section parent's id
+        'id'          => 'portfolio-section-metadata',
+        'parent'      => 'portfolio-section', // section parent's id
         'title'       => __( 'Portfolio MetaData', 'auxin-portfolio'),
         'description' => __( 'Portfolio MetaData Setting', 'auxin-portfolio')
+    );
+
+    $options[] = array(
+        'title'       => __('Label for Launch Project Button', 'auxin-portfolio'),
+        'description' => __('Specify a label for launch project button.', 'auxin-portfolio'),
+        'id'          => 'portfolio_metadata_launch_label',
+        'section'     => 'portfolio-section-metadata',
+        'dependency'  => array(),
+        'transport'   => 'postMessage',
+        'post_js'     => '$(".single-portfolio .entry-meta-data-container .aux-cta-button").html( to );',
+        'type'        => 'text',
+        'default'     => __( 'Launch Project', 'auxin-portfolio' )
     );
 
     $options[] = array(
         'title'       => __('Portfolio MetaDatas', 'auxin-portfolio'),
         'description' => __('Specify the number of fields and the label of each one for portfolio metadatas', 'auxin-portfolio'),
         'id'          => 'portfolio_metadata_list_1',
-        'section'     => 'portfolio-setting-section-metadata',
+        'section'     => 'portfolio-section-metadata',
         'dependency'  => array(),
         'transport'   => 'post_js',
         'choices'     => array(
@@ -1127,7 +1139,7 @@ function auxpfo_init_portfolio_post_type_and_metafields(){
         include AUXPFO_INC_DIR   . '/classes/class-auxpfo-post-type-portfolio.php';
 
         $portfolio_instance = new Auxpfo_Post_Type_Portfolio();
-        $portfolio_instance->register_taxonomies();
+        $portfolio_instance->register();
 
         if( is_admin() ){
             $metabox_args['post_type']     = $post_type;

@@ -45,7 +45,7 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
     if( 'masonry' == $template_type ){
         unset( $args['image_aspect_ratio'] );
 
-    } else if( 'tiles' == $template_type ){
+    } elseif( 'tiles' == $template_type ){
         unset( $args['image_aspect_ratio'] );
         unset( $args['space'] );
         unset( $args['desktop_cnum'] );
@@ -80,7 +80,7 @@ if( true === $result ){
     endwhile; // end of the loop.
 
 // if it is a shortcode base blog page
-} else if( ! empty( $result ) ){
+} elseif( ! empty( $result ) ){
     echo $result;
 
 // if result not found

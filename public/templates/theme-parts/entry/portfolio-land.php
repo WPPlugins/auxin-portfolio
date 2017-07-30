@@ -35,7 +35,7 @@
                                     <div class="entry-media">
                                         <div class="aux-media-frame aux-media-image">
                                             <a href="<?php echo !empty( $the_link ) ? $the_link : get_permalink(); ?>">
-                                                <img src="<?php  echo AUX_URL . 'images/welcome/image-frame.svg'; ?>" class="auxin-attachment auxin-featured-image attachment-1024x1024" alt="portfolio default image" >
+                                                <img src="<?php  echo AUXIN_URL . 'images/welcome/image-frame.svg'; ?>" class="auxin-attachment auxin-featured-image attachment-1024x1024" alt="portfolio default image" >
                                             </a>
                                         </div>
                                     </div>
@@ -63,7 +63,7 @@
 
                                             if( has_excerpt() ) {
                                                 the_excerpt();
-                                            } else if( ! empty( $_overview )  ){
+                                            } elseif( ! empty( $_overview )  ){
                                                 auxin_the_trimmed_string( auxin_strip_shortcodes( auxin_extract_text( $_overview ) ), 170 );
                                             }
 

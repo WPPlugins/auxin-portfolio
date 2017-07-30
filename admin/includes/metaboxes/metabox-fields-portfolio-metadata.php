@@ -52,26 +52,31 @@ function auxpfo_metabox_fields_portfolio_metadata(){
             'title'         => __('Info Layout', 'auxin-portfolio'),
             'description'   => __('Specifies the alignment of metadata column. (Default: "right" for LTR websites and "left" for RTL ones)', 'auxin-portfolio'),
             'id'            => '_side_info_pos',
+            'id_deprecated' => 'page_layout',
             'type'          => 'radio-image',
             'default'       => 'default',
             'choices'       => array(
                 'default'   => array(
                     'label' => __('Default', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/default4.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/default4.svg'
                 ),
                 'right'   => array(
                     'label' => __('Right', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/portfolio-single-classic.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-classic.svg'
                 ),
                 'left'   => array(
                     'label' => __('Left', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/portfolio-single-classic-left-algin.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-classic-left-algin.svg'
+                ),
+                'top'   => array(
+                    'label' => __('Top', 'auxin-portfolio'),
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
                 ),
                 'bottom'   => array(
                     'label' => __('Bottom', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/portfolio-single-wide.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
                 )
-            ),
+            )
         ),
 
         // @TODO: we should add this in future
@@ -84,15 +89,15 @@ function auxpfo_metabox_fields_portfolio_metadata(){
         //     'choices'     => array(
         //         'default'   => array(
         //             'label' => __('Default', 'auxin-portfolio'),
-        //             'image' => AUX_URL . 'images/visual-select/default4.svg'
+        //             'image' => AUXIN_URL . 'images/visual-select/default4.svg'
         //         ),
         //         'simple'  => array(
         //             'label'  => __( 'Normal' , 'auxin-portfolio'),
-        //             'image' => AUX_URL . 'images/visual-select/content-normal.svg'
+        //             'image' => AUXIN_URL . 'images/visual-select/content-normal.svg'
         //         ),
         //         'narrow' => array(
         //             'label'  => __( 'Narrow Content' , 'auxin-portfolio'),
-        //             'image' => AUX_URL . 'images/visual-select/content-less.svg'
+        //             'image' => AUXIN_URL . 'images/visual-select/content-less.svg'
         //         )
         //     ),
         //     'transport' => 'postMessage',
@@ -129,31 +134,31 @@ function auxpfo_metabox_fields_portfolio_metadata(){
             'choices'     => array(
                 'default'   => array(
                     'label' => __('Default', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/default4.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/default4.svg'
                 ),
                 'minimal' => array(
                     'label'     => __('Minimal (default)', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/post-navigation-1.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/post-navigation-1.svg'
                 ),
                 'thumb-arrow' => array(
                     'label'     => __('Thumbnail with Arrow', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/post-navigation-2.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/post-navigation-2.svg'
                 ),
                 'thumb-no-arrow' => array(
                     'label'     => __('Thumbnail without Arrow', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/post-navigation-3.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/post-navigation-3.svg'
                 ),
                 'boxed-image' => array(
                     'label'     => __('Navigation with Light Background', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/post-navigation-4.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/post-navigation-4.svg'
                 ),
                 'boxed-image-dark' => array(
                     'label'     => __('Navigation with Dark Background', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/post-navigation-5.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/post-navigation-5.svg'
                 ),
                 'thumb-arrow-sticky' => array(
                     'label'     => __('Sticky Thumbnail with Arrow', 'auxin-portfolio'),
-                    'image' => AUX_URL . 'images/visual-select/post-navigation-6.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
                 )
             ),
             'type'          => 'radio-image',
@@ -196,12 +201,12 @@ function auxpfo_metabox_fields_portfolio_metadata(){
             'choices'       => array(
                 'default'   => __('Theme Default', 'auxin-portfolio'),
                 'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'no'   =>  __('No' , 'auxin-portfolio'),
             ),
         ),
 
         array(
-            'title'         => __('Lunch Project Button', 'auxin-portfolio'),
+            'title'         => __('URL for Launch Button', 'auxin-portfolio'),
             'description'   => __('Specifies an URL for action button in order to lunch the project\'s webpage. Leave it empty if you don`t need Lunch Project Button.', 'auxin-portfolio'),
             'id'            => '_lunch_button_url',
             'type'          => 'text',

@@ -4,9 +4,9 @@ Donate link: http://averta.net/
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: ajaxload, page-builder, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
-Requires at least: 4.3
-Tested up to: 4.7.2
-Stable tag: 0.8.3
+Requires at least: 4.6
+Tested up to: 4.7.3
+Stable tag: 0.9.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -120,7 +120,10 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Changelog ==
 
-= Version 0.8.3 / (01.05.2017) =
+= Version 0.9.7 / (21.06.2017) =
+- [Improvement]: Applying some changes based on latest changes in auxin framework
+
+= Version 0.9.0 / (21.06.2017) =
 - New portfolio layouts added
 - Dependency for auxin-elements plugin added
 
@@ -131,5 +134,5 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Upgrade Notice ==
 
-= 0.8.3 =
-- New portfolio layouts added
+= 0.9.7 =
+- [Improvement]: Applying some changes based on latest changes in auxin framework

@@ -7,16 +7,21 @@
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( $post_class ); ?> role="article" >
 
-        <div class="entry-main">
         <?php
-            if( $has_attach ) {
-                echo '<div class="entry-media ' . $media_parent_class  . '">' . $the_media . '</div>';
-            }
-            if ( $the_content = auxin_get_the_content() ) {
-                echo '<div class="entry-content clearfix">' . $the_content . '</div>';
-            }
+        $entry_main = '<div class="entry-main">';
+        if( $has_attach ) {
+            $entry_main .= '<div class="entry-media ' . $media_parent_class  . '">' . $the_media . '</div>';
+        }
+        if ( $the_content = auxin_get_the_content() ) {
+            $entry_main .= '<div class="entry-content clearfix">' . $the_content . '</div>';
+        }
+        $entry_main .= '</div>';
+
+        // print media on top if side position is right, left, bottom
+        if( 'top' !== $side_pos ){
+            echo $entry_main;
+        }
         ?>
-        </div>
         <!-- end of entry main -->
 
         <?php if( $show_side ) { ?>
@@ -41,7 +46,7 @@
                     }
                     if( $show_actions ) { ?>
                     <div class="entry-actions">
-                    <?php   
+                    <?php
                     if( function_exists( 'wp_ulike' ) && $show_like_btn ){
                         echo aunin_wp_ulike_plugin_btn( array( 'theme_class' => 'wpulike-heart' ) );
                     }
@@ -59,7 +64,7 @@
                 <?php }
                 } ?>
             </div>
-            
+
                 <?php
 
                 if( $display_cat ) {
@@ -88,7 +93,7 @@
                 // print the portfolio metadata
                 $metafields = json_decode( auxin_get_option( 'portfolio_metadata_list_1' ), true );
 
-                if (is_array( $metafields ) && !array_filter($metafields) ) { 
+                if (is_array( $metafields ) && !array_filter($metafields) ) {
                         $display_metafields = true;
                 } else { $display_metafields = false; }
 
@@ -127,13 +132,13 @@
                     }
 
                     echo '</dl></div>';
-                
+
 
                 if( $display_lunch ) {
                 ?>
-                <a href="<?php echo $lunch_btn_url; ?>" class="aux-button aux-black aux-medium aux-curve">
+                <a href="<?php echo $lunch_btn_url; ?>" class="aux-button aux-cta-button aux-black aux-medium aux-curve">
                     <span class="aux-overlay"></span>
-                    <span class="aux-text"><?php _e( 'Lunch Project', 'auxin-portfolio' ); ?></span>
+                    <span class="aux-text"><?php echo auxin_get_option( 'portfolio_metadata_launch_label' ); ?></span>
                 </a>
                 <?php }
                 } // End of displaying condition
@@ -141,7 +146,20 @@
             </div>
         </div>
         <!-- end - Portfolio info -->
-        <?php } ?>
+        <?php }
+
+        // print media on bottom if side position is top
+        if( 'top' == $side_pos ){
+            echo $entry_main;
+        }
+
+        // clear the floated elements at the end of content
+        echo '<div class="clear"></div>';
+
+        // create pagination for page content
+        wp_link_pages( array( 'before' => '<div class="page-links"><span>' . __( 'Pages:', THEME_DOMAIN) .'</span>', 'after' => '</div>' ) );
+
+        ?>
 
 </article> <!-- end article -->
 

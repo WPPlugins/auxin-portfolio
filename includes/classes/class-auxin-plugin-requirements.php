@@ -32,28 +32,69 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
 
 
         function __construct(){
-            add_action( 'admin_notices'     , array( $this, 'admin_notices' ) );
-            add_action( 'activated_plugin'  , array( $this, 'update_plugins_dependencies' ) );
+            global $auxin_plugins_dependency_map;
+
+            if( empty( $auxin_plugins_dependency_map ) ){
+                $auxin_plugins_dependency_map = array();
+            }
+
+            if( is_admin() ){
+                add_action( 'admin_notices'     , array( $this, 'admin_notices' ) );
+                add_action( 'activated_plugin'  , array( $this, 'update_plugins_dependencies' ) );
+            } else {
+                add_action( 'auxin_after_inner_body_open', array( $this, 'front_notices' ) );
+            }
+
         }
 
         /**
-         * Make sure the client has required PHP version, otherwise, throw a notice
+         * Make sure the client has the requirements, otherwise, throw a notice in admin
          *
          * @return void
          */
-        public function admin_notices(){
-            if( $notices = implode( '</li><li>', $this->admin_notices ) ) {
-                echo '<div class="error aux-admin-error"><p>';
-                printf(
+        public function admin_notices( $pop_notice =  '' ){
+            if( $this->admin_notices ) {
+                echo '<div class="error aux-admin-error">';
+                echo $this->get_notices( $pop_notice );
+                echo '</div>';
+            }
+        }
+
+        /**
+         * Make sure the client has the requirements, otherwise, throw a notice
+         *
+         * @return void
+         */
+        public function get_notices( $pop_notice =  '' ){
+            $the_notice = '';
+
+            if( $this->admin_notices && $notices = implode( '</li><li>', $this->admin_notices ) ) {
+                $the_notice .= '<p>' . $pop_notice;
+                $the_notice .= sprintf(
                     __( '%s plugin has been disabled automatically due to following reason:', 'auxin-elements' ),
                     '<strong>'. $this->requirements['config']['plugin_name'] . '</strong>'
                 );
-                echo '<ul><li>'. $notices . '</li></ul></p></div>';
+                $the_notice .= '<ul><li>'. $notices . '</li></ul></p>';
             }
 
             if( $this->requirements['config']['debug'] ){
                 $active_plugins = get_option( 'active_plugins' );
-                echo "<pre>"; print_r( $active_plugins ); echo "</pre>";
+                $the_notice .= "<pre>"; $the_notice .= print_r( $active_plugins, true ); $the_notice .= "</pre>";
+            }
+            return $the_notice;
+        }
+
+        /**
+         * Make sure the client has the requirements, otherwise, throw a notice in frontend for administrator
+         *
+         * @return void
+         */
+        public function front_notices(){
+            if( $this->admin_notices && current_user_can( 'edit_theme_options' ) ) {
+                $pop_notice = '<strong>' . __( 'Note for admin', 'auxin-elements' ) . '</strong>:  ';
+                echo '<div class="aux-front-error aux-front-notice aux-fold">';
+                echo $this->get_notices( $pop_notice );
+                echo '</div>';
             }
         }
 
@@ -99,32 +140,52 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
 
             if( $plugin_requirements = $this->requirements['plugins'] ){
 
-                // Walk through the plugins
+                global $auxin_plugins_dependency_map;
+
+                if( ! class_exists( 'Auxin_Dependency_Sorting' ) ){
+                    require_once( 'class-auxin-dependency-sorting.php' );
+                }
+
+                // Whether new dependency to dependency graph added or not
+                $has_new_dependency = false;
+
+                // Walk through the plugins and collect the dependencies
                 foreach ( $plugin_requirements as $plugin_requirement ) {
 
                     // Make sure if the plugin is expected to be loaded prior to our main plugin
                     if( ! empty( $plugin_requirement['dependency'] ) && true == $plugin_requirement['dependency'] && $this->is_plugin_active( $plugin_requirement['basename'] ) ){
-                        // Get all activated plugins
-                        $active_plugins = get_option( 'active_plugins' );
-
-                        // Get the load orders
-                        $this_plugin_load_order       = array_search( $this->requirements['config']['plugin_basename'], $active_plugins );
-                        $dependency_plugin_load_order = array_search( $plugin_requirement['basename'], $active_plugins );
-
-                        // Replace the orders and update the order list
-                        if( $dependency_plugin_load_order > $this_plugin_load_order ){
-                            $sliced_basename = array_splice( $active_plugins, $this_plugin_load_order , 1 );
-                            array_splice( $active_plugins, $dependency_plugin_load_order , 0, $sliced_basename );
-                            update_option( 'active_plugins', $active_plugins );
-                        }
-
+                        // Add current plugin dependencies to main plugins dependency graph
+                        $auxin_plugins_dependency_map[ $this->requirements['config']['plugin_basename'] ][] = $plugin_requirement['basename'];
+                        // If at least one plugin with required dependency detected
+                        $has_new_dependency = true;
                     }
 
+                }
+
+                if( $has_new_dependency ){
+
+                    // Sort the plugins based on the dependencies
+                    $dependency_resolver = new Auxin_Dependency_Sorting();
+                    $resolved_plugins_load_order = $dependency_resolver->resolve( $auxin_plugins_dependency_map );
+
+                    // Get all activated plugins
+                    $active_plugins = get_option( 'active_plugins' );
+
+                    // Change the plugins load order
+                    foreach ( $resolved_plugins_load_order as $plugin_basename ) {
+                        if( ( $key = array_search( $plugin_basename, $active_plugins ) ) !== false ) {
+                            unset( $active_plugins[ $key ] );
+                        }
+                        $active_plugins[] = $plugin_basename;
+                    }
+
+                    update_option( 'active_plugins', $active_plugins );
                 }
 
             }
 
         }
+
 
         /**
          * Check plugin requirements

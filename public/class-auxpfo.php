@@ -118,8 +118,10 @@ class AUXPFO {
             $this->admin = include( AUXPFO_ADMIN_DIR . '/class-auxpfo-admin.php' );
           }
 
-        // Load Frontend Functionality
-        } else {
+        }
+
+        // include the template parts only on frontend or during saving the page by siteorigin page builder
+        if( ! is_admin() || ! empty( $_POST['_sopanels_nonce'] ) ){
             include 'includes/index.php';
         }
 

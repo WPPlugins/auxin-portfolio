@@ -19,14 +19,14 @@ if ( ! defined('ABSPATH') )  exit;
 function auxin_push_metabox_models_portfolio( $models ){
 
     // Load general metabox models
-    include_once( AUX_CON . 'admin/metaboxes/metabox-fields-general-slider-setting.php' );
-    include_once( AUX_CON . 'admin/metaboxes/metabox-fields-general-bg-setting.php'     );
-    include_once( AUX_CON . 'admin/metaboxes/metabox-fields-general-title-setting.php'  );
-    include_once( AUX_CON . 'admin/metaboxes/metabox-fields-general-advanced.php'       );
-    include_once( AUX_CON . 'admin/metaboxes/metabox-fields-general-layout.php'         );
+    locate_template( AUXIN_CON . 'admin/metaboxes/metabox-fields-general-slider-setting.php' , true, true );
+    locate_template( AUXIN_CON . 'admin/metaboxes/metabox-fields-general-bg-setting.php'     , true, true );
+    locate_template( AUXIN_CON . 'admin/metaboxes/metabox-fields-general-title-setting.php'  , true, true );
+    locate_template( AUXIN_CON . 'admin/metaboxes/metabox-fields-general-advanced.php'       , true, true );
+    locate_template( AUXIN_CON . 'admin/metaboxes/metabox-fields-general-layout.php'         , true, true );
 
     include_once( 'metabox-fields-portfolio-metadata.php'     );
-    include_once( 'metabox-fields-portfolio-related.php'     );
+    include_once( 'metabox-fields-portfolio-related.php'      );
 
     // Attach general common metabox models to hub
     $models[] = array(
