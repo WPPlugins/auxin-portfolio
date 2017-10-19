@@ -44,18 +44,34 @@ get_header(); ?>
                         if( 'default' == $display_next_pre = auxin_get_post_meta( $post->ID, '_show_next_prev_nav', 'default' ) ){
                             $display_next_pre = auxin_get_option( 'show_portfolio_single_next_prev_nav', false );
                         }
-                        $display_next_pre = auxin_is_true( $display_next_pre )? true: false;
 
+                        $display_next_pre = auxin_is_true( $display_next_pre ) ; 
+                        
                         if( $display_next_pre ) {
                             if( 'default' == $next_prev_skin = auxin_get_post_meta( $post->ID, '_next_prev_nav_skin', 'default' ) ){
                                 $next_prev_skin = auxin_get_option( 'portfolio_single_next_prev_nav_skin', false );
                             }
-                            auxin_single_page_navigation( array(
+                            $args = array(
                                 'prev_text'      => __( 'Previous Portfolio', 'auxin-portfolio' ),
                                 'next_text'      => __( 'Next Portfolio'    , 'auxin-portfolio' ),
                                 'taxonomy'       => 'portfolio-cat',
                                 'skin'           => $next_prev_skin // minimal, thumb-no-arrow, thumb-arrow, boxed-image
-                            ));
+                            );
+
+                            if ( 'classic' == $next_prev_skin ) {
+
+                                $args['prev_text'] = __( 'Prev', 'auxin-portfolio' ) ;
+                                $args['next_text'] = __( 'Next ', 'auxin-portfolio' ) ;
+
+                            } elseif ( 'classic-title' == $next_prev_skin ){
+
+                                $args['prev_text'] = __( 'Previous Project', 'auxin-portfolio' ) ;
+                                $args['next_text'] = __( 'Next Project', 'auxin-portfolio' ) ;
+
+                            }
+
+                            auxin_single_page_navigation( $args );
+
                         }
                     ?>
 
@@ -72,7 +88,9 @@ get_header(); ?>
             if( 'default' == $display_related = auxin_get_post_meta( $post->ID, '_display_related', 'default' ) ) {
                 $display_related = auxin_get_option( 'show_portfolio_related_posts', true );
             }
-            $display_related = auxin_is_true( $display_related )? true: false;
+
+            $display_related = auxin_is_true( $display_related ) ; 
+
             if( $display_related ) {
 
                 // get title_label option

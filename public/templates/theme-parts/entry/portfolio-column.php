@@ -1,4 +1,9 @@
-                        <article <?php post_class( 'aux-item-classic' ); ?> >
+<?php
+    // Add class name for custom styles
+    $classic_item_class_name = auxin_get_option( 'portfolio_classic_entry_box_background_color' ) ? 'aux-item-classic' : '';  
+?>
+
+                        <article <?php post_class( $classic_item_class_name ); ?> >
                             <div class="<?php echo $hover_classes ?>">
                                 <div class="entry-media <?php echo $frame_effect_classes ?>">
                                     <?php echo $the_media; ?>
@@ -44,7 +49,7 @@
                                 <?php } ?>
                                 <?php
                                     if( $display_like && function_exists('wp_ulike') ){
-                                        wp_ulike('get');
+                                        wp_ulike( 'get', array( 'style' => 'wpulike-heart' ) );
                                     }
                                 ?>
                                 <?php if( $show_info ) { ?>

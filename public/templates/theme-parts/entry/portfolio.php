@@ -1,5 +1,9 @@
+<?php
+    // Add class name for custom styles
+    $classic_item_class_name = auxin_get_option( 'portfolio_classic_entry_box_background_color' ) ? 'aux-item-classic' : '';  
+?>
 
-                        <article <?php post_class( 'aux-col' ); ?> >
+                        <article <?php post_class( $classic_item_class_name ); ?> >
                             <?php if ( $has_attach ) : ?>
                             <div class="entry-media">
 
@@ -22,7 +26,13 @@
                                 <?php
                                 } ?>
                                 </header>
-
+                                <?php
+                                    if( $display_like && function_exists('wp_ulike') ){
+                                        echo '<div class="comments-iconic">';
+                                        wp_ulike( 'get', array( 'style' => 'wpulike-heart' ) );
+                                        echo '</div>';
+                                    }
+                                ?> 
                                 <div class="entry-info">
                                     <span class="entry-tax">
                                         <?php // the_category(' '); we can use this template tag, but customizable way is needed! ?>

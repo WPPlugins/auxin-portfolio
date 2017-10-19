@@ -14,7 +14,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
 
 
     $master_array['aux_recent_portfolios_grid'] = array(
-        'name'                          => __('[Phlox] Recent Portfolio on Grid, Tile and Masonry', 'auxin-portfolio' ),
+        'name'                          => __('Recent Portfolio on Grid, Tile and Masonry', 'auxin-portfolio' ),
         'auxin_output_callback'         => 'auxin_widget_recent_portfolios_grid_callback',
         'base'                          => 'aux_recent_portfolios_grid',
         'description'                   => __('It adds recent portfolio items in gird, tile or masonry style.', 'auxin-portfolio' ),
@@ -228,7 +228,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'group'             => '',
                 'edit_field_class'  => ''
-            ),
+            ),        
             array(
                 'heading'           => __('Image aspect ratio', 'auxin-portfolio'),
                 'description'       => '',
@@ -276,6 +276,42 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                     'overlay-lightbox-boxed' => __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
                 )
             ),
+            array(
+                'heading'           => __('Entry Box Background Color', 'auxin-portfolio'),
+                'description'       => '',
+                'param_name'        => 'entry_background_color',
+                'type'              => 'colorpicker',
+                'def_value'         => '',
+                'value'             => '',
+                'holder'            => '',
+                'class'             => 'entry_background_color',
+                'admin_label'       => true,
+                'dependency'        => array(
+                    'element' => 'layout',
+                    'value'   => array( 'grid', 'masonry' )
+                ),
+                'weight'            => '',
+                'group'             => '',
+                'edit_field_class'  => ''
+            ),            
+            array(
+                'heading'           => __('Entry Box Border Color', 'auxin-portfolio'),
+                'description'       => '',
+                'param_name'        => 'entry_border_color',
+                'type'              => 'colorpicker',
+                'def_value'         => '',
+                'value'             => '',
+                'holder'            => '',
+                'class'             => 'entry_border_color',
+                'admin_label'       => true,
+                'dependency'        => array(
+                    'element' => 'layout',
+                    'value'   => array( 'grid', 'masonry' )
+                ),
+                'weight'            => '',
+                'group'             => '',
+                'edit_field_class'  => ''
+            ),            
             array(
                 'heading'           => __('Portfolio tiles hover type','auxin-portfolio' ),
                 'description'       => '',
@@ -385,7 +421,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'heading'           => __('Filter button style', 'auxin-portfolio'),
                 'description'       => __('Style of filter buttons.', 'auxin-portfolio' ),
                 'param_name'        => 'filter_style',
-                'type'              => 'dropdown',
+                'type'              => 'aux_visual_select',
                 'def_value'         => 'aux-slideup',
                 'holder'            => '',
                 'dependency'        => array(
@@ -395,15 +431,35 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'group'             => 'Filter',
                 'edit_field_class'  => '',
-                'value'             => array (
-                    'aux-slideup'   => __('Slide up', 'auxin-portfolio'),
-                    'aux-fill'      => __('Fill', 'auxin-portfolio'),
-                    'aux-cube'      => __('Cube', 'auxin-portfolio'),
-                    'aux-underline' => __('Underline', 'auxin-portfolio'),
-                    'aux-overlay'   => __('Float frame', 'auxin-portfolio'),
-                    'aux-borderd'   => __('Borderd', 'auxin-portfolio'),
-                    'aux-overlay aux-underline-anim'    => __('Float underline', 'auxin-portfolio')
-                )
+                'choices'           => array(
+                    'aux-slideup'      => array(
+                        'label'     => __('Slide up' , 'auxin-portfolio'),
+                        'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterSlideUp2.webm webm'
+                    ),
+                    'aux-fill'    => array(
+                        'label'     => __('Fill' , 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterFill.webm webm'
+                    ),
+                    'aux-cube'     => array(
+                        'label'     => __('Cube' , 'auxin-portfolio'),
+                        'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterCube.webm webm'
+                    ),
+                    'aux-underline'     => array(
+                        'label'     => __('Underline' , 'auxin-portfolio'),
+                        'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.mp4 mp4'
+                    ),
+                    'aux-overlay'    => array(
+                        'label'     => __('Float frame' , 'auxin-portfolio'),
+                        'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterFloatFrame.webm webm'
+                    ),
+                    'aux-bordered'     => array(
+                        'label'     => __('Borderd' , 'auxin-portfolio'),
+                        'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterBordered.mp4 mp4'
+                    ),
+                    'aux-overlay aux-underline-anim'     => array(
+                        'label'     => __('Float underline' , 'auxin-portfolio'),
+                        'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.webm webm'
+                    ),                ),
             ),
             array(
                 'heading'           => __('Display like button','auxin-portfolio' ),
@@ -618,6 +674,8 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         'filter_align'                => 'aux-left',
         'item_style'                  => 'classic',
         'tiles_item_style'            => 'overlay',
+        'entry_background_color'      => '',
+        'entry_border_color'          => '',
         'paginate'                    => 1,
         'perpage'                     => 10,
         'show_title'                  => 1,
@@ -928,7 +986,23 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     ?>
         </div>
     <?php
-    }
+
+        if( in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) && ( $entry_background_color || $entry_border_color ) ) {
+            // Set background color style
+            $entry_background_color = $entry_background_color   ? "background-color: $entry_background_color;"                  : '';
+            // Set border color style
+            $entry_border_color     = $entry_border_color       ? "border: 1px solid $entry_border_color; border-top-width: 0;" : '';
+            echo sprintf(
+                '<style>
+                .page .aux-widget-recent-portfolios .entry-main     { %s %s padding:25px 30px 5px}
+                .page .aux-widget-recent-portfolios .entry-media    { margin-bottom: 0 }
+                </style>',
+                $entry_background_color,
+                $entry_border_color
+            );
+        }
+
+    } // End if have_posts
 
     if( $reset_query ){
         wp_reset_query();

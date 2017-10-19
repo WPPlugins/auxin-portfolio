@@ -79,6 +79,37 @@ function auxpfo_metabox_fields_portfolio_metadata(){
             )
         ),
 
+        array(
+            'title'   => __('Info Box Background Color', 'auxin-portfolio'),
+            'description'   => __('Specifies the color of info box.', 'auxin-portfolio'),
+            'id'            => '_side_info_color',
+            'type'          => 'color',
+            'dependency'    => array(
+                array(
+                    'id' => '_side_info_pos',
+                    'value' => array( 'right', 'left' )
+                )
+            ),
+            'default'       => 'transparent',
+        ),
+
+        array(
+            'title'   => __('Info Box Font Color', 'auxin-portfolio'),
+            'description'   => __('Specifies the color of font at info box.', 'auxin-portfolio'),
+            'id'            => '_side_info_font_color',
+            'type'          => 'select',
+            'default'       => 'dark',
+            'dependency'    => array(
+                array(
+                    'id' => '_side_info_pos',
+                    'value' => array( 'right', 'left' )
+                )
+            ),
+            'choices'       => array(
+                'dark'      => __( 'Dark', 'auxin-portfolio' ),
+                'light'     => __( 'Light', 'auxin-portfolio' )
+            )
+        ),
         // @TODO: we should add this in future
         // array(
         //     'title'       => __('Content Style', 'auxin-portfolio'),

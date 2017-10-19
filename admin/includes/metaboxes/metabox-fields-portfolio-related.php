@@ -13,9 +13,9 @@
 function auxpfo_metabox_fields_portfolio_related_metadata(){
 
     $model            = new Auxin_Metabox_Model();
-    $model->id        = 'portfolio-metadata';
+    $model->id        = 'portfolio-related';
     $model->title     = __('Related Portfolio', 'auxin-portfolio');
-    $model->css_class = 'aux-portfolio-metadata-tab';
+    $model->css_class = 'aux-portfolio-related-tab';
     $model->fields    = array(
 
         array(
@@ -82,9 +82,9 @@ function auxpfo_metabox_fields_portfolio_related_metadata(){
             'default'       => 'default',
             'choices'       => array(
                 'default'   => __('Theme Default', 'auxin-portfolio'),
-                '1'   =>  '1',
                 '2'   =>  '2',
-                '3'   =>  '3'
+                '3'   =>  '3',
+                '4'   =>  '4'
             )
         ),
 

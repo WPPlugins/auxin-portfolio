@@ -24,8 +24,12 @@
         )
      ) );
     extract( $post_vars );
+
+    // Add class name for custom styles
+    $land_item_class_name = auxin_get_option( 'portfolio_land_side_background_color' ) || auxin_get_option( 'portfolio_taxonomy_land_side_background_color' ) ? ' aux-item-land' : '';
+
 ?>
-                        <article <?php post_class( 'aux-single-portfolio-wrapper aux-portfolio-land' ); ?> >
+                        <article <?php post_class( 'aux-single-portfolio-wrapper aux-portfolio-land' . $land_item_class_name ); ?> >
                             <?php if ( $has_attach ) { ?>
                             <div class="entry-media">
                                 <?php echo $the_media; ?>
@@ -95,7 +99,7 @@
                                     if( function_exists('wp_ulike') && auxin_get_option( 'show_portfolio_archive_like_button' ) ) { ?>
                                         <div class="comments-iconic">
                                             <?php
-                                                wp_ulike('get');
+                                                wp_ulike( 'get', array( 'style' => 'wpulike-heart' ) );
                                             ?>
                                         </div>
                                     <?php  } ?>

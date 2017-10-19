@@ -62,8 +62,8 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
 } else {
     global $query_string;
 
-    $q_args = '&paged='. $paged. '&posts_per_page='. get_option( 'posts_per_page' );
-
+    $pere_page = auxin_get_option( 'portfolio_archive_items_perpage', 12 );
+    $q_args = '&paged='. $paged. '&posts_per_page='. $pere_page;
     // query the posts
     query_posts( $query_string . $q_args );
     // does this query has result?
@@ -79,7 +79,6 @@ if( true === $result ){
         include 'entry/portfolio-land.php';
 
     endwhile; // end of the loop.
-
 // if it is a shortcode base portfolio page
 } elseif( ! empty( $result ) ){
     echo $result;

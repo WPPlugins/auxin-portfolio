@@ -242,6 +242,8 @@ class AUXPFO {
      * @since    1.0.0
      */
     private static function single_activate() {
+        add_action( 'after_setup_theme', array( 'AUXPFO', 'flush' ) );
+
         do_action( 'auxpfo_activated', get_current_blog_id() );
     }
 
@@ -300,6 +302,17 @@ class AUXPFO {
      */
     public function template_path() {
         return apply_filters( 'auxin_portfolio_template_path', AUXPFO_PUB_DIR . '/templates/' );
+    }
+
+    /**
+     * Flush and perform some tasks on theme setup
+     *
+     * @since    1.0.0
+     */
+    public static function flush() {
+        // try to regenerate the asset files on plugin activation
+        auxin_add_custom_js();
+        auxin_add_custom_css();
     }
 
 

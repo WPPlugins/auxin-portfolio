@@ -12,7 +12,7 @@
  * Plugin Name:       Phlox Portfolio
  * Plugin URI:        http://averta.net/phlox/
  * Description:       Showcase your projects beautifully in Phlox theme
- * Version:           0.9.7
+ * Version:           1.0.1
  * Author:            averta
  * Author URI:        http://averta.net
  * License:           GPL2
@@ -51,7 +51,7 @@ if( is_admin() || false === get_transient( 'auxpfo_plugin_requirements_check' ) 
                 'name'               => __('Phlox Core Elements', 'auxin-portfolio'), // The plugin name.
                 'basename'           => 'auxin-elements/auxin-elements.php', // The plugin basename (typically the folder name and main php file)
                 'required'           => true,    // If true, the user will be notified with a notice to install the plugin.
-                'version'            => '1.3.14', // E.g. 1.0.0. If set, the active plugin must be this version or higher.
+                'version'            => '1.6.0', // E.g. 1.0.0. If set, the active plugin must be this version or higher.
                 'dependency'         => true,    // If true, and the plugin is activated, the plugin will be loaded before as a dependeny.
                 'is_callable'        => 'AUXELS' // If set, this callable will be be checked for availability to determine if a plugin is active.
             )
@@ -60,14 +60,10 @@ if( is_admin() || false === get_transient( 'auxpfo_plugin_requirements_check' ) 
         'themes' => array(
             array(
                 'name'               => __('Phlox', 'auxin-portfolio'), // The theme name.
-                'version'            => '1.6.18', // E.g. 1.0.0. If set, the active theme must be this version or higher.
+                'version'            => '1.8.0', // E.g. 1.0.0. If set, the active theme must be this version or higher.
                 'is_callable'        => '', // If set, this callable will be be checked for availability to determine if a theme is active.
                 'file_exists'        => get_template_directory() . '/auxin/auxin-include/auxin.php' // If set, this file will be checked for availability to determine if a theme is active.
             )
-        ),
-
-        'php' => array(
-            'version' => '5.3.0'    // The minimum PHP version for this plugin, otherwise, throw a notice
         ),
 
         'config' => array(

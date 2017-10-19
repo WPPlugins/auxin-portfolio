@@ -52,8 +52,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
 
     $options[] = array(
-        'title'       => __('Single Portfolio Style', 'auxin-portfolio'),
-        'description' => __('Specifies position of sidebar on single portfolio.', 'auxin-portfolio'),
+        'title'       => __('Single Portfolio Layout', 'auxin-portfolio'),
+        'description' => __('Specifies Layout style on single portfolio.', 'auxin-portfolio'),
         'id'          => 'portfolio_single_side_pos',
         'section'     => 'portfolio-section-single',
         'dependency'  => array(),
@@ -238,6 +238,14 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             'thumb-arrow-sticky'    => array(
                 'label'             => __('Sticky Thumbnail with Arrow', 'auxin-portfolio'),
                 'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
+            ),
+            'classic-title'    => array(
+                'label'             => __('Classic Project Navigation', 'auxin-portfolio'),
+                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
+            ),
+            'classic'    => array(
+                'label'             => __('Classic Project Navigation Without Title', 'auxin-portfolio'),
+                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
             )
         ),
         'type'       => 'radio-image',
@@ -343,7 +351,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'transport'   => 'refresh',
         'type'        => 'select',
         'choices'     => array(
-                    '1'  => '1', '2' => '2', '3' => '3',
+                    '2'  => '2', '3' => '3', '4' => '4',
         ),
         'default'     => '3'
     );
@@ -434,10 +442,11 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     // Sub section - portfolio Archive Page -------------------------------
 
     $sections[] = array(
-        'id'          => 'portfolio-section-archive',
-        'parent'      => 'portfolio-section', // section parent's id
-        'title'       => __( 'Portfolio Page', 'auxin-portfolio'),
-        'description' => __( 'Setting for portfolio Archive Page', 'auxin-portfolio')
+        'id'           => 'portfolio-section-archive',
+        'parent'       => 'portfolio-section', // section parent's id
+        'title'        => __( 'Portfolio Page', 'auxin-portfolio'),
+        'description'  => __( 'Preview Portfolio Page', 'auxin-portfolio'),
+        'preview_link' => get_post_type_archive_link('portfolio')
     );
 
 
@@ -506,7 +515,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                     'operator'=> '=='
                 )
         ),
-        'type'        => 'select',
+        'type'        => 'radio-image',
         'choices'     => array(
             'classic'                => __('Classic', 'auxin-portfolio' ),
             'classic-lightbox'       => __('Classic with lightbox style 1', 'auxin-portfolio' ),
@@ -515,6 +524,37 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             'overlay-boxed'          => __('Overlay title style 2', 'auxin-portfolio' ),
             'overlay-lightbox'       => __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
             'overlay-lightbox-boxed' => __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
+        ),
+        'choices'     => array(
+             // default template
+            'classic'       => array(
+                'label'     => __('Classic' , 'auxin-portfolio'),
+                'image'     => AUXPFO_ADMIN_URL . '/assets/images/ClassicLightbox.png'
+            ),
+            'classic-lightbox'     => array(
+                'label'     => __('Classic with lightbox style 1' , 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/ClassicLightbox1.webm webm'
+            ),
+            'classic-lightbox-boxed'       => array(
+                'label'     => __('Classic with lightbox style 2' , 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/ClassicLightbox2.webm webm'
+            ),
+            'overlay'       => array(
+                'label'     => __('Overlay title style 1', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle1.webm webm'
+            ),
+            'overlay-boxed' => array(
+                'label'     => __('Overlay title style 2', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle2.webm webm'
+            ),
+            'overlay-lightbox' => array(
+                'label'     => __('Overlay title with lightbox style 1', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox1.webm webm'
+            ),
+            'overlay-lightbox-boxed' => array(
+                'label'     => __('Overlay title with lightbox style 2', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox2.webm webm'
+            )
         ),
         'transport'   => 'refresh',
         'default'     => 'classic',
@@ -625,7 +665,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'default'     => '1',
     );
 
-if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
+    if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
         $options[] = array(
             'title'       => __('Display Like Button', 'auxin-portfolio'),
             'description' => sprintf(__('Enable it to display %s like button%s on portfolio portfolios. Please note WP Ulike plugin needs to be activaited to use this option.', 'auxin-portfolio'), '<strong>', '</strong>'),
@@ -636,13 +676,125 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
                     'id'      => 'portfolio_index_template_type',
                     'value'   => array('tiles-1'),
                     'operator'=> '!='
-            )
-        ),
+                )
+            ),
             'transport'   => 'refresh',
             'default'     => '1',
             'type'        => 'switch'
         );
     }
+
+    $options[] = array(
+        'title'       => __( 'Entry Box Background Color', 'auxin-portfolio' ),
+        'id'          => 'portfolio_classic_entry_box_background_color',
+        'description' => __( 'Specifies the background color for entry box.', 'auxin-portfolio' ),
+        'section'     => 'portfolio-section-archive',
+        'type'        => 'color',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_archive_grid_item_type',
+                'value'   => array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ),
+                'operator'=> '=='
+            ),
+            array(
+                'id'      => 'portfolio_index_template_type',
+                'value'   => array('grid-1', 'masonry-1'),
+                'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_classic_entry_box_background_color' ) );
+            }
+            return empty( $value ) ? '' : ".aux-archive .aux-item-classic .entry-main { background-color: $value; }";
+        },
+        'transport' => 'postMessage',
+        'default'   => ''
+    );
+
+    $options[] = array(
+        'title'       => __( 'Entry Box Border Color', 'auxin-portfolio' ),
+        'id'          => 'portfolio_classic_entry_box_border_color',
+        'description' => __( 'Specifies the border color for entry box.', 'auxin-portfolio' ),
+        'section'     => 'portfolio-section-archive',
+        'type'        => 'color',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_classic_entry_box_background_color',
+                'value'   => array(''),
+                'operator'=> '!='
+            ),
+            array(
+                'id'      => 'portfolio_archive_grid_item_type',
+                'value'   => array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ),
+                'operator'=> '=='
+            ),
+            array(
+                'id'      => 'portfolio_index_template_type',
+                'value'   => array('grid-1', 'masonry-1'),
+                'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_classic_entry_box_border_color' ) );
+            }
+            return empty( $value ) ? '' : ".aux-archive .aux-item-classic .entry-main { border-color: $value !important; }";
+        },
+        'transport' => 'postMessage',
+        'default'   => ''
+    );
+
+    $options[] = array(
+        'title'       => __( 'Background Color For Land Layout', 'auxin-portfolio' ),
+        'id'          => 'portfolio_land_side_background_color',
+        'description' => __( 'Specifies the background color for land layout.', 'auxin-portfolio' ),
+        'section'     => 'portfolio-section-archive',
+        'type'        => 'color',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_index_template_type',
+                'value'   => array('land-1'),
+                'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_land_side_background_color' ) );
+            }
+            return empty( $value ) ? '' : ".aux-archive .aux-item-land .aux-land-side { background-color: $value; }";
+        },
+        'transport' => 'postMessage',
+        'default'   => ''
+    );
+
+    $options[] = array(
+        'title'       => __( 'Border Color For Land Layout', 'auxin-portfolio' ),
+        'id'          => 'portfolio_land_side_border_color',
+        'description' => __( 'Specifies the border color for land layout.', 'auxin-portfolio' ),
+        'section'     => 'portfolio-section-archive',
+        'type'        => 'color',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_land_side_background_color',
+                'value'   => array(''),
+                'operator'=> '!='
+            ),
+            array(
+                'id'      => 'portfolio_index_template_type',
+                'value'   => array('land-1'),
+                'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_land_side_border_color' ) );
+            }
+            return empty( $value ) ? '' : ".aux-archive .aux-item-land .aux-land-side { border-color: $value !important; }";
+        },
+        'transport' => 'postMessage',
+        'default'   => ''
+    );
 
     $options[] = array(
         'title'       => __('Portfolio Sidebar Position', 'auxin-portfolio'),
@@ -950,6 +1102,118 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php')){
     }
 
     $options[] = array(
+        'title'       => __( 'Entry Box Background Color', 'auxin-portfolio' ),
+        'id'          => 'portfolio_taxonomy_classic_entry_box_background_color',
+        'description' => __( 'Specifies the background color for entry box.', 'auxin-portfolio' ),
+        'section'     => 'portfolio-section-taxonomy',
+        'type'        => 'color',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_taxonomy_grid_item_type',
+                'value'   => array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ),
+                'operator'=> '=='
+            ),
+            array(
+                'id'      => 'portfolio_taxonomy_template_type',
+                'value'   => array('grid-1', 'masonry-1'),
+                'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_classic_entry_box_background_color' ) );
+            }
+            return empty( $value ) ? '' : ".aux-archive.aux-tax .aux-item-classic .entry-main { background-color:$value; padding:25px 30px 5px } .aux-archive .aux-item-classic .entry-media { margin-bottom: 0 }";
+        },
+        'transport' => 'postMessage',
+        'default'   => ''
+    );
+
+    $options[] = array(
+        'title'       => __( 'Entry Box Border Color', 'auxin-portfolio' ),
+        'id'          => 'portfolio_taxonomy_classic_entry_box_border_color',
+        'description' => __( 'Specifies the border color for entry box.', 'auxin-portfolio' ),
+        'section'     => 'portfolio-section-taxonomy',
+        'type'        => 'color',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_taxonomy_classic_entry_box_background_color',
+                'value'   => array(''),
+                'operator'=> '!='
+            ),
+            array(
+                'id'      => 'portfolio_taxonomy_grid_item_type',
+                'value'   => array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ),
+                'operator'=> '=='
+            ),
+            array(
+                'id'      => 'portfolio_taxonomy_template_type',
+                'value'   => array('grid-1', 'masonry-1'),
+                'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_taxonomy_classic_entry_box_border_color' ) );
+            }
+            return empty( $value ) ? '' : ".aux-archive.aux-tax .aux-item-classic .entry-main { border-color: $value; border-top-width: 0 }";
+        },
+        'transport' => 'postMessage',
+        'default'   => ''
+    );
+
+    $options[] = array(
+        'title'       => __( 'Background Color For Land Layout', 'auxin-portfolio' ),
+        'id'          => 'portfolio_taxonomy_land_side_background_color',
+        'description' => __( 'Specifies the background color for land layout.', 'auxin-portfolio' ),
+        'section'     => 'portfolio-section-taxonomy',
+        'type'        => 'color',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_taxonomy_template_type',
+                'value'   => array('land-1'),
+                'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_taxonomy_land_side_background_color' ) );
+            }
+            return empty( $value ) ? '' : ".aux-archive.aux-tax .aux-item-land .aux-land-side { background-color:$value }";
+        },
+        'transport' => 'postMessage',
+        'default'   => ''
+    );
+
+    $options[] = array(
+        'title'       => __( 'Border Color For Land Layout', 'auxin-portfolio' ),
+        'id'          => 'portfolio_taxonomy_land_side_border_color',
+        'description' => __( 'Specifies the border color for land layout.', 'auxin-portfolio' ),
+        'section'     => 'portfolio-section-taxonomy',
+        'type'        => 'color',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_taxonomy_land_side_background_color',
+                'value'   => array(''),
+                'operator'=> '!='
+            ),
+            array(
+                'id'      => 'portfolio_taxonomy_template_type',
+                'value'   => array('land-1'),
+                'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_taxonomy_land_side_border_color' ) );
+            }
+            return empty( $value ) ? '' : ".aux-archive.aux-tax .aux-item-land .aux-land-side { border-color: $value !important; }";
+        },
+        'transport' => 'postMessage',
+        'default'   => ''
+    );
+
+    $options[] = array(
         'title'       => __('Taxonomy Page Sidebar Position', 'auxin-portfolio'),
         'description' => 'Specifies the position of sidebar on category & tag page.',
         'id'          => 'portfolio_taxonomy_sidebar_position',
@@ -1155,26 +1419,60 @@ function auxpfo_init_portfolio_post_type_and_metafields(){
 add_action( 'init', 'auxpfo_init_portfolio_post_type_and_metafields' );
 
 
-
-
 /**
- * Adds a mian css class indicator to body tag
+ * WP ULike Customization
  *
- * @param  array $classes  List of body css classes
- * @return array           The modified list of body css classes
  */
-/*
-function auxpfo_body_class( $classes ) {
-    return $classes;
+
+if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php' ) ) {
+
+    function auxpfo_respond_for_liked_data( $value, $id ) {
+
+        if( get_post_type( $id ) === 'portfolio' ){
+            return __( 'Like', 'auxin-portfolio' ) . ' (' . $value . ')' ;
+        } else {
+            return $value;
+        }
+
+    }
+    add_filter( 'wp_ulike_respond_for_liked_data' ,     'auxpfo_respond_for_liked_data',    10 ,    2 );
+    add_filter( 'wp_ulike_respond_for_not_liked_data' , 'auxpfo_respond_for_liked_data',    10 ,    2 );
+
+
+    function auxpfo_respond_for_unliked_data( $value, $id ) {
+
+        if( get_post_type( $id ) === 'portfolio' ){
+            return __( 'Unlike', 'auxin-portfolio' ) . ' (' . $value . ')' ;
+        } else {
+            return $value;
+        }
+
+    }
+    add_filter( 'wp_ulike_respond_for_unliked_data' ,   'auxpfo_respond_for_unliked_data',  10 ,    2 );
+
 }
-add_filter( 'body_class', 'auxpfo_body_class' );
-*/
 
 
-/*-----------------------------------------------------------------------------------*/
-/*  Add SiteOrigin class prefix and custom field classes path
-/*-----------------------------------------------------------------------------------*/
 
-// if ( auxin_is_plugin_active( 'so-widgets-bundle/so-widgets-bundle.php') ) {
 
-// }
+function auxpfo_add_single_portfolio_actions( $show_like_btn, $show_share_btn ){
+
+    if( function_exists( 'wp_ulike' ) && $show_like_btn ){
+        wp_ulike( 'get', array( 'style' => 'wpulike-heart' ) );
+    }
+    if( $show_share_btn ) {
+    ?>
+         <div class="aux-single-portfolio-share">
+             <div class="aux-tooltip-socials aux-tooltip-dark aux-socials aux-icon-left aux-medium">
+                 <span class="aux-icon auxicon-share"></span>
+                 <span class="aux-text"><?php _e( 'Share', 'auxin-portfolio' ); ?></span>
+             </div>
+         </div>
+    <?php
+    }
+
+}
+
+add_action( 'auxin_portfolio_single_portfolio_actions', 'auxpfo_add_single_portfolio_actions', 10, 2 );
+
+

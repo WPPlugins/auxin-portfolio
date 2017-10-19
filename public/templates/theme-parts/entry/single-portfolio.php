@@ -6,7 +6,6 @@
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( $post_class ); ?> role="article" >
-
         <?php
         $entry_main = '<div class="entry-main">';
         if( $has_attach ) {
@@ -24,48 +23,49 @@
         ?>
         <!-- end of entry main -->
 
-        <?php if( $show_side ) { ?>
-        <!-- start - Portfolio info -->
+        <?php if( $show_side ) {
 
-        <?php if( $sticky_sidebar ) {
+            $info_layout_bg         = auxin_get_post_meta( $post->ID, '_side_info_color' );
+            $info_layout_font_color = auxin_get_post_meta( $post->ID, '_side_info_font_color' );
+
+            if ( !empty( $info_layout_bg ) ){
+
+                $layout_bg = ' background-color: ' . $info_layout_bg . ';';
+                $layout_mg = ' aux-layout-margin' ;
+                echo '<div class="layout-bg" style=" ' . esc_attr ( $layout_bg ) . ' "></div>';
+
+            }
+
+            $info_layout_font_color = 'light' == $info_layout_font_color ? ' aux-text-color-light' : 'aux-text-color-dark' ;
+            $header_class           = isset ( $layout_mg ) ? esc_attr ( $info_layout_font_color )  . esc_attr ( $layout_mg ) : esc_attr ( $info_layout_font_color );
+            $header_styles          = isset ( $layout_bg ) ? 'style="'. esc_attr( $layout_bg ) . '"' : '' ;
+
+        if( $sticky_sidebar ) {
             // 45 is the space between site header and the side area
-            $sticky_header_height = ( auxin_get_option('site_header_top_sticky') ? auxin_get_option('site_header_container_scaled_height') : 0 ) + 45;
+            $sticky_header_height = ( auxin_get_option('site_header_top_sticky') ? auxin_get_option('site_header_container_scaled_height') : 0 ) + 45 ;
         ?>
-        <div class="entry-side aux-sticky-position" data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>" data-boundaries="true">
+        <div class="entry-side aux-sticky-position <?php echo esc_attr( $header_class );?>"  <?php echo $header_styles ;?>  data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>" data-boundaries="true">
         <?php } else { ?>
-        <div class="entry-side">
+        <div class="entry-side <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  >
         <?php } ?>
             <div class="entry-overview-container">
                 <?php
-                // get overview context
                 $_overview = auxin_get_post_meta( $post->ID, '_overview', '' );
 
                 if( $_overview || $show_actions ) {
                     if( $_overview ){
-                        echo '<div class="entry-side-overview">' . do_shortcode( $_overview ) . '</div>';
-                    }
-                    if( $show_actions ) { ?>
-                    <div class="entry-actions">
-                    <?php
-                    if( function_exists( 'wp_ulike' ) && $show_like_btn ){
-                        echo aunin_wp_ulike_plugin_btn( array( 'theme_class' => 'wpulike-heart' ) );
-                    }
-                    if( $show_share_btn ) { ?>
-                         <div class="aux-single-portfolio-share">
-                             <div class="aux-tooltip-socials aux-tooltip-dark aux-socials aux-icon-left aux-medium">
-                                 <span class="aux-icon auxicon-share"></span>
-                                 <span class="aux-text"><?php _e( 'Share', 'auxin-portfolio' ); ?></span>
-                             </div>
-                         </div>
-                    <?php
-                    }
-                    ?>
-                    </div>
-                <?php }
-                } ?>
-            </div>
 
-                <?php
+                        echo '<div class="entry-side-overview">'. do_shortcode( $_overview ). '</div>';
+                    }
+                    if( $show_actions ) {
+                        echo '<div class="entry-actions">';
+                        do_action('auxin_portfolio_single_portfolio_actions', $show_like_btn, $show_share_btn );
+                        echo '</div>';
+                    }
+                }
+        ?>
+            </div>
+        <?php
 
                 if( $display_cat ) {
                     // get portfolio categories
@@ -143,7 +143,7 @@
                 <?php }
                 } // End of displaying condition
                 ?>
-            </div>
+
         </div>
         <!-- end - Portfolio info -->
         <?php }
@@ -157,9 +157,46 @@
         echo '<div class="clear"></div>';
 
         // create pagination for page content
-        wp_link_pages( array( 'before' => '<div class="page-links"><span>' . __( 'Pages:', THEME_DOMAIN) .'</span>', 'after' => '</div>' ) );
+        wp_link_pages( array( 'before' => '<div class="page-links"><span>' . __( 'Pages:', 'auxin-portfolio') .'</span>', 'after' => '</div>' ) );
 
         ?>
+    <?php
+        // get next/prev portfolio button
+        if( 'default' == $display_next_pre = auxin_get_post_meta( $post->ID, '_show_next_prev_nav', 'default' ) ){
+            $display_next_pre = auxin_get_option( 'show_portfolio_single_next_prev_nav', false );
+        }
+
+        $display_next_pre = auxin_is_true( $display_next_pre ) ;
+
+        if( $display_next_pre && ( !empty( $info_layout_bg ) ) ) {
+
+            if( 'default' == $next_prev_skin = auxin_get_post_meta( $post->ID, '_next_prev_nav_skin', 'default' ) ){
+                $next_prev_skin = auxin_get_option( 'portfolio_single_next_prev_nav_skin', false );
+            }
+
+            $args = array(
+                'prev_text'      => __( 'Previous Portfolio', 'auxin-portfolio' ),
+                'next_text'      => __( 'Next Portfolio'    , 'auxin-portfolio' ),
+                'taxonomy'       => 'portfolio-cat',
+                'skin'           => $next_prev_skin // minimal, thumb-no-arrow, thumb-arrow, boxed-image
+            );
+
+            if ( 'classic' == $next_prev_skin ) {
+
+                $args['prev_text'] = __( 'Prev', 'auxin-portfolio' ) ;
+                $args['next_text'] = __( 'Next ', 'auxin-portfolio' ) ;
+
+            } elseif ( 'classic-title' == $next_prev_skin ){
+
+                $args['prev_text'] = __( 'Previous Project', 'auxin-portfolio' ) ;
+                $args['next_text'] = __( 'Next Project', 'auxin-portfolio' ) ;
+
+            }
+
+            auxin_single_page_navigation( $args );
+
+        }
+
+    ?>
 
 </article> <!-- end article -->
-

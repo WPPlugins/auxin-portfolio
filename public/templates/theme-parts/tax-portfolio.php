@@ -5,9 +5,11 @@
 $paged            = max( 1, get_query_var('paged'), get_query_var('page') );
 // get portfolio template type id
 $portfolio_taxonomy_template = auxin_get_option( 'portfolio_taxonomy_template_type', 'grid-1' );
+
 // @TODO: we should use portfolio_archive_items_perpage for portfolio per page in both portfolio archive and taxonomy
 // get template type
 $template_type = strstr( $portfolio_taxonomy_template, '-', true );
+
 // posts perpage
 $per_page         = get_option( 'posts_per_page' );
 
@@ -33,7 +35,7 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
         'desktop_cnum'                => auxin_get_option( 'portfolio_taxonomy_column_number' ),
         'tablet_cnum'                 => auxin_get_option( 'portfolio_taxonomy_column_number_tablet' ),
         'phone_cnum'                  => auxin_get_option( 'portfolio_taxonomy_column_number_mobile' ),
-        'layout'                      => 'grid',
+        'layout'                      => $template_type,
         'tag'                         => '',
         'extra_classes'               => '',
         'custom_el_id'                => '',
