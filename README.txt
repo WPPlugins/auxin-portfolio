@@ -6,8 +6,8 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: ajaxload, page-builder, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
 Requires PHP: 5.3
 Requires at least: 4.6
-Tested up to: 4.8.2
-Stable tag: 1.0.1
+Tested up to: 4.8.3
+Stable tag: 1.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -121,7 +121,16 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Changelog ==
 
-= Version 1.0.1 / (19.11.2017) =
+= Version 1.1.0 / (23.10.2017) =
+- [New]: New layouts added to portfolio single pages.
+- [New]: New option for adding overview title added to portfolio pages.
+- [New]: New option for changing overview alignment added to portfolio pages.
+- [Improvement]: Improvement in responsivess of single portfolio page.
+- [Improvement]: Missing styles added to portfolio pages.
+- [Fix]: An issue with displaying portdolio metadatas in customizer fixed.
+- [Fix]: Issue with next and previous navigation in single portdolio page fixed.
+
+= Version 1.0.1 / (19.10.2017) =
 - [Improvement]: New options and templates for portfolio single page added
 - [Improvement]: Applying some changes based on latest changes in auxin framework
 
@@ -139,5 +148,5 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Upgrade Notice ==
 
-= 1.0.1 =
-- [Improvement]: New options and templates for portfolio single page added
+= 1.1.0 =
+- [New]: New layouts added to portfolio single pages.

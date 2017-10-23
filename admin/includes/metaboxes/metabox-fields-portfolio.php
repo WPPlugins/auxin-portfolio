@@ -64,4 +64,15 @@ function auxin_push_metabox_models_portfolio( $models ){
 add_filter( 'auxin_admin_metabox_models_portfolio', 'auxin_push_metabox_models_portfolio' );
 
 
+/**
+ * Removes sidebar layout options from portfolio metabox fields
+ *
+ * @param  array  $models The list of metabox models
+ *
+ * @return array  The list of filtered metabox models
+ */
+function auxin_remove_sidebar_metabox_models( $models ){
+    return auxin_remove_from_metabox_hub( $models, array( "field_ids" => array( "page_layout", "page_sidebar_style" ) ) );
+}
+add_filter( 'auxin_admin_metabox_models_portfolio', 'auxin_remove_sidebar_metabox_models', 27, 1 );
 

@@ -71,6 +71,7 @@ if ( ! function_exists('auxpfo_get_portfolio_config') ) {
             'the_media'         => '',
             'the_attach'        => '',
             'has_attach'        => false,
+            'has_side_meta'     => true,
             'post_class'        => '',
             'media_parent_class'=> '',
             'media_class'       => '',
@@ -94,28 +95,56 @@ if ( ! function_exists('auxpfo_get_portfolio_config') ) {
             $side_pos = auxin_get_option( 'portfolio_single_side_pos', 'right' );
         }
 
+        // whether to show ro hide the portfolio metadata info
+        if( 'default' == $has_side_meta = auxin_get_post_meta( $post->ID, '_show_side_info_meta', 'default' ) ){
+            $has_side_meta = auxin_get_option( 'portfolio_single_display_side_info_meta', '1' );
+        }
+        $args['has_side_meta'] = auxin_is_true( $has_side_meta );
+
+        $string_dash_pos = strpos( $side_pos, '-' );
+
+        if( $args['has_side_meta'] ){
+            // possible values 'reverse' (flip the side info), 'down' (metadata under overview) and 'normal' (default direction)
+            $side_meta_status = false !== $string_dash_pos ? substr( $side_pos, $string_dash_pos + 1 ) : 'normal';
+        } else {
+            $side_meta_status = 'hide';
+        }
+
+        // remove extra suffix
+        $side_pos = $string_dash_pos ? substr( $side_pos, 0, $string_dash_pos ) : $side_pos;
+
         // get display_cat
         if( 'default' == $display_cat = auxin_get_post_meta( $post->ID, '_side_info_dicplay_cat', 'default' ) ){
             $display_cat = auxin_get_option( 'portfolio_single_display_category', true );
         }
-        $args['display_cat'] = ( $display_cat == "yes" || $display_cat === true )? true: false;
+        $args['display_cat'] = auxin_is_true( $display_cat );
 
          // get display_tag
         if( 'default' == $display_tag = auxin_get_post_meta( $post->ID, '_side_info_dicplay_tag', 'default' ) ){
             $display_tag = auxin_get_option( 'portfolio_single_display_tag', true );
         }
-        $args['display_tag'] = ($display_tag == "yes" || $display_tag === true )? true: false;
+        $args['display_tag'] = auxin_is_true( $display_tag );
+
+        if( 'default' == $_alignment = auxin_get_post_meta( $post->ID, '_overview_info_alignment', 'default' ) ){
+            $_alignment = auxin_get_option( 'portfolios_overview_info_alignment', true );
+        }
+        $args['post_class'] .= 'center' == $_alignment ? ' aux-text-align-' . $_alignment : '';
 
         if ( 'bottom' != $side_pos ) {
             if( 'default' == $sticky_sidebar = auxin_get_post_meta( $post->ID, '_sticky_sidebar', 'default' ) ){
-                $sticky_sidebar = auxin_get_option( 'portfolio_single_stcky_sidebar', false );
+                $sticky_sidebar = auxin_get_option( 'portfolio_single_sticky_sidebar', false );
             }
             // sticky sidebar
             $args['sticky_sidebar'] = auxin_is_true( $sticky_sidebar );
+            $args['post_class']    .= $args['sticky_sidebar'] ? ' aux-sticky-side' : '';
         }
+
         // specify the side position
-        $args['post_class']  .= 'aux-side-' . $side_pos;
         $args['side_pos']     = $side_pos;
+
+        // side position and metadata direction
+        $args['post_class']  .= ' aux-side-' . $side_pos;
+        $args['post_class']  .= ' aux-side-meta-' . $side_meta_status;
 
         switch ( $media_layout ) {
             case 'classic':

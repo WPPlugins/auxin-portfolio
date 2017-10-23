@@ -12,14 +12,14 @@
  * Plugin Name:       Phlox Portfolio
  * Plugin URI:        http://averta.net/phlox/
  * Description:       Showcase your projects beautifully in Phlox theme
- * Version:           1.0.1
+ * Version:           1.1.0
  * Author:            averta
  * Author URI:        http://averta.net
  * License:           GPL2
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       auxin-portfolio
  * Domain Path:       /languages
- * Tested up to: 	  4.8.1
+ * Tested up to: 	  4.8.3
  */
 
 // If this file is called directly, abort.

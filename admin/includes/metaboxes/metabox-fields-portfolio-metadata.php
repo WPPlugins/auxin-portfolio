@@ -49,6 +49,36 @@ function auxpfo_metabox_fields_portfolio_metadata(){
         ),
 
         array(
+            'title'         => __('Overview Title', 'auxin-portfolio'),
+            'description'   => __('Specifies an optional title for project overview.', 'auxin-portfolio'),
+            'id'            => '_overview_title',
+            'type'          => 'text',
+            'default'       => ''
+        ),
+
+        array(
+            'title'         => __('Overview Alignment', THEME_DOMAIN),
+            'description'   => __('Specifies alignment for the project overview and corresponding information.', THEME_DOMAIN),
+            'id'            => '_overview_info_alignment',
+            'type'          => 'radio-image',
+            'default'       => 'default',
+            'choices'       => array(
+                'default' => array(
+                    'label'     => __('Default', THEME_DOMAIN),
+                    'css_class' => 'axiAdminIcon-default',
+                ),
+                'left' => array(
+                    'label'     => __('Left', THEME_DOMAIN),
+                    'css_class' => 'axiAdminIcon-text-align-left'
+                ),
+                'center' => array(
+                    'label'     => __('Center', THEME_DOMAIN),
+                    'css_class' => 'axiAdminIcon-text-align-center'
+                )
+            )
+        ),
+
+        array(
             'title'         => __('Info Layout', 'auxin-portfolio'),
             'description'   => __('Specifies the alignment of metadata column. (Default: "right" for LTR websites and "left" for RTL ones)', 'auxin-portfolio'),
             'id'            => '_side_info_pos',
@@ -61,22 +91,57 @@ function auxpfo_metabox_fields_portfolio_metadata(){
                     'image' => AUXIN_URL . 'images/visual-select/default4.svg'
                 ),
                 'right'   => array(
-                    'label' => __('Right', 'auxin-portfolio'),
+                    'label' => __('Info on Right', 'auxin-portfolio'),
                     'image' => AUXIN_URL . 'images/visual-select/portfolio-single-classic.svg'
                 ),
                 'left'   => array(
-                    'label' => __('Left', 'auxin-portfolio'),
+                    'label' => __('Info on Left', 'auxin-portfolio'),
                     'image' => AUXIN_URL . 'images/visual-select/portfolio-single-classic-left-algin.svg'
                 ),
                 'top'   => array(
-                    'label' => __('Top', 'auxin-portfolio'),
+                    'label' => __('Info on Top', 'auxin-portfolio'),
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                ),
+                'top-reverse'   => array(
+                    'label' => __('Info on Top - Direction reverse', 'auxin-portfolio'),
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                ),
+                'top-down'   => array(
+                    'label' => __('Info on Top - Metadata Below', 'auxin-portfolio'),
                     'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
                 ),
                 'bottom'   => array(
-                    'label' => __('Bottom', 'auxin-portfolio'),
+                    'label' => __('Info on Bottom', 'auxin-portfolio'),
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                ),
+                'bottom-reverse'   => array(
+                    'label' => __('Info on Bottom - Direction reverse', 'auxin-portfolio'),
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                ),
+                'bottom-down'   => array(
+                    'label' => __('Info on Bottom - Metadata Below', 'auxin-portfolio'),
                     'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
                 )
             )
+        ),
+
+        array(
+            'title'         => __('Sticky Side Area', 'auxin-portfolio'),
+            'description'   => __('Enable it to stick the side area on page while scrolling.', 'auxin-portfolio'),
+            'id'            => '_sticky_sidebar',
+            'type'          => 'select',
+            'default'       => 'default',
+            'choices'       => array(
+                'default'   => __('Theme Default', 'auxin-portfolio'),
+                'yes'   => __('Yes', 'auxin-portfolio'),
+                'no'   =>  __('No', 'auxin-portfolio'),
+            ),
+            'dependency'    => array(
+                array(
+                    'id' => '_side_info_pos',
+                    'value' => array( 'right', 'left' )
+                )
+            ),
         ),
 
         array(
@@ -196,18 +261,17 @@ function auxpfo_metabox_fields_portfolio_metadata(){
             'default'       => 'default'
         ),
 
-
         array(
-            'title'         => __('Sticky Side Area', 'auxin-portfolio'),
-            'description'   => __('Enable it to stick the side area on page while scrolling.', 'auxin-portfolio'),
-            'id'            => '_sticky_sidebar',
+            'title'         => __('Display Portfolio Meta Info', 'auxin-portfolio'),
+            'description'   => __('Enable this option to display extra inormation about this portfolio.', 'auxin-portfolio'),
+            'id'            => '_show_side_info_meta',
             'type'          => 'select',
             'default'       => 'default',
             'choices'       => array(
                 'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
-            ),
+                'yes'       => __('Yes', 'auxin-portfolio'),
+                'no'        => __('No', 'auxin-portfolio'),
+            )
         ),
 
         array(
@@ -218,9 +282,16 @@ function auxpfo_metabox_fields_portfolio_metadata(){
             'default'       => 'default',
             'choices'       => array(
                 'default'   => __('Theme Default', 'auxin-portfolio'),
-                'yes'   => __('Yes', 'auxin-portfolio'),
-                'no'   =>  __('No', 'auxin-portfolio'),
+                'yes'       => __('Yes', 'auxin-portfolio'),
+                'no'        => __('No', 'auxin-portfolio'),
             ),
+            'dependency'  => array(
+                array(
+                     'id'      => '_show_side_info_meta',
+                     'value'   => array('yes', 'default'),
+                     'operator'=> '=='
+                )
+            )
         ),
 
         array(
@@ -234,6 +305,13 @@ function auxpfo_metabox_fields_portfolio_metadata(){
                 'yes'   => __('Yes', 'auxin-portfolio'),
                 'no'   =>  __('No' , 'auxin-portfolio'),
             ),
+            'dependency'  => array(
+                array(
+                     'id'      => '_show_side_info_meta',
+                     'value'   => array('yes', 'default'),
+                     'operator'=> '=='
+                )
+            )
         ),
 
         array(
@@ -241,7 +319,14 @@ function auxpfo_metabox_fields_portfolio_metadata(){
             'description'   => __('Specifies an URL for action button in order to lunch the project\'s webpage. Leave it empty if you don`t need Lunch Project Button.', 'auxin-portfolio'),
             'id'            => '_lunch_button_url',
             'type'          => 'text',
-            'default'       => ''
+            'default'       => '',
+            'dependency'  => array(
+                array(
+                     'id'      => '_show_side_info_meta',
+                     'value'   => array('yes', 'default'),
+                     'operator'=> '=='
+                )
+            )
         )
 
     );
@@ -256,7 +341,14 @@ function auxpfo_metabox_fields_portfolio_metadata(){
                     'description'   => '',
                     'id'            => '_auxin_meta_' . $metadata_info['id'],
                     'type'          => 'text',
-                    'default'       => ''
+                    'default'       => '',
+                    'dependency'  => array(
+                        array(
+                             'id'      => '_show_side_info_meta',
+                             'value'   => array('yes', 'default'),
+                             'operator'=> '=='
+                        )
+                    )
                 );
             }
         }
