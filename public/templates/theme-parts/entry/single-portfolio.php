@@ -162,6 +162,8 @@
             $display_next_pre = auxin_get_option( 'show_portfolio_single_next_prev_nav', false );
         }
 
+        $next_prev_navigation = '';
+
         if( auxin_is_true( $display_next_pre ) ) {
             if( 'default' == $next_prev_skin = auxin_get_post_meta( $post->ID, '_next_prev_nav_skin', 'default' ) ){
                 $next_prev_skin = auxin_get_option( 'portfolio_single_next_prev_nav_skin', false );

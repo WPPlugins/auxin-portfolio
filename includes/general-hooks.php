@@ -106,15 +106,15 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'default'     => 'default',
         'choices'     => array(
             'default' => array(
-                'label'     => __('Default', THEME_DOMAIN),
+                'label'     => __('Default', 'auxin-portfolio'),
                 'css_class' => 'axiAdminIcon-default',
             ),
             'left' => array(
-                'label'     => __('Left', THEME_DOMAIN),
+                'label'     => __('Left', 'auxin-portfolio'),
                 'css_class' => 'axiAdminIcon-text-align-left'
             ),
             'center' => array(
-                'label'     => __('Center', THEME_DOMAIN),
+                'label'     => __('Center', 'auxin-portfolio'),
                 'css_class' => 'axiAdminIcon-text-align-center'
             )
         ),
@@ -171,38 +171,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'type'        => 'switch'
     );
 
-
-    $options[] =    array(
-        'title'       => __('Single portfolio Sidebar Style', 'auxin-portfolio'),
-        'description' => 'Specifies style of sidebar on single portfolio.',
-        'id'          => 'portfolio_single_sidebar_decoration',
-        'section'     => 'portfolio-section-single',
-        'dependency'  => array(
-            array(
-                 'id'      => 'portfolio_single_sidebar_position',
-                 'value'   => 'no-sidebar',
-                 'operator'=> '!='
-            )
-        ),
-        'transport'   => 'postMessage',
-        'post_js'     => '$(".single-portfolio main.aux-single").alterClass( "aux-sidebar-style-*", "aux-sidebar-style-" + to );',
-        'choices'     => array(
-            'simple'        => array(
-                'label'     => __( 'Simple' , 'auxin-portfolio'),
-                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-1.svg'
-            ),
-            'border'        => array(
-                'label'     => __( 'Bordered Sidebar' , 'auxin-portfolio'),
-                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-2.svg'
-            ),
-            'overlap'       => array(
-                'label'     => __( 'Overlap Background' , 'auxin-portfolio'),
-                'image'     => AUXIN_URL . 'images/visual-select/sidebar-style-3.svg'
-            )
-        ),
-        'type'       => 'radio-image',
-        'default'    => 'border'
-    );
 
 
     $options[] = array(
@@ -267,6 +235,911 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'type'       => 'radio-image',
         'default'    => 'minimal'
     );
+
+
+    // Sub section - Portfolio Single Page -------------------------------
+
+    $sections[] = array(
+        'id'           => 'portfolio-section-single-titlebar',
+        'parent'       => 'portfolio-section', // section parent's id
+        'title'        => __( 'Portfolio Title', 'auxin-portfolio' ),
+        'description'  => __( 'Preview a portfolio page', 'auxin-portfolio' ),
+        'preview_link' => auxin_get_last_post_permalink( array( 'post_type' => 'portfolio' ) )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Display Title Bar Section', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to show the title section.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_show',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '0'
+    );
+
+    $options[] = array(
+        'title'         => __( 'Layout presets', 'auxin-portfolio' ),
+        'description'   => '',
+        'id'            => 'portfolio_title_bar_preset',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'radio-image',
+        'default'       => 'normal_title_1',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices'       => array(
+            'normal_title_1' => array(
+                'label'   => __( 'Default', 'auxin-portfolio' ),
+                'image'   => AUXIN_URL . 'images/visual-select/titlebar-style-4.svg',
+                'presets' => array(
+                    'portfolio_title_bar_content_width_type'      => 'boxed',
+                    'portfolio_title_bar_content_section_height'  => 'auto',
+                    'portfolio_title_bar_heading_bordered'        => 0,
+                    'portfolio_title_bar_heading_boxed'           => 0,
+                    'portfolio_title_bar_meta_enabled'            => 0,
+                    'portfolio_title_bar_bread_enabled'           => 1,
+                    'portfolio_title_bar_bread_bordered'          => 0,
+                    'portfolio_title_bar_bread_sep_style'         => 'arrow',
+                    'portfolio_title_bar_text_align'              => 'left',
+                    'portfolio_title_bar_vertical_align'          => 'top',
+                    'portfolio_title_bar_scroll_arrow'            => 'none',
+                    'portfolio_title_bar_color_style'             => 'dark',
+                    'portfolio_title_bar_overlay_color'           => ''
+                )
+            ),
+            'normal_bg_light_1' => array(
+                'label'   => __( 'Title bar with light overlay which is aligned center', 'auxin-portfolio' ),
+                'image'   => AUXIN_URL . 'images/visual-select/titlebar-style-1.svg',
+                'presets' => array(
+                    'portfolio_title_bar_content_width_type'      => 'boxed',
+                    'portfolio_title_bar_content_section_height'  => 'auto',
+                    'portfolio_title_bar_heading_bordered'        => 0,
+                    'portfolio_title_bar_heading_boxed'           => 0,
+                    'portfolio_title_bar_bread_enabled'           => 1,
+                    'portfolio_title_bar_bread_bordered'          => 0,
+                    'portfolio_title_bar_bread_sep_style'         => 'arrow',
+                    'portfolio_title_bar_text_align'              => 'center',
+                    'portfolio_title_bar_vertical_align'          => 'top',
+                    'portfolio_title_bar_scroll_arrow'            => 'none',
+                    'portfolio_title_bar_color_style'             => 'dark',
+                    'portfolio_title_bar_overlay_color'           => ''
+                )
+            ),
+            'full_bg_light_1' => array(
+                'label'   => __( 'Fullscreen title bar with light overlay on background', 'auxin-portfolio' ),
+                'image'   => AUXIN_URL . 'images/visual-select/titlebar-style-2.svg',
+                'presets' => array(
+                    'portfolio_title_bar_content_width_type'      => 'boxed',
+                    'portfolio_title_bar_content_section_height'  => 'full',
+                    'portfolio_title_bar_heading_bordered'        => 0,
+                    'portfolio_title_bar_heading_boxed'           => 0,
+                    'portfolio_title_bar_bread_enabled'           => 1,
+                    'portfolio_title_bar_bread_bordered'          => 1,
+                    'portfolio_title_bar_bread_sep_style'         => 'slash',
+                    'portfolio_title_bar_text_align'              => 'center',
+                    'portfolio_title_bar_vertical_align'          => 'middle',
+                    'portfolio_title_bar_scroll_arrow'            => 'round',
+                    'portfolio_title_bar_color_style'             => 'dark',
+                    'portfolio_title_bar_overlay_color'           => 'rgba(255,255,255,0.50)'
+                )
+            ),
+            'full_bg_dark_1' => array(
+                'label'   => __( 'Fullscreen title bar with dark overlay on background', 'auxin-portfolio' ),
+                'image'   => AUXIN_URL . 'images/visual-select/titlebar-style-3.svg',
+                'presets' => array(
+                    'portfolio_title_bar_content_width_type'      => 'boxed',
+                    'portfolio_title_bar_content_section_height'  => 'full',
+                    'portfolio_title_bar_heading_bordered'        => 0,
+                    'portfolio_title_bar_heading_boxed'           => 0,
+                    'portfolio_title_bar_bread_enabled'           => 1,
+                    'portfolio_title_bar_bread_bordered'          => 0,
+                    'portfolio_title_bar_bread_sep_style'         => 'slash',
+                    'portfolio_title_bar_text_align'              => 'center',
+                    'portfolio_title_bar_vertical_align'          => 'middle',
+                    'portfolio_title_bar_scroll_arrow'            => 'round',
+                    'portfolio_title_bar_color_style'             => 'light',
+                    'portfolio_title_bar_overlay_color'           => 'rgba(0,0,0,0.6)'
+                )
+            ),
+            'full_bg_dark_2' => array(
+                'label'   => __( 'Fullscreen title bar with border around the title', 'auxin-portfolio' ),
+                'image'   => AUXIN_URL . 'images/visual-select/titlebar-style-6.svg',
+                'presets' => array(
+                    'portfolio_title_bar_content_width_type'      => 'boxed',
+                    'portfolio_title_bar_content_section_height'  => 'full',
+                    'portfolio_title_bar_heading_bordered'        => 1,
+                    'portfolio_title_bar_heading_boxed'           => 0,
+                    'portfolio_title_bar_bread_enabled'           => 0,
+                    'portfolio_title_bar_bread_bordered'          => 1,
+                    'portfolio_title_bar_bread_sep_style'         => 'slash',
+                    'portfolio_title_bar_text_align'              => 'center',
+                    'portfolio_title_bar_vertical_align'          => 'middle',
+                    'portfolio_title_bar_scroll_arrow'            => 'round',
+                    'portfolio_title_bar_color_style'             => 'dark',
+                    'portfolio_title_bar_overlay_color'           => 'rgba(250,250,250,0.3)'
+                )
+            ),
+            'full_bg_dark_3' => array(
+                'label'   => __( 'Fullscreen title bar with dark box around the title', 'auxin-portfolio' ),
+                'image'   => AUXIN_URL . 'images/visual-select/titlebar-style-7.svg',
+                'presets' => array(
+                    'portfolio_title_bar_content_width_type'      => 'boxed',
+                    'portfolio_title_bar_content_section_height'  => 'full',
+                    'portfolio_title_bar_heading_bordered'        => 0,
+                    'portfolio_title_bar_heading_boxed'           => 1,
+                    'portfolio_title_bar_bread_enabled'           => 0,
+                    'portfolio_title_bar_bread_bordered'          => 0,
+                    'portfolio_title_bar_bread_sep_style'         => 'slash',
+                    'portfolio_title_bar_text_align'              => 'center',
+                    'portfolio_title_bar_vertical_align'          => 'middle',
+                    'portfolio_title_bar_scroll_arrow'            => 'round',
+                    'portfolio_title_bar_color_style'             => 'light',
+                    'portfolio_title_bar_overlay_color'           => 'rgba(0,0,0,0.5)'
+                )
+            ),
+            'normal_bg_dark_1' => array(
+                'label'   => __( 'Title aligned left with dark overlay on background', 'auxin-portfolio' ),
+                'image'   => AUXIN_URL . 'images/visual-select/titlebar-style-5.svg',
+                'presets' => array(
+                    'portfolio_title_bar_content_width_type'      => 'boxed',
+                    'portfolio_title_bar_content_section_height'  => 'auto',
+                    'portfolio_title_bar_heading_bordered'        => 0,
+                    'portfolio_title_bar_heading_boxed'           => 0,
+                    'portfolio_title_bar_bread_enabled'           => 1,
+                    'portfolio_title_bar_bread_bordered'          => 0,
+                    'portfolio_title_bar_bread_sep_style'         => 'gt',
+                    'portfolio_title_bar_text_align'              => 'left',
+                    'portfolio_title_bar_vertical_align'          => 'bottom',
+                    'portfolio_title_bar_scroll_arrow'            => 'none',
+                    'portfolio_title_bar_color_style'             => 'light',
+                    'portfolio_title_bar_overlay_color'           => 'rgba(0,0,0,0.3)'
+                )
+            ),
+            'full_bg_dark_4' => array(
+                'label'   => __( 'Tile overlaps the title area section and is aligned center', 'auxin-portfolio' ),
+                'image'   => AUXIN_URL . 'images/visual-select/titlebar-style-8.svg',
+                'presets' => array(
+                    'portfolio_title_bar_content_width_type'      => 'boxed',
+                    'portfolio_title_bar_content_section_height'  => 'auto',
+                    'portfolio_title_bar_heading_bordered'        => 0,
+                    'portfolio_title_bar_heading_boxed'           => 1,
+                    'portfolio_title_bar_bread_enabled'           => 1,
+                    'portfolio_title_bar_bread_bordered'          => 1,
+                    'portfolio_title_bar_bread_sep_style'         => 'gt',
+                    'portfolio_title_bar_text_align'              => 'center',
+                    'portfolio_title_bar_vertical_align'          => 'bottom-overlap',
+                    'portfolio_title_bar_scroll_arrow'            => 'none',
+                    'portfolio_title_bar_color_style'             => 'light',
+                    'portfolio_title_bar_overlay_color'           => 'rgba(0,0,0,0.5)'
+                )
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Enable advanced setting', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to customize preset layouts.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_enable_customize',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '0',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+    );
+
+    $options[] = array(
+        'title'         => __( 'Content Width', 'auxin-portfolio' ),
+        'description'   => '',
+        'id'            => 'portfolio_title_bar_content_width_type',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'radio-image',
+        'default'       => 'boxed',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices'       => array(
+            'boxed' => array(
+                'label'     => __( 'Boxed', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-content-boxed',
+            ),
+            'semi-full' => array(
+                'label'     => __( 'Full Width Content with Space on Sides', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-content-full-with-spaces'
+            ),
+            'full' => array(
+                'label'     => __( 'Full Width Content', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-content-full'
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Title Section Height', 'auxin-portfolio' ),
+        'description'   => '',
+        'id'            => 'portfolio_title_bar_content_section_height',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'select',
+        'default'       => 'auto',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices'       => array(
+            'auto'  => __( 'Auto Height', 'auxin-portfolio' ),
+            'full'  => __( 'Full Height', 'auxin-portfolio' )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Vertical Position', 'auxin-portfolio' ),
+        'description'   => __( 'Specifies vertical alignment of title and subtitle.', 'auxin-portfolio' ) . "<br/>".
+                           __( 'Note: Parallax feature in not available for "Bottom Overlap" vertical mode.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_vertical_align',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'select',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices'            => array(
+            'top'            => __( 'Top'    , 'auxin-portfolio' ),
+            'middle'         => __( 'Middle' , 'auxin-portfolio' ),
+            'bottom'         => __( 'Bottom' , 'auxin-portfolio' ),
+            'bottom-overlap' => __( 'Bottom Overlap', 'auxin-portfolio' )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Scroll Down Arrow', 'auxin-portfolio' ),
+        'description'   => __( 'This option only applies if section height is "Full Height".', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_scroll_arrow',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'radio-image',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_content_section_height',
+                 'value'   => 'full',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_vertical_align',
+                 'value'   => array('top', 'middle', 'bottom'),
+                 'operator'=> '=='
+            )
+        ),
+        'choices'       => array(
+            'none' => array(
+                'label'     => __( 'None', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-none'
+            ),
+            'round' => array(
+                'label'     => __( 'Round', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-scroll-down-arrow-outline'
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Border for Heading', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to display a border around the title and subtitle area.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_heading_bordered',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '0',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+    );
+
+    $options[] = array(
+        'title'         => __( 'Boxed Title', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to wrap the title and subtitle in a box with background color.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_heading_boxed',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '0',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+    );
+
+    $options[] = array(
+        'title'         => __( 'Title Box Custom Color', 'auxin-portfolio' ),
+        'description'   => __( 'Specifies a custom background color for the box around the title and subtitle.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_heading_bg_color',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'color',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_heading_boxed',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Display Post Meta', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to display post meta information on title section.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_meta_enabled',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '0',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+    );
+
+    $options[] = array(
+        'title'         => __( 'Display Breadcrumb', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to display breadcrumb on title section.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bread_enabled',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '1',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+    );
+
+    $options[] = array(
+        'title'         => __( 'Border for Breadcrumb', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to display border around breadcrumb.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bread_bordered',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '0',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bread_enabled',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+    );
+
+    $options[] = array(
+        'title'         => __( 'Breadcrumb Separator', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to display separator between breadcrumb parts.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bread_sep_style',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'radio-image',
+        'default'       => 'arrow',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bread_enabled',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices'       => array(
+            'slash' => array(
+                'label'     => __( 'Slash', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-breadcrumb-divider1',
+            ),
+            'gt' => array(
+                'label'     => esc_html__( 'Greater Than (>)', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-breadcrumb-divider2'
+            ),
+            'arrow' => array(
+                'label'     => __( 'Arrow', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-breadcrumb-divider3'
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Text Align', 'auxin-portfolio' ),
+        'description'   => '',
+        'id'            => 'portfolio_title_bar_text_align',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'radio-image',
+        'default'       => 'left',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices'       => array(
+            'left' => array(
+                'label'     => __( 'Left', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-text-align-left',
+            ),
+            'center' => array(
+                'label'     => __( 'Center', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-text-align-center'
+            ),
+            'right' => array(
+                'label'     => __( 'Right', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-text-align-right'
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Overlay Color', 'auxin-portfolio' ),
+        'description'   => __( 'The color that overlay on the background. Please note that color should have transparency.','auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_overlay_color',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'color',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Overlay Pattern', 'auxin-portfolio' ),
+        'description'   => '',
+        'id'            => 'portfolio_title_bar_overlay_pattern',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'radio-image',
+        'default'       => 'none',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices'       => array(
+            'none' => array(
+                'label'     => __( 'None', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-none'
+            ),
+            'hash' => array(
+                'label'     => __( 'Hash', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-pattern',
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Overlay Pattern Opacity', 'auxin-portfolio' ),
+        'description'   => '',
+        'id'            => 'portfolio_title_bar_overlay_pattern_opacity',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'postMessage',
+        'type'          => 'text',
+        'default'       => '0.5',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_overlay_pattern',
+                 'value'   => array('hash'),
+                 'operator'=> '=='
+            )
+        ),
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_title_bar_overlay_pattern_opacity' ) );
+            }
+            if( ! is_numeric( $value ) || (float) $value > 1 ){
+                $value = 1;
+            }
+            return $value ? ".single-portfolio .aux-overlay-bg-hash::before { opacity:$value; }" : '';
+        }
+    );
+
+    $options[] = array(
+        'title'         => __( 'Color Mode', 'auxin-portfolio' ),
+        'description'   => '',
+        'id'            => 'portfolio_title_bar_color_style',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'select',
+        'default'       => 'dark',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices'       => array(
+            'dark'  => __( 'Dark', 'auxin-portfolio' ),
+            'light' => __( 'Light', 'auxin-portfolio' )
+        )
+    );
+
+    ////////////////////////////////////////////////////////////////////////////////////////
+
+    $options[] = array(
+        'title'         => __( 'Enable Title Background', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to display custom background for title section.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bg_show',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '0',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Enable Parallax Effect', 'auxin-portfolio' ),
+        'description'   => __( 'Enable it to have parallax background effect on this section.', 'auxin-portfolio' )."<br />".
+                           __( 'Note: Parallax feature in not available for "Bottom Overlap" mode for "Vertical Position" option.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bg_parallax',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'switch',
+        'default'       => '0',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bg_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Background Color', 'auxin-portfolio' ),
+        'description'   => __( 'Specifies a background color for title bar.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bg_color',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'color',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bg_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+
+    );
+
+    $options[] = array(
+        'title'         => __( 'Background Size', 'auxin-portfolio' ),
+        'description'   => __( 'Specifies the background size.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bg_size',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'radio-image',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bg_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+        'choices' => array(
+            'auto' => array(
+                'label'       => __( 'Auto', 'auxin-portfolio' ),
+                'css_class'   => 'axiAdminIcon-bg-size-1',
+            ),
+            'contain' => array(
+                'label'       => __( 'Contain', 'auxin-portfolio' ),
+                'css_class'   => 'axiAdminIcon-bg-size-2',
+            ),
+            'cover' => array(
+                'label'       => __( 'Cover', 'auxin-portfolio' ),
+                'css_class'   => 'axiAdminIcon-bg-size-3',
+            )
+        ),
+
+    );
+
+    $options[] = array(
+        'title'         => __( 'Background Image', 'auxin-portfolio' ),
+        'description'   => __( 'Specifies a background image for title bar.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bg_image',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'image',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bg_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+
+    );
+
+    $options[] = array(
+        'title'         => __( 'Background Video MP4', 'auxin-portfolio' ),
+        'description'   => __( 'You can upload custom video for title background</br>Note: if you set custom image, default image backgrounds will be ignored.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bg_video_mp4',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'video',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bg_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        )
+
+    );
+
+    $options[] = array(
+        'title'         => __( 'Background Video Ogg', 'auxin-portfolio' ),
+        'description'   => __( 'You can upload custom video for title background</br>Note: if you set custom image, default image backgrounds will be ignored.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bg_video_ogg',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'video',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bg_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+
+    );
+
+    $options[] = array(
+        'title'         => __( 'Background Video WebM', 'auxin-portfolio' ),
+        'description'   => __( 'You can upload custom video for title background</br>Note: if you set custom image, default image backgrounds will be ignored.', 'auxin-portfolio' ),
+        'id'            => 'portfolio_title_bar_bg_video_webm',
+        'section'       => 'portfolio-section-single-titlebar',
+        'transport'     => 'refresh',
+        'type'          => 'video',
+        'default'       => '',
+        'dependency'    => array(
+            array(
+                 'id'      => 'portfolio_title_bar_enable_customize',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            ),
+            array(
+                 'id'      => 'portfolio_title_bar_bg_show',
+                 'value'   => '1',
+                 'operator'=> '=='
+            )
+        ),
+
+    );
+
 
     // Sub section - related portfolios section -------------------------------
 
@@ -422,6 +1295,55 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
 
+    $options[] =    array(
+        'title'       => __('Link the Button Under Related Items To', 'auxin-portfolio'),
+        'description' => __('Whether to display a button bellow related items section in order to direct visitors to portfolio archive page or not. You can link the button to the portfolio archive page or a custom page, or hide the button.', 'auxin-portfolio'),
+        'id'          => 'portfolio_single_all_related_items_url_type',
+        'section'     => 'portfolio-section-single-related',
+        'transport'   => 'refresh',
+        'choices'     => array(
+            'archive' => __( 'Archive page', 'auxin-portfolio' ),
+            'custom'  => __( 'Custom URL', 'auxin-portfolio' ),
+            'none'    => __( 'Hide it', 'auxin-portfolio' )
+        ),
+        'type'        => 'select',
+        'default'     => 'archive'
+    );
+
+    $options[] =    array(
+        'title'       => __('Custom Link for Related Items Button', 'auxin-portfolio'),
+        'description' => __('A custom link for the button under related items section.', 'auxin-portfolio'),
+        'id'          => 'portfolio_single_all_related_items_btn_url',
+        'section'     => 'portfolio-section-single-related',
+        'dependency'  => array(
+            array(
+                 'id'       => 'portfolio_single_all_related_items_url_type',
+                 'value'    => array('custom'),
+                 'operator' => ''
+            )
+        ),
+        'transport'   => 'refresh',
+        'type'        => 'text',
+        'default'     => ''
+    );
+
+    $options[] =    array(
+        'title'       => __('Custom label for Related Items Button', 'auxin-portfolio'),
+        'description' => __('A custom label for the button under related items section.', 'auxin-portfolio'),
+        'id'          => 'portfolio_single_all_related_items_btn_label',
+        'section'     => 'portfolio-section-single-related',
+        'dependency'  => array(
+            array(
+                 'id'       => 'portfolio_single_all_related_items_url_type',
+                 'value'    => array('custom', 'archive'),
+                 'operator' => ''
+            )
+        ),
+        'transport'   => 'refresh',
+        'type'        => 'text',
+        'default'     => __( "Browse All Projects", 'auxin-portfolio' )
+    );
+
     /*$options[] = array( 'title'     => __('View All button link', 'auxin-portfolio'),
                         'description'   => __('Specifies a link for "view all" button to portfolio listing page (the button that comes at the end of latest from portfolio element ) ', 'auxin-portfolio'),
                         'id'        => 'portfolio_view_all_btn_link',
@@ -510,15 +1432,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         ),
         'type'        => 'radio-image',
         'choices'     => array(
-            'classic'                => __('Classic', 'auxin-portfolio' ),
-            'classic-lightbox'       => __('Classic with lightbox style 1', 'auxin-portfolio' ),
-            'classic-lightbox-boxed' => __('Classic with lightbox style 2', 'auxin-portfolio' ),
-            'overlay'                => __('Overlay title style 1', 'auxin-portfolio' ),
-            'overlay-boxed'          => __('Overlay title style 2', 'auxin-portfolio' ),
-            'overlay-lightbox'       => __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
-            'overlay-lightbox-boxed' => __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
-        ),
-        'choices'     => array(
              // default template
             'classic'       => array(
                 'label'     => __('Classic' , 'auxin-portfolio'),
@@ -565,12 +1478,24 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                'operator'=> '=='
             )
         ),
-        'type'        => 'select',
-        'choices'                    => array(
-            'overlay'                => __('Overlay title style 1', 'auxin-portfolio' ),
-            'overlay-boxed'          =>  __('Overlay title style 2', 'auxin-portfolio' ),
-            'overlay-lightbox'       =>  __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
-            'overlay-lightbox-boxed' =>  __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
+        'type'        => 'radio-image',
+        'choices'     => array(
+            'overlay'       => array(
+                'label'     => __('Overlay title style 1', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle1.webm webm'
+            ),
+            'overlay-boxed' => array(
+                'label'     => __('Overlay title style 2', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle2.webm webm'
+            ),
+            'overlay-lightbox' => array(
+                'label'     => __('Overlay title with lightbox style 1', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox1.webm webm'
+            ),
+            'overlay-lightbox-boxed' => array(
+                'label'     => __('Overlay title with lightbox style 2', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox2.webm webm'
+            )
         ),
         'transport'   => 'refresh',
         'default'     => 'overlay',
@@ -829,7 +1754,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'post_js'     => '$(".blog .aux-archive, main.aux-home").alterClass( "*-sidebar", to );',
         'type'        => 'radio-image',
         'transport'   => 'refresh',
-        'default'     => 'no-siderbar'
+        'default'     => 'no-sidebar'
     );
 
     $options[] = array(
@@ -950,15 +1875,37 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                     'operator'=> '=='
                 )
         ),
-        'type'        => 'select',
+        'type'        => 'radio-image',
         'choices'     => array(
-            'classic'                => __('Classic', 'auxin-portfolio' ),
-            'classic-lightbox'       => __('Classic with lightbox style 1', 'auxin-portfolio' ),
-            'classic-lightbox-boxed' => __('Classic with lightbox style 2', 'auxin-portfolio' ),
-            'overlay'                => __('Overlay title style 1', 'auxin-portfolio' ),
-            'overlay-boxed'          => __('Overlay title style 2', 'auxin-portfolio' ),
-            'overlay-lightbox'       => __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
-            'overlay-lightbox-boxed' => __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
+             // default template
+            'classic'       => array(
+                'label'     => __('Classic' , 'auxin-portfolio'),
+                'image'     => AUXPFO_ADMIN_URL . '/assets/images/ClassicLightbox.png'
+            ),
+            'classic-lightbox'     => array(
+                'label'     => __('Classic with lightbox style 1' , 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/ClassicLightbox1.webm webm'
+            ),
+            'classic-lightbox-boxed'       => array(
+                'label'     => __('Classic with lightbox style 2' , 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/ClassicLightbox2.webm webm'
+            ),
+            'overlay'       => array(
+                'label'     => __('Overlay title style 1', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle1.webm webm'
+            ),
+            'overlay-boxed' => array(
+                'label'     => __('Overlay title style 2', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle2.webm webm'
+            ),
+            'overlay-lightbox' => array(
+                'label'     => __('Overlay title with lightbox style 1', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox1.webm webm'
+            ),
+            'overlay-lightbox-boxed' => array(
+                'label'     => __('Overlay title with lightbox style 2', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox2.webm webm'
+            )
         ),
         'transport'   => 'refresh',
         'default'     => 'classic',
@@ -976,12 +1923,24 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                'operator'=> '=='
             )
         ),
-        'type'        => 'select',
-        'choices'                    => array(
-            'overlay'                => __('Overlay title style 1', 'auxin-portfolio' ),
-            'overlay-boxed'          =>  __('Overlay title style 2', 'auxin-portfolio' ),
-            'overlay-lightbox'       =>  __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
-            'overlay-lightbox-boxed' =>  __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
+        'type'        => 'radio-image',
+        'choices'     => array(
+            'overlay'       => array(
+                'label'     => __('Overlay title style 1', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle1.webm webm'
+            ),
+            'overlay-boxed' => array(
+                'label'     => __('Overlay title style 2', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle2.webm webm'
+            ),
+            'overlay-lightbox' => array(
+                'label'     => __('Overlay title with lightbox style 1', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox1.webm webm'
+            ),
+            'overlay-lightbox-boxed' => array(
+                'label'     => __('Overlay title with lightbox style 2', 'auxin-portfolio'),
+                'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox2.webm webm'
+            )
         ),
         'transport'   => 'refresh',
         'default'     => 'overlay',
@@ -1237,7 +2196,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             )
         ),
         'type'          => 'radio-image',
-        'default'       => 'right-siderbar'
+        'default'       => 'right-sidebar'
     );
 
     $options[] = array(
@@ -1269,45 +2228,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         ),
         'type'          => 'radio-image',
         'default'       => 'border'
-    );
-
-    $options[] = array(
-        'title'       => __('Taxonomy content length', 'auxin-portfolio'),
-        'description' => sprintf(__('Whether to display%1$ssummary%2$sor%1$sfull%2$scontent for each portfolio on category & tag page.', 'auxin-portfolio'), '<code>', '</code>'),
-        'id'          => 'portfolio_taxonomy_archive_content_on_listing',
-        'section'     => 'portfolio-section-taxonomy',
-        'dependency'  => array(),
-        'transport'   => 'refresh',
-        'choices'     => array(
-            'full'    => array(
-                'label' =>__('Full text', 'auxin-portfolio'),
-                'css_class' => 'axiAdminIcon-blog-content-length-2'
-            ),
-            'excerpt'    => array(
-                'label' => __('Summary'  , 'auxin-portfolio'),
-                'css_class' => 'axiAdminIcon-blog-content-length-1'
-            )
-        ),
-        'default'     => 'full',
-        'type'        => 'radio-image'
-    );
-
-    //  @TODO: Right now we don't use this options but we should do
-    $options[] = array(
-        'title'       => __('Summery length', 'auxin-portfolio'),
-        'description' => __('Specifies summary character length on category & tag page.', 'auxin-portfolio'),
-        'id'          => 'portfolio_taxonomy_archive_on_listing_length',
-        'section'     => 'portfolio-section-taxonomy',
-        'dependency'  => array(
-            array(
-                 'id'      => 'post_taxonomy_archive_content_on_listing',
-                 'value'   => array('excerpt'),
-                 'operator'=> ''
-            )
-        ),
-        'transport' => 'refresh',
-        'default'   => '255',
-        'type'      => 'text'
     );
 
     // -------------------------------------------------------------------------
@@ -1525,13 +2445,42 @@ function auxpfo_single_portfolio_related_items( $post ){
             'desktop_cnum'                => $desktop_cnum,
             'preview_mode'                => $preview_mode,
             'extra_classes'               => auxin_is_true( $do_align_center ) ? 'aux-text-align-center': '',
-            'display_categories'          => $display_categories
+            'display_categories'          => $display_categories,
+            'container_start_tag'         => '<div class="aux-container aux-related-container aux-fold">',
         );
         echo auxpfo_get_portfolio_related_posts( $defaults );
     }
 
 }
 add_action( 'auxin_portfolio_single_after_content_primary', 'auxpfo_single_portfolio_related_items' );
+
+
+/**
+ *  Adds a button under related items which links to more related items
+ *
+ * @param  object $post The post object
+ * @return void
+ */
+function auxpfo_single_portfolio_show_all_portfolios( $post ){
+    if( "custom" === auxin_get_option( "portfolio_single_all_related_items_url_type", "archive" ) ){
+        $portfolio_link  = auxin_get_option( "portfolio_single_all_related_items_btn_url", "" );
+    } else {
+        $portfolio_link  = get_post_type_archive_link( "portfolio" );
+    }
+    $portfolio_label = auxin_get_option( "portfolio_single_all_related_items_btn_label", "" );
+
+    if( $portfolio_link && $portfolio_label ){
+?>
+    <div class="aux-container aux-related-container-more aux-fold">
+        <a href="<?php echo esc_url( $portfolio_link ); ?>" class="aux-button aux-cta-button aux-shamrock aux-exlarge aux-curve aux-related-btn-more" target="_blank">
+            <span class="aux-overlay"></span>
+            <span class="aux-text"><?php echo esc_attr( $portfolio_label ); ?></span>
+        </a>
+    </div>
+<?php
+    }
+}
+add_action( 'auxin_portfolio_single_after_content_primary', 'auxpfo_single_portfolio_show_all_portfolios' );
 
 
 /**
