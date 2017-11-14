@@ -7,7 +7,7 @@ Tags: ajaxload, page-builder, siteorigin, auxin, phlox, averta, fullwidth, mason
 Requires PHP: 5.3
 Requires at least: 4.6
 Tested up to: 4.8.4
-Stable tag: 1.1.4
+Stable tag: 1.2.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -121,6 +121,12 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Changelog ==
 
+= Version 1.2.0 / (14.11.2017) =
+- [Improvement]: Improvement in portfolio page layouts.
+- [Improvement]: The order of breadcrumb separator items changed.
+- [New]: New portfolio navigation type added.
+- [Fix]: An issue with appearing border around related portfolio items section fixed.
+
 = Version 1.1.4 / (1.11.2017) =
 - [New]: New options in theme options for title bar setting.
 - [New]: New options for adding a button under related portfolio items added.
@@ -155,6 +161,6 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Upgrade Notice ==
 
-= 1.1.4 =
-- [New]: New options in theme options for title bar setting.
-- [New]: New options for adding a button under related portfolio items added.
+= 1.2.0 =
+- [Improvement]: Improvement in portfolio page layouts.
+- [Improvement]: The order of breadcrumb separator items changed.

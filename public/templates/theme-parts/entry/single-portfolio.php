@@ -20,10 +20,8 @@
         if( 'top' !== $side_pos ){
             echo $entry_main;
         }
-        ?>
-        <!-- end of entry main -->
 
-        <?php if( $show_side ) {
+        if( $show_side ) {
 
             $info_layout_bg         = auxin_get_post_meta( $post->ID, '_side_info_color' );
             $info_layout_font_color = auxin_get_post_meta( $post->ID, '_side_info_font_color' );
@@ -41,11 +39,49 @@
             $header_styles          = isset ( $layout_bg ) ? 'style="'. esc_attr( $layout_bg ) . '"' : '' ;
             $header_styles          = in_array( $info_pos, array('right', 'left') ) ? '' : $header_styles ;
 
-        if( $sticky_sidebar ) {
-            // 45 is the space between site header and the side area
-            $sticky_header_height = ( auxin_get_option('site_header_top_sticky') ? auxin_get_option('site_header_container_scaled_height') : 0 ) + 45 ;
+            // Meta data options -----------------------------
+
+            if( $display_cat ) {
+                // get portfolio categories
+                $tax_name = 'portfolio-cat';
+                $cat_terms = wp_get_post_terms( $post->ID, $tax_name );
+                if( empty( $cat_terms ) ) {
+                    $display_cat = false;
+                }
+            }
+
+            if( $display_tag ) {
+                // get portfolio tags
+                $tax_name_tag = 'portfolio-tag';
+                $tag_terms = wp_get_post_terms( $post->ID, $tax_name_tag );
+                if( empty( $tag_terms ) ) {
+                    $display_tag = false;
+                }
+            }
+
+            $lunch_btn_url = auxin_get_post_meta( $post->ID, '_lunch_button_url', '' );
+            if( !empty( $lunch_btn_url ) ) {
+                $display_lunch = true;
+            } else { $display_lunch = false; }
+
+            // print the portfolio metadata
+            $metafields = json_decode( auxin_get_option( 'portfolio_metadata_list_1' ), true );
+
+            if (is_array( $metafields ) && !array_filter($metafields) ) {
+                    $display_metafields = true;
+            } else { $display_metafields = false; }
+
+            $is_side_meta_set = $has_side_meta && ( $display_metafields || $display_cat || $display_tag || $display_lunch );
+
+            // End meta data options -----------------------------
+
+            $header_class .= $is_side_meta_set ? ' aux-has-meta-data' : '';
+
+            if( $sticky_sidebar ) {
+                // 45 is the space between site header and the side area
+                $sticky_header_height = ( auxin_get_option('site_header_top_sticky') ? auxin_get_option('site_header_container_scaled_height') : 0 ) + 45 ;
         ?>
-        <div class="entry-side aux-sticky-position <?php echo esc_attr( $header_class );?>"  <?php echo $header_styles ;?>  data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>" data-boundaries="true">
+        <div class="entry-side aux-sticky-position <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>" data-boundaries="true">
         <?php } else { ?>
         <div class="entry-side <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  >
         <?php }
@@ -54,7 +90,7 @@
         }
         ?>
             <div class="entry-overview-container">
-                <?php
+        <?php
                 $_overview       = auxin_get_post_meta( $post->ID, '_overview', '' );
 
                 if( $_overview || $show_actions ) {
@@ -72,76 +108,45 @@
         ?>
             </div>
         <?php
+            if( $is_side_meta_set ){ // start of displaying condition
+                echo '<div class="entry-meta-data-container">';
+                echo '<div class="entry-meta-data"><dl>';
 
-                if( $display_cat ) {
-                    // get portfolio categories
-                    $tax_name = 'portfolio-cat';
-                    $cat_terms = wp_get_post_terms( $post->ID, $tax_name );
-                    if( empty( $cat_terms ) ) {
-                        $display_cat = false;
+                if( $display_cat ){
+                    printf( '<dt>%s</dt><dd><span class="entry-tax">', __( 'Categories:', 'auxin-portfolio' ) );
+                    foreach( $cat_terms as $term ){
+                         echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.esc_attr__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
                     }
+                    echo '</span></dd>';
                 }
 
                 if( $display_tag ) {
-                    // get portfolio tags
-                    $tax_name_tag = 'portfolio-tag';
-                    $tag_terms = wp_get_post_terms( $post->ID, $tax_name_tag );
-                    if( empty( $tag_terms ) ) {
-                        $display_tag = false;
+                    printf( '<dt>%s</dt><dd><span class="entry-tax">', __( 'Tags:', 'auxin-portfolio' ) );
+                    foreach( $tag_terms as $term ){
+                         echo '<a href="'. get_term_link( $term->slug, $tax_name_tag ) .'" title="'. esc_attr__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
+                    }
+                    echo '</span></dd>';
+                }
+
+                foreach ( $metafields as $metadata_info ) {
+                    if( ! empty( $metadata_info['id'] ) && $meta_value = auxin_get_post_meta( $post->ID, '_auxin_meta_' . $metadata_info['id'] ) ){
+                        echo "<dt>{$metadata_info['value']}</dt>";
+                        echo "<dd>{$meta_value}</dd>";
                     }
                 }
 
-                $lunch_btn_url = auxin_get_post_meta( $post->ID, '_lunch_button_url', '' );
-                if( !empty( $lunch_btn_url ) ) {
-                    $display_lunch = true;
-                } else { $display_lunch = false; }
-
-                // print the portfolio metadata
-                $metafields = json_decode( auxin_get_option( 'portfolio_metadata_list_1' ), true );
-
-                if (is_array( $metafields ) && !array_filter($metafields) ) {
-                        $display_metafields = true;
-                } else { $display_metafields = false; }
-
-                if( $has_side_meta && ( $display_metafields || $display_cat || $display_tag || $display_lunch ) ){ // start of displaying condition
-                    echo '<div class="entry-meta-data-container">';
-                    echo '<div class="entry-meta-data"><dl>';
-
-                    if( $display_cat ){
-                        printf( '<dt>%s</dt><dd><span class="entry-tax">', __( 'Categories:', 'auxin-portfolio' ) );
-                        foreach( $cat_terms as $term ){
-                             echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.esc_attr__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
-                        }
-                        echo '</span></dd>';
-                    }
-
-                    if( $display_tag ) {
-                        printf( '<dt>%s</dt><dd><span class="entry-tax">', __( 'Tags:', 'auxin-portfolio' ) );
-                        foreach( $tag_terms as $term ){
-                             echo '<a href="'. get_term_link( $term->slug, $tax_name_tag ) .'" title="'. esc_attr__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
-                        }
-                        echo '</span></dd>';
-                    }
-
-                    foreach ( $metafields as $metadata_info ) {
-                        if( ! empty( $metadata_info['id'] ) && $meta_value = auxin_get_post_meta( $post->ID, '_auxin_meta_' . $metadata_info['id'] ) ){
-                            echo "<dt>{$metadata_info['value']}</dt>";
-                            echo "<dd>{$meta_value}</dd>";
-                        }
-                    }
-
-                    echo '</dl>';
+                echo '</dl>';
 
 
-                    if( $display_lunch ) { ?>
-                        <a href="<?php echo $lunch_btn_url; ?>" class="aux-button aux-cta-button aux-black aux-medium aux-curve">
-                            <span class="aux-overlay"></span>
-                            <span class="aux-text"><?php echo auxin_get_option( 'portfolio_metadata_launch_label' ); ?></span>
-                        </a><?php
-                    }
-
-                    echo '</div></div>';
+                if( $display_lunch ) { ?>
+                    <a href="<?php echo $lunch_btn_url; ?>" class="aux-button aux-cta-button aux-black aux-medium aux-curve">
+                        <span class="aux-overlay"></span>
+                        <span class="aux-text"><?php echo auxin_get_option( 'portfolio_metadata_launch_label' ); ?></span>
+                    </a><?php
                 }
+
+                echo '</div></div>';
+            }
 
             echo "</div>";
         }

@@ -154,8 +154,7 @@ function auxpfo_metabox_fields_portfolio_metadata(){
                     'id' => '_side_info_pos',
                     'value' => array( 'right', 'left' )
                 )
-            ),
-            'default'       => 'transparent',
+            )
         ),
 
         array(
@@ -231,6 +230,14 @@ function auxpfo_metabox_fields_portfolio_metadata(){
                 'default'   => array(
                     'label' => __('Default', 'auxin-portfolio'),
                     'image' => AUXIN_URL . 'images/visual-select/default4.svg'
+                ),
+                'classic-title'    => array(
+                    'label' => __('Classic Project Navigation', 'auxin-portfolio'),
+                    'image' => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
+                ),
+                'classic'    => array(
+                    'label' => __('Classic Project Navigation Without Title', 'auxin-portfolio'),
+                    'image' => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
                 ),
                 'minimal' => array(
                     'label'     => __('Minimal (default)', 'auxin-portfolio'),

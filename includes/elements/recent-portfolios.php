@@ -228,7 +228,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'group'             => '',
                 'edit_field_class'  => ''
-            ),        
+            ),
             array(
                 'heading'           => __('Image aspect ratio', 'auxin-portfolio'),
                 'description'       => '',
@@ -293,7 +293,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'group'             => '',
                 'edit_field_class'  => ''
-            ),            
+            ),
             array(
                 'heading'           => __('Entry Box Border Color', 'auxin-portfolio'),
                 'description'       => '',
@@ -311,7 +311,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'group'             => '',
                 'edit_field_class'  => ''
-            ),            
+            ),
             array(
                 'heading'           => __('Portfolio tiles hover type','auxin-portfolio' ),
                 'description'       => '',
@@ -842,6 +842,9 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         $items_classes .= ' aux-lightbox-gallery';
     }
 
+    // apply boxed style to items
+    $is_boxed = in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) && ( $entry_background_color || $entry_border_color );
+
     $isoxin_attrs   = 'data-lazyload="true" data-space="'.$space.'" data-pagination="'. ( $paginate ? 'true' : 'false' ) . '" data-deeplink="'. ( $deeplink ? 'true' : 'false' ) . '"';
     $isoxin_attrs  .= 'data-slug="' . $deeplink_slug . '" data-perpage="' . $perpage . '" data-layout="' . $isotop_layout . '"';
 
@@ -967,6 +970,11 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                 }
             }
 
+            // boxed appearance
+            if ( $is_boxed ) {
+                $item_classes .= ' aux-entry-boxed';
+            }
+
             // Lightbox attributes
             if ( $show_lightbox ) {
                 $attach_id = get_post_thumbnail_id($post->ID);
@@ -987,19 +995,21 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         </div>
     <?php
 
-        if( in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) && ( $entry_background_color || $entry_border_color ) ) {
+        if ( $is_boxed ) {
             // Set background color style
-            $entry_background_color = $entry_background_color   ? "background-color: $entry_background_color;"                  : '';
+            $entry_background_color = $entry_background_color   ? "background-color: $entry_background_color;" : '';
             // Set border color style
-            $entry_border_color     = $entry_border_color       ? "border: 1px solid $entry_border_color; border-top-width: 0;" : '';
-            echo sprintf(
-                '<style>
-                .page .aux-widget-recent-portfolios .entry-main     { %s %s padding:25px 30px 5px}
-                .page .aux-widget-recent-portfolios .entry-media    { margin-bottom: 0 }
-                </style>',
-                $entry_background_color,
-                $entry_border_color
-            );
+            $entry_border_color     = $entry_border_color       ? "border-color: $entry_border_color;" : '';
+
+            if ( !empty( $entry_background_color ) || !empty( $entry_border_color ) ) {
+                echo sprintf(
+                    '<style>
+                    .page .aux-widget-recent-portfolios .entry-main  { %s %s }
+                    </style>',
+                    $entry_background_color,
+                    $entry_border_color
+                );
+            }
         }
 
     } // End if have_posts

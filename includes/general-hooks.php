@@ -203,6 +203,14 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                 'label'     => __('Minimal (default)', 'auxin-portfolio'),
                 'image'     => AUXIN_URL . 'images/visual-select/post-navigation-1.svg'
             ),
+            'classic-title'    => array(
+                'label'             => __('Classic Project Navigation', 'auxin-portfolio'),
+                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
+            ),
+            'classic'    => array(
+                'label'             => __('Classic Project Navigation Without Title', 'auxin-portfolio'),
+                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
+            ),
             'thumb-arrow'   => array(
                 'label'     => __('Thumbnail with Arrow', 'auxin-portfolio'),
                 'image'     => AUXIN_URL . 'images/visual-select/post-navigation-2.svg'
@@ -221,14 +229,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             ),
             'thumb-arrow-sticky'    => array(
                 'label'             => __('Sticky Thumbnail with Arrow', 'auxin-portfolio'),
-                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
-            ),
-            'classic-title'    => array(
-                'label'             => __('Classic Project Navigation', 'auxin-portfolio'),
-                'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
-            ),
-            'classic'    => array(
-                'label'             => __('Classic Project Navigation Without Title', 'auxin-portfolio'),
                 'image'             => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
             )
         ),
@@ -720,7 +720,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'section'       => 'portfolio-section-single-titlebar',
         'transport'     => 'refresh',
         'type'          => 'radio-image',
-        'default'       => 'arrow',
+        'default'       => 'gt',
         'dependency'    => array(
             array(
                  'id'      => 'portfolio_title_bar_show',
@@ -739,13 +739,13 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             )
         ),
         'choices'       => array(
-            'slash' => array(
-                'label'     => __( 'Slash', 'auxin-portfolio' ),
-                'css_class' => 'axiAdminIcon-breadcrumb-divider1',
-            ),
             'gt' => array(
                 'label'     => esc_html__( 'Greater Than (>)', 'auxin-portfolio' ),
                 'css_class' => 'axiAdminIcon-breadcrumb-divider2'
+            ),
+            'slash' => array(
+                'label'     => __( 'Slash', 'auxin-portfolio' ),
+                'css_class' => 'axiAdminIcon-breadcrumb-divider1',
             ),
             'arrow' => array(
                 'label'     => __( 'Arrow', 'auxin-portfolio' ),
@@ -2064,13 +2064,14 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                 'operator'=> '=='
             )
         ),
-        'style_callback' => function( $value = null ){
-            if( ! $value ){
-                $value = esc_attr( auxin_get_option( 'portfolio_classic_entry_box_background_color' ) );
-            }
-            return empty( $value ) ? '' : ".aux-archive.aux-tax .aux-item-classic .entry-main { background-color:$value; padding:25px 30px 5px } .aux-archive .aux-item-classic .entry-media { margin-bottom: 0 }";
-        },
-        'transport' => 'postMessage',
+        // not compatible with new styles
+        // 'style_callback' => function( $value = null ){
+        //     if( ! $value ){
+        //         $value = esc_attr( auxin_get_option( 'portfolio_classic_entry_box_background_color' ) );
+        //     }
+        //     return empty( $value ) ? '' : ".aux-archive.aux-tax .aux-item-classic .entry-main { background-color:$value; padding:25px 30px 5px } .aux-archive .aux-item-classic .entry-media { margin-bottom: 0 }";
+        // },
+        // 'transport' => 'postMessage',
         'default'   => ''
     );
 
