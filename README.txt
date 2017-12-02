@@ -6,8 +6,8 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: ajaxload, page-builder, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
 Requires PHP: 5.3
 Requires at least: 4.6
-Tested up to: 4.8.4
-Stable tag: 1.2.0
+Tested up to: 4.9.1
+Stable tag: 1.2.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -121,6 +121,10 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Changelog ==
 
+= Version 1.2.2 / (02.12.2017) =
+- [Improvement]: Preview animation added for theme options.
+- [Improvement]: Improvement in portfolio archive page.
+
 = Version 1.2.0 / (14.11.2017) =
 - [Improvement]: Improvement in portfolio page layouts.
 - [Improvement]: The order of breadcrumb separator items changed.
@@ -161,6 +165,6 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Upgrade Notice ==
 
-= 1.2.0 =
-- [Improvement]: Improvement in portfolio page layouts.
-- [Improvement]: The order of breadcrumb separator items changed.
+= 1.2.2 =
+- [Improvement]: Preview animation added for theme options.
+- [Improvement]: Improvement in portfolio archive page.

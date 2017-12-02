@@ -52,8 +52,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
 
     $options[] = array(
-        'title'       => __('Single Portfolio Layout', 'auxin-portfolio'),
-        'description' => __('Specifies Layout style on single portfolio.', 'auxin-portfolio'),
+        'title'       => __('Single Portfolio Template', 'auxin-portfolio'),
+        'description' => __('Specifies single portfolio template.', 'auxin-portfolio'),
         'id'          => 'portfolio_single_side_pos',
         'section'     => 'portfolio-section-single',
         'dependency'  => array(),
@@ -1420,7 +1420,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
     $options[] = array(
         'title'       => __('Portfolio Hover Type', 'auxin-portfolio'),
-        'description' => __('Specifies the portfolio item type.', 'auxin-portfolio'),
+        'description' => __('Hover over images to see the animation.', 'auxin-portfolio'),
         'id'          => 'portfolio_archive_grid_item_type',
         'section'     => 'portfolio-section-archive',
         'dependency'  => array(
@@ -1434,7 +1434,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'choices'     => array(
              // default template
             'classic'       => array(
-                'label'     => __('Classic' , 'auxin-portfolio'),
+                'label'     => __('No animation' , 'auxin-portfolio'),
                 'image'     => AUXPFO_ADMIN_URL . '/assets/images/ClassicLightbox.png'
             ),
             'classic-lightbox'     => array(
@@ -1468,7 +1468,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
     $options[] = array(
         'title'       => __('Tile Portfolio Item Type', 'auxin-portfolio'),
-        'description' => __('Specifies the portfolio item type.', 'auxin-portfolio'),
+        'description' => __('Hover over images to see the animation.', 'auxin-portfolio'),
         'id'          => 'portfolio_archive_tile_item_type',
         'section'     => 'portfolio-section-archive',
         'dependency'  => array(
@@ -1664,9 +1664,9 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
     $options[] = array(
-        'title'       => __( 'Background Color For Land Layout', 'auxin-portfolio' ),
+        'title'       => __( 'Entry Box Background Color', 'auxin-portfolio' ),
         'id'          => 'portfolio_land_side_background_color',
-        'description' => __( 'Specifies the background color for land layout.', 'auxin-portfolio' ),
+        'description' => __( 'Specifies the background color for entry box..', 'auxin-portfolio' ),
         'section'     => 'portfolio-section-archive',
         'type'        => 'color',
         'dependency'  => array(
@@ -1687,9 +1687,9 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
     $options[] = array(
-        'title'       => __( 'Border Color For Land Layout', 'auxin-portfolio' ),
+        'title'       => __( 'Entry Box Border Color', 'auxin-portfolio' ),
         'id'          => 'portfolio_land_side_border_color',
-        'description' => __( 'Specifies the border color for land layout.', 'auxin-portfolio' ),
+        'description' => __( 'Specifies the border color for entry box.', 'auxin-portfolio' ),
         'section'     => 'portfolio-section-archive',
         'type'        => 'color',
         'dependency'  => array(
@@ -1865,7 +1865,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
      $options[] = array(
         'title'       => __('Portfolio Hover Type', 'auxin-portfolio'),
-        'description' => __('Specifies the portfolio item type.', 'auxin-portfolio'),
+        'description' => __('Hover over images to see the animation.', 'auxin-portfolio'),
         'id'          => 'portfolio_taxonomy_grid_item_type',
         'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
@@ -1879,7 +1879,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'choices'     => array(
              // default template
             'classic'       => array(
-                'label'     => __('Classic' , 'auxin-portfolio'),
+                'label'     => __('No animation' , 'auxin-portfolio'),
                 'image'     => AUXPFO_ADMIN_URL . '/assets/images/ClassicLightbox.png'
             ),
             'classic-lightbox'     => array(
@@ -1913,7 +1913,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
      $options[] = array(
         'title'       => __('Tile Portfolio Item Type', 'auxin-portfolio'),
-        'description' => __('Specifies the portfolio item type.', 'auxin-portfolio'),
+        'description' => __('Hover over images to see the animation.', 'auxin-portfolio'),
         'id'          => 'portfolio_taxonomy_tile_item_type',
         'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
