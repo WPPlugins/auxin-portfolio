@@ -1,3 +1,7 @@
+ <?php
+    $tile_skin_scheme =  ! isset( $tile_skin ) || 'darken' === $tile_skin  ? 'aux-white' : 'aux-black';
+    $tile_skin_hover  =  ! isset( $tile_skin ) || 'darken' === $tile_skin  ? 'aux-black' : 'aux-white';
+?>
                         <article <?php post_class( 'aux-item-overlay' . ' ' . $hover_classes . '  ' . $item_inner_classes ); ?> >
                                 <div class="entry-media <?php echo $frame_effect_classes . ' ' . $item_inner_classes ?>">
                                     <?php echo $the_media; ?>
@@ -8,19 +12,19 @@
                                     <div class="aux-portfolio-overlay-buttons">
                                         <div class="aux-hover-circle-plus aux-delay-2x">
                                             <a href="<?php echo auxin_get_the_attachment_url( $post->ID, 'full' )?>" <?php echo $lightbox_attrs; ?> class="aux-lightbox-btn " >
-                                                <div class="aux-arrow-nav aux-round aux-hover-slide aux-outline aux-semi-small aux-white">
+                                                <div class="aux-arrow-nav aux-round aux-hover-slide aux-outline aux-semi-small <?php echo esc_attr( $tile_skin_scheme );?>">
                                                     <span class="aux-overlay"></span>
-                                                    <span class="aux-svg-arrow aux-medium-plus aux-white"></span>
-                                                    <span class="aux-hover-arrow aux-svg-arrow aux-medium-plus"></span>
+                                                    <span class="aux-svg-arrow aux-medium-plus <?php echo esc_attr( $tile_skin_scheme );?>"></span>
+                                                    <span class="aux-hover-arrow aux-svg-arrow aux-medium-plus <?php echo esc_attr( $tile_skin_hover );?>"></span>
                                                 </div>
                                             </a>
                                         </div>
                                         <div class="aux-arrow-post-link aux-hover-circle-link">
                                             <a href="<?php echo !empty( $the_link ) ? $the_link : get_permalink(); ?>">
-                                                <div class="aux-arrow-nav aux-round aux-hover-slide aux-outline aux-semi-small aux-white">
+                                                <div class="aux-arrow-nav aux-round aux-hover-slide aux-outline aux-semi-small <?php echo esc_attr( $tile_skin_scheme );?>">
                                                     <span class="aux-overlay"></span>
-                                                    <span class="aux-svg-arrow aux-medium-right aux-white"></span>
-                                                    <span class="aux-hover-arrow aux-svg-arrow aux-medium-right"></span>
+                                                    <span class="aux-svg-arrow aux-medium-right <?php echo esc_attr( $tile_skin_scheme );?>"></span>
+                                                    <span class="aux-hover-arrow aux-svg-arrow aux-medium-right <?php echo esc_attr( $tile_skin_hover );?>"></span>
                                                 </div>
                                             </a>
                                         </div>

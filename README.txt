@@ -6,8 +6,8 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: ajaxload, page-builder, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
 Requires PHP: 5.3
 Requires at least: 4.6
-Tested up to: 4.9.1
-Stable tag: 1.2.2
+Tested up to: 4.9.2
+Stable tag: 1.4.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -120,6 +120,17 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 
 == Changelog ==
+
+= Version 1.4.0 / (23.01.2018) =
+- [New]: New option for new skin of next and previous navigation added.
+- [New]: New options for modifying the title of portfolio archive page.
+- [Fix]: Fixing an issue with wrong number of items in archive page of portfolio.
+- [Fix]: A fix in portfolio filter slug.
+- [New]: New options for hiding the page title in title bar added.
+- [New]: New transition options added to recent portfolio element.
+- [New]: New options for showing and hiding the share and like button added.
+- [New]: New taxonomy for filtering the portfolio items added.
+- [New]: Recent Portfolio tile carousel with light skin added.
 
 = Version 1.2.2 / (02.12.2017) =
 - [Improvement]: Preview animation added for theme options.

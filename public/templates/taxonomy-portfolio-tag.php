@@ -8,6 +8,6 @@
  * @license    LICENSE.txt
  * @author     
  * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2017 
+ * @copyright  (c) 2010-2018 
 */
 include 'taxonomy-portfolio-cat.php';

@@ -7,7 +7,7 @@
  * @license    LICENSE.txt
  * @author     
  * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2017 
+ * @copyright  (c) 2010-2018 
 */
 global $post;
 $is_pass_protected = post_password_required();

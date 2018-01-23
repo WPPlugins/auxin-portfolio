@@ -26,7 +26,7 @@
     extract( $post_vars );
 
     // Add class name for custom styles
-    $land_item_class_name = auxin_get_option( 'portfolio_land_side_background_color' ) || auxin_get_option( 'portfolio_taxonomy_land_side_background_color' ) ? ' aux-item-land' : '';
+    $land_item_class_name = auxin_get_option( 'show_portfolio_land_side_entry_box_colors' ) ? ' aux-item-land' : '';
 
 ?>
                         <article <?php post_class( 'aux-single-portfolio-wrapper aux-portfolio-land' . $land_item_class_name ); ?> >

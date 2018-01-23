@@ -18,6 +18,7 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
         'paged'                       => '',
         'order_by'                    => 'menu_order date',
         'order'                       => 'desc',
+        'num'                         => auxin_get_option( 'portfolio_archive_items_perpage' ),
         'display_like'                => auxin_get_option( 'show_portfolio_archive_like_button' ),
         'deeplink'                    => false,
         'item_style'                  => auxin_get_option( 'portfolio_archive_grid_item_type' ),

@@ -2,7 +2,12 @@
 /**
  * Auxin Portfolio.
  *
- * @echo HEADER
+ * 
+ * @package    Auxin
+ * @license    LICENSE.txt
+ * @author     
+ * @link       http://averta.net/phlox/
+ * @copyright  (c) 2010-2018 
  */
 
 if ( ! class_exists( 'AUXPFO' ) ) :

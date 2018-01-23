@@ -1,6 +1,6 @@
 <?php
     // Add class name for custom styles
-    $classic_item_class_name = auxin_get_option( 'portfolio_classic_entry_box_background_color' ) ? 'aux-item-classic' : '';  
+    $classic_item_class_name = auxin_get_option( 'show_portfolio_entry_box_colors' ) ? 'aux-entry-boxed' : ''; 
 ?>
 
                         <article <?php post_class( $classic_item_class_name ); ?> >

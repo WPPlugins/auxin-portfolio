@@ -53,7 +53,7 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
          * @return void
          */
         public function admin_notices( $pop_notice =  '' ){
-            if( $this->admin_notices ) {
+            if( $this->admin_notices = array_filter( $this->admin_notices ) ) {
                 echo '<div class="error aux-admin-error">';
                 echo $this->get_notices( $pop_notice );
                 echo '</div>';
@@ -81,6 +81,7 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
                 $active_plugins = get_option( 'active_plugins' );
                 $the_notice .= "<pre>"; $the_notice .= print_r( $active_plugins, true ); $the_notice .= "</pre>";
             }
+
             return $the_notice;
         }
 
@@ -90,6 +91,8 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
          * @return void
          */
         public function front_notices(){
+            $this->admin_notices = array_filter( $this->admin_notices );
+
             if( $this->admin_notices && current_user_can( 'edit_theme_options' ) ) {
                 $pop_notice = '<strong>' . __( 'Note for admin', 'auxin-portfolio' ) . '</strong>:  ';
                 echo '<div class="aux-front-error aux-front-notice aux-fold">';
@@ -267,60 +270,76 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
                 return;
             }
 
+            $this->admin_notices['theme'] = '';
+
             if( $theme_requirements = $this->requirements['themes'] ){
 
                 // Walk through the themes
                 foreach ( $theme_requirements as $theme_requirement ) {
 
-                    if (
-                        ( ! empty( $theme_requirement['file_exists'] ) && ! file_exists( $theme_requirement['file_exists']     ) ) ||
-                        ( ! empty( $theme_requirement['is_callable'] ) && ! function_exists( $theme_requirement['is_callable'] ) )
-                    ){
+                    if( ! isset( $theme_requirement['id'] ) ){
+                        $theme_requirement['id'] = str_replace( ' ', '-',  strtolower( $theme_requirement['name'] ) );
+                    }
+                    $theme_requirement = apply_filters( 'auxin_plugin_requirements_theme_dependency', $theme_requirement, $theme_requirement['id'] );
 
-                        $this->admin_notices[] = sprintf(
-                            __( '%s theme is required in order to use this plugin. Please install and activate the theme.', 'auxin-portfolio' ),
-                            '<strong>'. $theme_requirement['name'] . '</strong>'
-                        );
-
+                    if ( ! empty( $theme_requirement['file_required'] ) && file_exists( $theme_requirement['file_required'] ) ){
+                        require_once( $theme_requirement['file_required'] );
+                    } else {
                         $this->requirements_passed = false;
-                        return;
+                        continue;
+                    }
 
-                    } elseif ( $theme_requirement['version'] ){
+                    if( THEME_ID !== $theme_requirement['id'] ){
+                        $this->requirements_passed = false;
+                        continue;
+                    }
+
+                    if ( $theme_requirement['version'] ){
 
                         $theme_data = wp_get_theme();
                         $theme_data = $theme_data->parent() ? $theme_data->parent() : $theme_data;
 
                         if ( version_compare( $theme_data->Version, $theme_requirement['version'], '<' ) ) {
 
-                            $this->admin_notices[] = sprintf(
-                                __( 'The plugin requires %s theme version %s or higher in order to function property. Your current theme version is %s, please update it to the latest version.', 'auxin-portfolio' ),
+                            $theme_requirement['update_anchor_start'] = ! empty( $theme_requirement['update_link'] ) ? '<a target="_blank" href="'. admin_url( $theme_requirement['update_link'] ).'">' : '';
+                            $theme_requirement['update_anchor_end']   = ! empty( $theme_requirement['update_link'] ) ? '</a>' : '';
+
+                            $this->admin_notices['theme'] .= sprintf(
+                                __( 'The plugin requires %s theme version %s or higher in order to function property. Your current theme version is %s, please %s update to latest version %s.', 'auxin-portfolio' ),
                                 '<strong>'. $theme_requirement['name'] . '</strong>',
                                 '<strong>'. $theme_requirement['version'] . '</strong>',
-                                '<strong>'. $theme_data->Version . '</strong>'
+                                '<strong>'. $theme_data->Version . '</strong>',
+                                $theme_requirement['update_anchor_start'],
+                                $theme_requirement['update_anchor_end']
                             );
 
                             if( defined( 'AUXIN_DEBUG' ) && AUXIN_DEBUG ){
-                            if( ! empty( $theme_requirement['file_exists'] ) ){
-                                $this->admin_notices[] = sprintf(
-                                    __( '%s path while checking the availability of theme not found.', 'auxin-portfolio' ),
-                                    '<code>'. $theme_requirement['file_exists'] . '</code>'
-                                );
-                            } elseif( ! empty( $theme_requirement['is_callable'] ) ){
-                                $this->admin_notices[] = sprintf(
-                                    __( '%s function callback while checking the availability of theme not found.', 'auxin-portfolio' ),
-                                    '<code>'. $theme_requirement['file_exists'] . '</code>'
-                                );
+                                if( ! empty( $theme_requirement['file_exists'] ) ){
+                                    $this->admin_notices['theme'] .= sprintf(
+                                        __( '%s path while checking the availability of theme not found.', 'auxin-portfolio' ),
+                                        '<code>'. $theme_requirement['file_exists'] . '</code>'
+                                    );
+                                } elseif( ! empty( $theme_requirement['is_callable'] ) ){
+                                    $this->admin_notices['theme'] .= sprintf(
+                                        __( '%s function callback while checking the availability of theme not found.', 'auxin-portfolio' ),
+                                        '<code>'. $theme_requirement['file_exists'] . '</code>'
+                                    );
+                                }
                             }
-                        }
 
-                            $this->requirements_passed = false;
-                            return;
+                            $this->requirements_passed    = false;
+                            continue;
                         }
 
                     }
 
+                    unset( $this->admin_notices['theme'] );
+                    $this->requirements_passed    = true;
+                    return;
                 }
 
+                $this->requirements_passed = false;
+                return;
             }
 
         }

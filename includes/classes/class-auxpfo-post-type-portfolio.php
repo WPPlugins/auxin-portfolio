@@ -7,7 +7,7 @@
  * @license    LICENSE.txt
  * @author     
  * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2017 
+ * @copyright  (c) 2010-2018 
 */
 
 // no direct access allowed
@@ -41,10 +41,10 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
      */
     public function register_post_type() {
 
-        if( ! $single_slug  = get_option( THEME_ID.'_'.$this->post_type.'_structure', '' ) )
+        if( ! $single_slug  = get_theme_mod( $this->prefix.'permalink_'.$this->post_type.'_structure', '' ) )
             $single_slug    = $this->post_type; // validate single slug
 
-        if( ! $archive_slug = get_option( THEME_ID.'_'.$this->post_type.'_archive_structure', '' ) )
+        if( ! $archive_slug = get_theme_mod( $this->prefix.'permalink_'.$this->post_type.'_archive_structure', '' ) )
             $archive_slug   = $this->post_type.'/all'; // validate archive slug
 
 
@@ -141,24 +141,24 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
 
 
 
-        // labels for Tag/Filter of this post type
+        // labels for Tag of this post type
         $tag_labels = array(
-            'name'                       => __( 'Portfolio Tags / Filters'         , 'auxin-portfolio' ),
-            'singular_name'              => __( 'Portfolio Tag/Filter'             , 'auxin-portfolio' ),
-            'search_items'               => __( 'Search in Portfolio Tags/filters' , 'auxin-portfolio' ),
-            'popular_items'              => __( 'Popular Tags/filters'             , 'auxin-portfolio' ),
-            'all_items'                  => __( 'All Portfolio Tags/filters'       , 'auxin-portfolio' ),
+            'name'                       => __( 'Portfolio Tags'                   , 'auxin-portfolio' ),
+            'singular_name'              => __( 'Portfolio Tag'                    , 'auxin-portfolio' ),
+            'search_items'               => __( 'Search in Portfolio Tags'         , 'auxin-portfolio' ),
+            'popular_items'              => __( 'Popular Tags'                     , 'auxin-portfolio' ),
+            'all_items'                  => __( 'All Portfolio Tags'               , 'auxin-portfolio' ),
             'parent_item'                => __( 'Parent Portfolio Tag'             , 'auxin-portfolio' ),
             'parent_item_colon'          => __( 'Parent Portfolio Tag:'            , 'auxin-portfolio' ),
-            'edit_item'                  => __( 'Edit Portfolio Tag/Filter'        , 'auxin-portfolio' ),
-            'update_item'                => __( 'Update Portfolio Tag/Filter'      , 'auxin-portfolio' ),
-            'add_new_item'               => __( 'Add new Portfolio Tag/Filter'     , 'auxin-portfolio' ),
-            'new_item_name'              => __( 'New Portfolio Tag/Filter'         , 'auxin-portfolio' ),
+            'edit_item'                  => __( 'Edit Portfolio Tag'               , 'auxin-portfolio' ),
+            'update_item'                => __( 'Update Portfolio Tag'             , 'auxin-portfolio' ),
+            'add_new_item'               => __( 'Add new Portfolio Tag'            , 'auxin-portfolio' ),
+            'new_item_name'              => __( 'New Portfolio Tag'                , 'auxin-portfolio' ),
 
-            'separate_items_with_commas' => __( 'Separate tags with commas'   , 'auxin-portfolio' ),
-            'add_or_remove_items'        => __( 'Add or remove Tag/Filter'            , 'auxin-portfolio' ),
-            'choose_from_most_used'      => __( 'Choose from the most used tags'      , 'auxin-portfolio' ),
-            'menu_name'                  => _x( 'Tags ( Filters )', 'portfolio-tag admin menu name'     , 'auxin-portfolio' )
+            'separate_items_with_commas' => __( 'Separate tags with commas'        , 'auxin-portfolio' ),
+            'add_or_remove_items'        => __( 'Add or remove Tag'                , 'auxin-portfolio' ),
+            'choose_from_most_used'      => __( 'Choose from the most used tags'   , 'auxin-portfolio' ),
+            'menu_name'                  => _x( 'Tags', 'portfolio-tag admin menu name'  , 'auxin-portfolio' )
         );
 
         $tax_tag_name = 'portfolio-tag';
@@ -167,7 +167,7 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
             apply_filters( "auxin_taxonomy_post_types_for_{$tax_tag_name}" , array( $this->post_type ) ),
             apply_filters( "auxin_taxonomy_args_{$tax_tag_name}"       , array(
                 'hierarchical'          => false,
-                'label'                 => __( 'Portfolio Tags/Filters', 'auxin-portfolio' ),
+                'label'                 => __( 'Portfolio Tags', 'auxin-portfolio' ),
                 'labels'                => $tag_labels,
                 'show_ui'               => true,
                 'update_count_callback' => '_update_post_term_count',
@@ -179,9 +179,54 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
                     'assign_terms'      => "assign_{$this->post_type}_terms",
                 ),
                 'rewrite'       => array(
-                    'slug'          => _x( 'portfolio-tag', 'taxonomy slug', 'auxin-portfolio' ),
+                    'slug'          => _x( 'portfolio-tag', 'taxonomy tag slug', 'auxin-portfolio' ),
                     'hierarchical'  => false
                 )
+            ) )
+        );
+
+
+
+
+
+        // labels for filter of this post type
+        $tag_labels = array(
+            'name'                       => __( 'Portfolio Filters'                , 'auxin-portfolio' ),
+            'singular_name'              => __( 'Portfolio Filter'                 , 'auxin-portfolio' ),
+            'search_items'               => __( 'Search in Portfolio Filters'      , 'auxin-portfolio' ),
+            'popular_items'              => __( 'Popular Filters'                  , 'auxin-portfolio' ),
+            'all_items'                  => __( 'All Portfolio Filters'            , 'auxin-portfolio' ),
+            'parent_item'                => __( 'Parent Portfolio Filter'          , 'auxin-portfolio' ),
+            'parent_item_colon'          => __( 'Parent Portfolio Filter:'         , 'auxin-portfolio' ),
+            'edit_item'                  => __( 'Edit Portfolio Filter'            , 'auxin-portfolio' ),
+            'update_item'                => __( 'Update Portfolio Filter'          , 'auxin-portfolio' ),
+            'add_new_item'               => __( 'Add new Portfolio Filter'         , 'auxin-portfolio' ),
+            'new_item_name'              => __( 'New Portfolio Filter'             , 'auxin-portfolio' ),
+
+            'separate_items_with_commas' => __( 'Separate filters with commas'     , 'auxin-portfolio' ),
+            'add_or_remove_items'        => __( 'Add or remove filter'             , 'auxin-portfolio' ),
+            'choose_from_most_used'      => __( 'Choose from the most used filters', 'auxin-portfolio' ),
+            'menu_name'                  => _x( 'Filters', 'portfolio-filter admin menu name'  , 'auxin-portfolio' )
+        );
+
+        $tax_tag_name = 'portfolio-filter';
+
+        register_taxonomy( $tax_tag_name,
+            apply_filters( "auxin_taxonomy_post_types_for_{$tax_tag_name}" , array( $this->post_type ) ),
+            apply_filters( "auxin_taxonomy_args_{$tax_tag_name}"       , array(
+                'hierarchical'          => false,
+                'label'                 => __( 'Portfolio Filters', 'auxin-portfolio' ),
+                'labels'                => $tag_labels,
+                'show_ui'               => true,
+                'update_count_callback' => '_update_post_term_count',
+                'query_var'             => true,
+                'capabilities'          => array(
+                    'manage_terms'      => "manage_{$this->post_type}_terms",
+                    'edit_terms'        => "edit_{$this->post_type}_terms",
+                    'delete_terms'      => "delete_{$this->post_type}_terms",
+                    'assign_terms'      => "assign_{$this->post_type}_terms",
+                ),
+                'rewrite'  => false
             ) )
         );
 

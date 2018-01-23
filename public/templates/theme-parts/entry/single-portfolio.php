@@ -173,9 +173,12 @@
             if( 'default' == $next_prev_skin = auxin_get_post_meta( $post->ID, '_next_prev_nav_skin', 'default' ) ){
                 $next_prev_skin = auxin_get_option( 'portfolio_single_next_prev_nav_skin', false );
             }
+
+            $label = auxin_get_option( 'portfolio_single_next_prev_nav_label', '' );
+
             $args = array(
-                'prev_text'      => __( 'Previous Portfolio', 'auxin-portfolio' ),
-                'next_text'      => __( 'Next Portfolio'    , 'auxin-portfolio' ),
+                'prev_text'      => __( 'Previous ' . esc_attr( $label ), 'auxin-portfolio' ),
+                'next_text'      => __( 'Next '. esc_attr( $label )    , 'auxin-portfolio' ),
                 'taxonomy'       => 'portfolio-cat',
                 'skin'           => $next_prev_skin, // minimal, thumb-no-arrow, thumb-arrow, boxed-image
                 'echo'           => false
@@ -184,15 +187,12 @@
             if ( 'classic' == $next_prev_skin ) {
                 $args['prev_text'] = __( 'Prev', 'auxin-portfolio' ) ;
                 $args['next_text'] = __( 'Next ', 'auxin-portfolio' ) ;
-            } elseif ( 'classic-title' == $next_prev_skin ){
-                $args['prev_text'] = __( 'Previous Project', 'auxin-portfolio' ) ;
-                $args['next_text'] = __( 'Next Project', 'auxin-portfolio' ) ;
             }
 
             $next_prev_navigation = auxin_single_page_navigation( $args );
         }
 
-        if( $sticky_sidebar ) {
+        if( $sticky_sidebar || $info_layout_bg ) {
             echo $next_prev_navigation;
         } else {
             global $post_next_prev_navigation;

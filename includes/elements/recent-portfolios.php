@@ -7,14 +7,14 @@
  * @license    LICENSE.txt
  * @author     
  * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2017 
+ * @copyright  (c) 2010-2018 
  */
 
 function auxin_get_recent_portfolios_master_array( $master_array ) {
 
 
     $master_array['aux_recent_portfolios_grid'] = array(
-        'name'                          => __('Recent Portfolio on Grid, Tile and Masonry', 'auxin-portfolio' ),
+        'name'                          => __('Recent Portfolio Grid/Tile/Masonry', 'auxin-portfolio' ),
         'auxin_output_callback'         => 'auxin_widget_recent_portfolios_grid_callback',
         'base'                          => 'aux_recent_portfolios_grid',
         'description'                   => __('It adds recent portfolio items in gird, tile or masonry style.', 'auxin-portfolio' ),
@@ -31,7 +31,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
         'admin_enqueue_css'             => '',
         'front_enqueue_js'              => '',
         'front_enqueue_css'             => '',
-        'icon'                          => 'auxin-element auxin-grid',
+        'icon'                          => 'aux-element aux-pb-icons-grid',
         'custom_markup'                 => '',
         'js_view'                       => '',
         'html_template'                 => '',
@@ -256,7 +256,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'heading'           => __('Portfolio hover type','auxin-portfolio' ),
                 'description'       => '',
                 'param_name'        => 'item_style',
-                'type'              => 'dropdown',
+                'type'              => 'aux_visual_select',
                 'def_value'         => 'classic',
                 'holder'            => '',
                 'admin_label'       => false,
@@ -266,14 +266,36 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 ),
                 'weight'            => '',
                 'edit_field_class'  => '',
-                'value'             => array(
-                    'classic'                => __('Classic', 'auxin-portfolio' ),
-                    'classic-lightbox'       => __('Classic with lightbox style 1', 'auxin-portfolio' ),
-                    'classic-lightbox-boxed' => __('Classic with lightbox style 2', 'auxin-portfolio' ),
-                    'overlay'                => __('Overlay title style 1', 'auxin-portfolio' ),
-                    'overlay-boxed'          => __('Overlay title style 2', 'auxin-portfolio' ),
-                    'overlay-lightbox'       => __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
-                    'overlay-lightbox-boxed' => __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
+                'choices'             => array(
+                     // default template
+                    'classic'       => array(
+                        'label'     => __('No animation' , 'auxin-portfolio'),
+                        'image'     => AUXPFO_ADMIN_URL . '/assets/images/ClassicLightbox.png'
+                    ),
+                    'classic-lightbox'     => array(
+                        'label'     => __('Classic with lightbox style 1' , 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/ClassicLightbox1.webm webm'
+                    ),
+                    'classic-lightbox-boxed'       => array(
+                        'label'     => __('Classic with lightbox style 2' , 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/ClassicLightbox2.webm webm'
+                    ),
+                    'overlay'       => array(
+                        'label'     => __('Overlay title style 1', 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle1.webm webm'
+                    ),
+                    'overlay-boxed' => array(
+                        'label'     => __('Overlay title style 2', 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle2.webm webm'
+                    ),
+                    'overlay-lightbox' => array(
+                        'label'     => __('Overlay title with lightbox style 1', 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox1.webm webm'
+                    ),
+                    'overlay-lightbox-boxed' => array(
+                        'label'     => __('Overlay title with lightbox style 2', 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox2.webm webm'
+                    )
                 )
             ),
             array(
@@ -375,11 +397,12 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'description'       => __('Filter by categories or tags', 'auxin-portfolio' ),
                 'param_name'        => 'filter_by',
                 'type'              => 'dropdown',
-                'def_value'         => 'portfolio-cat',
+                'def_value'         => 'portfolio-filter',
                 'holder'            => 'dropdown',
                 'value'             =>array (
-                    'portfolio-cat' => __('Categories', 'auxin-portfolio'),
-                    'portfolio-tag' => __('Tags', 'auxin-portfolio')
+                    'portfolio-filter'  => __('Filter', 'auxin-portfolio'),
+                    'portfolio-cat'     => __('Category', 'auxin-portfolio'),
+                    'portfolio-tag'     => __('Tag', 'auxin-portfolio')
                 ),
                 'dependency'        => array(
                     'element'       => 'show_filters',
@@ -459,7 +482,60 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                     'aux-overlay aux-underline-anim'     => array(
                         'label'     => __('Float underline' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.webm webm'
-                    ),                ),
+                    ),
+                    'aux-dropdown-filter'     => array(
+                        'label'     => __('DropDown' , 'auxin-portfolio'),
+                        'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.webm webm'
+                    ),                
+                ),
+            ),
+            array(
+                'heading'           => __('Transition duration on reveal','auxin-portfolio' ),
+                'description'       => __('The transition duration while the element is going to be appeared (milliseconds).'),
+                'param_name'        => 'reveal_transition_duration',
+                'type'              => 'textfield',
+                'value'             => '600',
+                'class'             => '',
+                'admin_label'       => false,
+                'weight'            => '',
+                'group'             => __('Transitions', 'auxin-portfolio'),
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Delay between reveal','auxin-portfolio' ),
+                'description'       => __('The delay between each sequence of revealing transitions (milliseconds).'),
+                'param_name'        => 'reveal_between_delay',
+                'type'              => 'textfield',
+                'value'             => '60',
+                'class'             => '',
+                'admin_label'       => false,
+                'weight'            => '',
+                'group'             => __('Transitions', 'auxin-portfolio'),
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Transition duration on hide','auxin-portfolio' ),
+                'description'       => __('The transition duration while the element is going to be hidden (milliseconds).'),
+                'param_name'        => 'hide_transition_duration',
+                'type'              => 'textfield',
+                'value'             => '600',
+                'class'             => '',
+                'admin_label'       => false,
+                'weight'            => '',
+                'group'             => __('Transitions', 'auxin-portfolio'),
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Delay between hide','auxin-portfolio' ),
+                'description'       => __('The delay between each sequence of hiding transitions (milliseconds).'),
+                'param_name'        => 'hide_between_delay',
+                'type'              => 'textfield',
+                'value'             => '30',
+                'class'             => '',
+                'admin_label'       => false,
+                'weight'            => '',
+                'group'             => __('Transitions', 'auxin-portfolio'),
+                'edit_field_class'  => ''
             ),
             array(
                 'heading'           => __('Display like button','auxin-portfolio' ),
@@ -479,7 +555,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Deeplink','auxin-portfolio' ),
+                'heading'           => __('Deeplink', 'auxin-portfolio' ),
                 'description'       => __('Enables the deeplink feature, it updates URL based on page and filter status.', 'auxin-portfolio' ),
                 'param_name'        => 'deeplink',
                 'type'              => 'aux_switch',
@@ -669,9 +745,13 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         'deeplink'                    => 0,
         'deeplink_slug'               => uniqid('portfolio-'),
         'show_filters'                => 1,
-        'filter_by'                   => 'portfolio-cat',
+        'filter_by'                   => 'portfolio-filter',
         'filter_style'                => 'aux-slideup',
         'filter_align'                => 'aux-left',
+        'reveal_transition_duration'  => '600',
+        'reveal_between_delay'        => '60',
+        'hide_transition_duration'    => '600',
+        'hide_between_delay'          => '30',
         'item_style'                  => 'classic',
         'tiles_item_style'            => 'overlay',
         'entry_background_color'      => '',
@@ -686,6 +766,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         'tablet_cnum'                 => 'inherit',
         'phone_cnum'                  => '1',
         'layout'                      => 'grid',
+        'tax_args'                    => '',
         'tag'                         => '',
         'extra_classes'               => '',
         'custom_el_id'                => '',
@@ -834,6 +915,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         $items_classes .= ' aux-de-col' . $desktop_cnum;
         $items_classes .= ' aux-tb-col' . $tablet_cnum;
         $items_classes .= ' aux-mb-col' . $phone_cnum;
+        $items_classes .= 'grid' === $layout ? ' aux-match-height' : '';
         $column_media_width  = auxin_get_content_column_width( $desktop_cnum, 15 );
         $column_media_height = 'masonry' == $layout ? 0 : $column_media_width * $image_aspect_ratio;
     }
@@ -845,8 +927,10 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     // apply boxed style to items
     $is_boxed = in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) && ( $entry_background_color || $entry_border_color );
 
-    $isoxin_attrs   = 'data-lazyload="true" data-space="'.$space.'" data-pagination="'. ( $paginate ? 'true' : 'false' ) . '" data-deeplink="'. ( $deeplink ? 'true' : 'false' ) . '"';
-    $isoxin_attrs  .= 'data-slug="' . $deeplink_slug . '" data-perpage="' . $perpage . '" data-layout="' . $isotop_layout . '"';
+    $isoxin_attrs   = 'data-lazyload="true" data-space="'.esc_attr( $space ).'" data-pagination="'. ( $paginate ? 'true' : 'false' ) . '" data-deeplink="'. ( $deeplink ? 'true' : 'false' ) . '"';
+    $isoxin_attrs  .= ' data-slug="'. esc_attr( $deeplink_slug ).'" data-perpage="'.esc_attr( $perpage ).'" data-layout="'.esc_attr( $isotop_layout ).'"';
+    $isoxin_attrs  .= ' data-reveal-transition-duration="'. esc_attr( $reveal_transition_duration ).'" data-reveal-between-delay="'.esc_attr( $reveal_between_delay ).'"';
+    $isoxin_attrs  .= ' data-hide-transition-duration="'. esc_attr( $hide_transition_duration ).'" data-hide-between-delay="'.esc_attr( $hide_between_delay ).'"';
 
     $have_posts = $wp_query->have_posts();
 
@@ -858,35 +942,53 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             $terms = get_terms(
                 array(
                     'taxonomy'   => $filter_by,
-                    'orderby'    => 'count',
+                    'meta_query' => array(
+                        'relation' => 'OR',
+                        array(
+                            'meta_key' => 'tax_position',
+                        )
+                    ),
+                    'orderby' => 'tax_position',
                     'hide_empty' => true
                 )
             );
 
 
             if ( $terms ) {
-                ?><div class="aux-filters <?php echo $filter_style . ' ' . $filter_align; ?> aux-togglable aux-isotope-filters" data-isotope="<?php echo $isotope_id; ?>"><div class="aux-select-overlay"></div><ul><?php
-                echo '<li data-filter="all"><a href="#"><span data-select="'.__('all', 'auxin-portfolio').'">'.__('all', 'auxin-portfolio').'</span></a></li>';
+                
+                $list_output  = '<ul>';
+                $list_output .= '<li class="aux-active-item" data-filter="all"><a href="#"><span data-select="' . __('all', 'auxin-portfolio') . '">' . __('all', 'auxin-portfolio') . '</span></a></li>';
+
                 foreach ( $terms as $term ) {
                     if( $filter_by === "portfolio-cat" ) {
 
-                        if( (! is_array($cat) ) && !( empty($cat) || $cat == " " ) ) {
-                            $cat = array($cat);
+                        if( (! is_array( $cat) ) && !( empty( $cat ) || $cat == " " ) ) {
+                            $cat = array( $cat );
                         }
 
-                        if ( ( empty($cat) || $cat == " " ) || in_array($term->term_id, $cat) ) {
-                            echo '<li data-filter="iso-filter-'.$term->name.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
+                        if ( ( empty( $cat ) || $cat == " " ) || in_array( $term->term_id, $cat ) ) {
+                            $list_output .= '<li data-filter="'.$term->slug.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
                         }
                     } else {
-                         echo '<li data-filter="iso-filter-'.$term->name.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
+                        $list_output .= '<li data-filter="'.$term->slug.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
                     }
                 }
-                ?></ul></div><?php
-            }
-        }
 
-        ?>
-        <div id="<?php echo $isotope_id; ?>" class="<?php echo $items_classes?>" <?php echo $isoxin_attrs ?>>
+                $output_classes  = 'aux-isotope-filters aux-filters ' . $filter_style . ' ' . $filter_align . ' ';
+                $output_classes .= 'aux-dropdown-filter' != $filter_style ? 'aux-togglable ':                         '';
+
+                $filter_output   = '<div class="' . esc_attr( $output_classes ) . '" data-isotope="' . esc_attr( $isotope_id ) . '">' ;
+                $filter_output  .= 'aux-dropdown-filter' != $filter_style ? '<div class="aux-select-overlay"></div>': '';
+                $filter_output  .= 'aux-dropdown-filter' === $filter_style ? '<span class="aux-filter-by"> ' . __('Category:', 'auxin-portfolio') . ' <span class="aux-filter-name"> ' . __('all', 'auxin-portfolio') . ' </span></span>': '';
+                $filter_output  .= $list_output . '</ul>';
+                $filter_output  .= '</div>';
+
+                echo $filter_output;
+            }
+            
+        }
+?>
+        <div id="<?php echo esc_attr( $isotope_id ); ?>" class="<?php echo esc_attr( $items_classes ); ?>" <?php echo $isoxin_attrs ?>>
         <div class="aux-items-loading">
             <div class="aux-loading-loop">
               <svg class="aux-circle" width="100%" height="100%" viewBox="0 0 42 42">
@@ -937,7 +1039,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                         'media_width'        => $phone_break_point,
                         'media_size'         => array( 'width' => $column_media_width, 'height' =>  $column_media_height ),
                         'upscale_image'      => true,
-                        'preloadable_image'  => true,
+                        'preloadable_image'  => false,
                         'crop'               => $crop,
                         'add_image_hw'       => true, // whether add width and height attr or not
                         'image_sizes'        => array(
@@ -966,7 +1068,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             if ( $show_filters ) {
                 $filters = wp_get_post_terms( $post->ID, $filter_by );
                 foreach ( $filters as $filter ) {
-                    $item_classes .= ' iso-filter-'. $filter->name;
+                    $item_classes .= ' '. $filter->slug;
                 }
             }
 
