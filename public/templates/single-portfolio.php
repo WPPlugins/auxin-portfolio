@@ -37,9 +37,11 @@ get_header(); ?>
                             auxpfo_get_template_part( 'theme-parts/content', 'none' );
 
                         endif;
+
+                        do_action( 'auxin_portfolio_single_after_article_primary', $post );
 ?>
                     </div><!-- end content -->
-<?php
+<?php              
                     global $post_next_prev_navigation;
                     echo empty( $post_next_prev_navigation ) ? '' : $post_next_prev_navigation;
 ?>

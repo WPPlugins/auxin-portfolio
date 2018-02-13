@@ -28,9 +28,9 @@
             $info_pos               = auxin_get_post_meta( $post->ID, '_side_info_pos');
 
             if ( ! empty( $info_layout_bg ) ){
-                $layout_bg = ' background-color: ' . $info_layout_bg . ';';
-                $layout_mg = ' aux-layout-margin' ;
-                echo '<div class="layout-bg" style=" ' . esc_attr ( $layout_bg ) . ' "></div>';
+                $layout_bg        = ' background-color: ' . $info_layout_bg . ';';
+                $layout_mg        = ' aux-layout-margin' ;
+                $layout_bg_markup = '<div class="layout-bg" style=" ' . esc_attr ( $layout_bg ) . ' "></div>';
             }
 
             $info_layout_font_color = 'light' == $info_layout_font_color ? ' aux-text-color-light' : 'aux-text-color-dark' ;
@@ -81,7 +81,7 @@
                 // 45 is the space between site header and the side area
                 $sticky_header_height = ( auxin_get_option('site_header_top_sticky') ? auxin_get_option('site_header_container_scaled_height') : 0 ) + 45 ;
         ?>
-        <div class="entry-side aux-sticky-position <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>" data-boundaries="true">
+        <div class="entry-side aux-sticky-position <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  data-sticky-move=".aux-primary" data-sticky-move-method="after" data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>">
         <?php } else { ?>
         <div class="entry-side <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  >
         <?php }
@@ -174,11 +174,12 @@
                 $next_prev_skin = auxin_get_option( 'portfolio_single_next_prev_nav_skin', false );
             }
 
-            $label = auxin_get_option( 'portfolio_single_next_prev_nav_label', '' );
+            $next_label = auxin_get_option( 'portfolio_single_next_nav_label', '' );
+            $prev_label = auxin_get_option( 'portfolio_single_prev_nav_label', '' );
 
             $args = array(
-                'prev_text'      => __( 'Previous ' . esc_attr( $label ), 'auxin-portfolio' ),
-                'next_text'      => __( 'Next '. esc_attr( $label )    , 'auxin-portfolio' ),
+                'prev_text'      => __( esc_attr( $prev_label ), 'auxin-portfolio' ),
+                'next_text'      => __( esc_attr( $next_label ), 'auxin-portfolio' ),
                 'taxonomy'       => 'portfolio-cat',
                 'skin'           => $next_prev_skin, // minimal, thumb-no-arrow, thumb-arrow, boxed-image
                 'echo'           => false
@@ -201,3 +202,6 @@
     ?>
 
 </article> <!-- end article -->
+
+<?php
+echo isset( $layout_bg_markup ) ? $layout_bg_markup : '';

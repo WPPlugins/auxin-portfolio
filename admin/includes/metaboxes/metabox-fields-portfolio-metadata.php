@@ -262,10 +262,34 @@ function auxpfo_metabox_fields_portfolio_metadata(){
                 'thumb-arrow-sticky' => array(
                     'label'     => __('Sticky Thumbnail with Arrow', 'auxin-portfolio'),
                     'image' => AUXIN_URL . 'images/visual-select/post-navigation-6.svg'
-                )
+                ),
+                'modern'    => array(
+                    'label'             => __('Modern', 'auxin-portfolio'),
+                    'image'             => AUXIN_URL . 'images/visual-select/post-navigation-2.svg'
+                ),
             ),
             'type'          => 'radio-image',
             'default'       => 'default'
+        ),
+        
+        array(
+            'title'         => __('Next & Previous Button Link', 'auxin-portfolio'),
+            'description'   => __('Specifies the link of button in next and previous navigation. leave it blank to use default portfolio archive link', 'auxin-portfolio'),
+            'id'            => '_next_prev_nav_btn_link',
+            'dependency'  => array(
+                array(
+                    'id'      => '_show_next_prev_nav',
+                    'value'   => array('default', 'yes'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => '_next_prev_nav_skin',
+                    'value'   => array('modern', 'classic', 'classic-title'),
+                    'operator'=> ''
+               )
+            ),
+            'type'          => 'text',
+            'default'       => '',
         ),
 
         array(

@@ -17,11 +17,13 @@ function auxpfo_get_portfolio_related_posts( $args = array() ){
     // the recent posts args
     $defaults = array(
         'title'                       => auxin_get_option('portfolio_related_posts_label', __( 'Related Projects', 'auxin-portfolio' ) ),
+        'post_type'                   => 'portfolio',
         'taxonomy_name'               => 'portfolio-cat', // the taxonomy that we intent to display in post info
         'taxonomy'                    => array( 'portfolio-cat', 'portfolio-tag' ),
         'desktop_cnum'                => auxin_get_option('portfolio_related_posts_column_number', 3 ),
         'tablet_cnum'                 => 2,
         'phone_cnum'                  => 1,
+        'size'                        => '', // array or string. thumbnail, medium, medium_large, large, full
         'display_title'               => true,
         'show_info'                   => true,
         'show_date'                   => false,
@@ -88,12 +90,3 @@ function auxpfo_get_portfolio_related_posts( $args = array() ){
 
     return auxin_get_the_related_posts( $args );
 }
-
-
-
-
-
-
-
-
-

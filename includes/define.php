@@ -15,7 +15,7 @@ if( ! defined( 'THEME_NAME' ) ){
 
 
 
-define( 'AUXPFO_VERSION'        , '1.4.0' );
+define( 'AUXPFO_VERSION'        , '1.4.5' );
 
 define( 'AUXPFO_SLUG'           , 'auxin-portfolio' );
 

@@ -12,14 +12,14 @@
  * Plugin Name:       Phlox Portfolio
  * Plugin URI:        http://averta.net/phlox/
  * Description:       Showcase your projects beautifully in Phlox theme
- * Version:           1.4.0
+ * Version:           1.4.5
  * Author:            averta
  * Author URI:        http://averta.net
  * License:           GPL2
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       auxin-portfolio
  * Domain Path:       /languages
- * Tested up to: 	  4.9.2
+ * Tested up to: 	  4.9.3
  */
 
 // If this file is called directly, abort.
@@ -51,7 +51,7 @@ if( is_admin() || false === get_transient( 'auxpfo_plugin_requirements_check' ) 
                 'name'               => __('Phlox Core Elements', 'auxin-portfolio'), // The plugin name.
                 'basename'           => 'auxin-elements/auxin-elements.php', // The plugin basename (typically the folder name and main php file)
                 'required'           => true,    // If true, the user will be notified with a notice to install the plugin.
-                'version'            => '2.0.0', // E.g. 1.0.0. If set, the active plugin must be this version or higher.
+                'version'            => '2.0.5', // E.g. 1.0.0. If set, the active plugin must be this version or higher.
                 'dependency'         => true,    // If true, and the plugin is activated, the plugin will be loaded before as a dependeny.
                 'is_callable'        => 'AUXELS' // If set, this callable will be be checked for availability to determine if a plugin is active.
             )
@@ -61,7 +61,7 @@ if( is_admin() || false === get_transient( 'auxpfo_plugin_requirements_check' ) 
             array(
                 'name'               => __('Phlox Pro', 'auxin-portfolio'), // The theme name.
                 'id'                 => 'phlox-pro', // The theme id name.
-                'version'            => '5.0.0', // E.g. 1.0.0. If set, the active theme must be this version or higher.
+                'version'            => '4.3.0', // E.g. 1.0.0. If set, the active theme must be this version or higher.
                 'is_callable'        => '', // If set, this callable will be be checked for availability to determine if a theme is active.
                 'file_required'      => get_template_directory() . '/auxin-content/init/const.php'
             ),
@@ -69,7 +69,7 @@ if( is_admin() || false === get_transient( 'auxpfo_plugin_requirements_check' ) 
                 'name'               => __('Phlox', 'auxin-portfolio'), // The theme name.
                 'id'                 => 'phlox', // The theme id name.
                 'update_link'        => 'themes.php?theme=phlox',
-                'version'            => '2.0.0', // E.g. 1.0.0. If set, the active theme must be this version or higher.
+                'version'            => '2.0.5', // E.g. 1.0.0. If set, the active theme must be this version or higher.
                 'is_callable'        => '', // If set, this callable will be be checked for availability to determine if a theme is active.
                 'file_required'      => get_template_directory() . '/auxin-content/init/const.php'
             )

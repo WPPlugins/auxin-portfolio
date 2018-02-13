@@ -97,7 +97,6 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
      */
     public function register_taxonomies() {
 
-
         // labels for Category of this post type
         $cat_labels = array(
             'name'              => __( 'Portfolio Categories'        , 'auxin-portfolio' ),
@@ -131,7 +130,7 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
                     'assign_terms'      => "assign_{$this->post_type}_terms",
                 ),
                 'rewrite'       => array(
-                    'slug'          => _x( 'portfolio-cat', 'taxonomy slug', 'auxin-portfolio' ),
+                    'slug'          => get_theme_mod( $this->prefix.'permalink_'. $this->post_type. '_' .str_replace('-', '_', $tax_cat_name ) .'_structure', $tax_cat_name ),
                     'hierarchical'  => false
                 )
             ) )
@@ -179,7 +178,7 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
                     'assign_terms'      => "assign_{$this->post_type}_terms",
                 ),
                 'rewrite'       => array(
-                    'slug'          => _x( 'portfolio-tag', 'taxonomy tag slug', 'auxin-portfolio' ),
+                    'slug'          => get_theme_mod( $this->prefix.'permalink_'. $this->post_type. '_' .str_replace('-', '_', $tax_tag_name ).'_structure', $tax_tag_name ),
                     'hierarchical'  => false
                 )
             ) )

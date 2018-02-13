@@ -343,20 +343,61 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
     $options[] =    array(
-        'title'       => __('Next & Previous Label', 'auxin-portfolio'),
+        'title'       => __('Next Portfolio Label', 'auxin-portfolio'),
         'description' => __('Specifies the word after next and previous navigation.', 'auxin-portfolio'),
-        'id'          => 'portfolio_single_next_prev_nav_label',
+        'id'          => 'portfolio_single_next_nav_label',
         'section'     => 'portfolio-section-single',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_single_next_prev_nav',
                  'value'   => array('1'),
                  'operator'=> ''
-            )
+            ),
         ),
         'transport'  => 'postMessage',
+        'post_js'     => '$(".single-portfolio .aux-next-prev-posts .np-next-section .np-nav-text").text( to );',
         'type'       => 'text',
-        'default'    => 'Portfolio'
+        'default'    => 'Next Portfolio'
+    );
+
+    $options[] =    array(
+        'title'       => __('Previous Portfolio Label', 'auxin-portfolio'),
+        'description' => __('Specifies the word after next and previous navigation.', 'auxin-portfolio'),
+        'id'          => 'portfolio_single_prev_nav_label',
+        'section'     => 'portfolio-section-single',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_single_next_prev_nav',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+        ),
+        'transport'  => 'postMessage',
+        'post_js'     => '$(".single-portfolio .aux-next-prev-posts .np-prev-section .np-nav-text").text( to );',
+        'type'       => 'text',
+        'default'    => 'Previous Portfolio'
+    );
+
+    $options[] =    array(
+        'title'       => __('Next & Previous Button Link', 'auxin-portfolio'),
+        'description' => __('Specifies the link of button in next and previous navigation. leave it blank to use default portfolio archive link', 'auxin-portfolio'),
+        'id'          => 'portfolio_single_next_prev_nav_btn_link',
+        'section'     => 'portfolio-section-single',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_single_next_prev_nav',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+            array(
+                'id'      => 'portfolio_single_next_prev_nav_skin',
+                'value'   => array('modern', 'classic', 'classic-title'),
+                'operator'=> ''
+           )
+        ),
+        'transport'  => 'refresh',
+        'type'       => 'text',
+        'default'    => '',
     );
 
 
@@ -3011,7 +3052,7 @@ function auxpfo_single_portfolio_related_items( $post ){
     }
 
 }
-add_action( 'auxin_portfolio_single_after_content_primary', 'auxpfo_single_portfolio_related_items' );
+
 
 
 /**
@@ -3052,9 +3093,37 @@ function auxpfo_single_portfolio_show_all_portfolios( $post ){
 <?php
     }
 }
-add_action( 'auxin_portfolio_single_after_content_primary', 'auxpfo_single_portfolio_show_all_portfolios' );
 
 
+/**
+ *  Add Related Portfolios to Wrappers Based on Our Conditions
+ *
+ * @return void
+ */
+
+ function auxpfo_related_portfolios_location(){
+
+    if ( is_single() ){
+
+        global $post;
+    
+        $sticky_sidebar = auxin_get_post_meta( $post->ID, '_sticky_sidebar', 'default' );
+        $sticky_sidebar = 'default' === $sticky_sidebar ? auxin_get_option( 'portfolio_single_sticky_sidebar', false ) : $sticky_sidebar;
+        $info_layout_bg = auxin_get_post_meta( $post->ID, '_side_info_color' );
+        
+        if ( auxin_is_true( $sticky_sidebar ) || ! empty( $info_layout_bg ) ) {
+            add_action( 'auxin_portfolio_single_after_article_primary', 'auxpfo_single_portfolio_related_items' );
+            add_action( 'auxin_portfolio_single_after_article_primary', 'auxpfo_single_portfolio_show_all_portfolios' );
+        } else {
+            add_action( 'auxin_portfolio_single_after_content_primary', 'auxpfo_single_portfolio_related_items' );
+            add_action( 'auxin_portfolio_single_after_content_primary', 'auxpfo_single_portfolio_show_all_portfolios' );
+        }
+
+    }
+
+}
+
+add_action( 'wp', 'auxpfo_related_portfolios_location');
 /**
  * Changes the default portfolio layout to "no-sidebar"
  *
