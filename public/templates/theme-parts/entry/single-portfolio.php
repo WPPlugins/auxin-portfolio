@@ -81,7 +81,7 @@
                 // 45 is the space between site header and the side area
                 $sticky_header_height = ( auxin_get_option('site_header_top_sticky') ? auxin_get_option('site_header_container_scaled_height') : 0 ) + 45 ;
         ?>
-        <div class="entry-side aux-sticky-position <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  data-sticky-move=".aux-primary" data-sticky-move-method="after" data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>">
+        <div class="entry-side aux-sticky-position <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  data-boundry-target=".content .portfolio.hentry" data-sticky-move-method="after" data-boundaries="true" data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>">
         <?php } else { ?>
         <div class="entry-side <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  >
         <?php }

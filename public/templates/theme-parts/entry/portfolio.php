@@ -29,7 +29,7 @@
                                 <?php
                                     if( $display_like && function_exists('wp_ulike') ){
                                         echo '<div class="comments-iconic">';
-                                        wp_ulike( 'get', array( 'style' => 'wpulike-heart' ) );
+                                        wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'wrapper_class' => 'aux-wpulike' ) );
                                         echo '</div>';
                                     }
                                 ?> 

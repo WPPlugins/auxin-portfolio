@@ -46,7 +46,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'param_name'        => 'title',
                 'type'              => 'textfield',
                 'value'             => '',
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => 'title',
                 'admin_label'       => false,
                 'dependency'        => '',
@@ -160,7 +160,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'param_name'        => 'include',
                 'type'              => 'textfield',
                 'value'             => '',
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => '',
                 'admin_label'       => false,
                 'dependency'        => '',
@@ -188,7 +188,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'param_name'        => 'offset',
                 'type'              => 'textfield',
                 'value'             => '',
-                'holder'            => 'textfield',
+                'holder'            => '',
                 'class'             => '',
                 'admin_label'       => false,
                 'dependency'        => '',
@@ -398,7 +398,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'param_name'        => 'filter_by',
                 'type'              => 'dropdown',
                 'def_value'         => 'portfolio-filter',
-                'holder'            => 'dropdown',
+                'holder'            => '',
                 'value'             =>array (
                     'portfolio-filter'  => __('Filter', 'auxin-portfolio'),
                     'portfolio-cat'     => __('Category', 'auxin-portfolio'),
@@ -486,7 +486,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                     'aux-dropdown-filter'     => array(
                         'label'     => __('DropDown' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.webm webm'
-                    ),                
+                    ),
                 ),
             ),
             array(
@@ -955,7 +955,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
 
             if ( $terms ) {
-                
+
                 $list_output  = '<ul>';
                 $list_output .= '<li class="aux-active-item" data-filter="all"><a href="#"><span data-select="' . __('all', 'auxin-portfolio') . '">' . __('all', 'auxin-portfolio') . '</span></a></li>';
 
@@ -985,7 +985,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
                 echo $filter_output;
             }
-            
+
         }
 ?>
         <div id="<?php echo esc_attr( $isotope_id ); ?>" class="<?php echo esc_attr( $items_classes ); ?>" <?php echo $isoxin_attrs ?>>

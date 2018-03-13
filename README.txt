@@ -3,11 +3,11 @@ Contributors: averta
 Donate link: http://averta.net/
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
-Tags: ajaxload, page-builder, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
+Tags: page-builder, elementor, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
 Requires PHP: 5.3
 Requires at least: 4.6
-Tested up to: 4.9.3
-Stable tag: 1.4.5
+Tested up to: 4.9.5
+Stable tag: 1.4.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -121,10 +121,13 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Changelog ==
 
+= Version 1.4.9 / (13.03.2018) =
+- [New]: New option to change the breadcrumb label for a portfolio site
+- [Improvement]: Improvement for sticky portfolio metadata in portfolio single page.
+
 = Version 1.4.5 / (13.02.2018) =
 - [New]: New option for changing the taxonomy slug.
 - [New]: Improvments on single portfolio page.
-
 
 = Version 1.4.0 / (23.01.2018) =
 - [New]: New option for new skin of next and previous navigation added.
@@ -181,6 +184,6 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Upgrade Notice ==
 
-= 1.4.5 =
-- [New]: New option for changing the taxonomy slug.
-- [New]: Improvments on single portfolio page.
+= 1.4.9 =
+- [New]: New option to change the breadcrumb label for a portfolio site
+- [Improvement]: Improvement for sticky portfolio metadata in portfolio single page.

@@ -113,10 +113,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'type'        => 'radio-image',
         'default'     => 'default',
         'choices'     => array(
-            'default' => array(
-                'label'     => __('Default', 'auxin-portfolio'),
-                'css_class' => 'axiAdminIcon-default',
-            ),
             'left' => array(
                 'label'     => __('Left', 'auxin-portfolio'),
                 'css_class' => 'axiAdminIcon-text-align-left'
@@ -805,7 +801,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                  'operator'=> '=='
             )
         ),
-    );    
+    );
 
     $options[] = array(
         'title'         => __( 'Border for Heading', 'auxin-portfolio' ),
@@ -866,7 +862,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                  'id'      => 'portfolio_title_bar_title_show',
                  'value'   => '1',
                  'operator'=> '=='
-            ),            
+            ),
             array(
                  'id'      => 'portfolio_title_bar_enable_customize',
                  'value'   => '1',
@@ -900,7 +896,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                  'id'      => 'portfolio_title_bar_title_show',
                  'value'   => '1',
                  'operator'=> '=='
-            ),            
+            ),
             array(
                  'id'      => 'portfolio_title_bar_enable_customize',
                  'value'   => '1',
@@ -2386,8 +2382,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_archive_titlebar_enabled',
-                'value'   => 'no-sidebar',
-                'operator'=> '!='
+                'value'   => '1'
             )
         ),
         'partial'       => array(
@@ -2410,8 +2405,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_archive_titlebar_enabled',
-                'value'   => 'no-sidebar',
-                'operator'=> '!='
+                'value'   => '1'
             )
         ),
         'partial'       => array(
@@ -2434,8 +2428,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'dependency'  => array(
             array(
                 'id'      => 'portfolio_archive_titlebar_enabled',
-                'value'   => 'no-sidebar',
-                'operator'=> '!='
+                'value'   => '1'
             )
         ),
         'partial'       => array(
@@ -2447,6 +2440,29 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         ),
         'transport'   => 'postMessage',
         'default'     => '',
+        'type'        => 'text'
+    );
+
+    $options[] = array(
+        'title'       => __('Custom Breadcrumb Label', 'auxin-portfolio'),
+        'description' => '',
+        'id'          => 'portfolio_archive_breadcrumb_label',
+        'section'     => 'portfolio-section-archive',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_archive_titlebar_enabled',
+                'value'   => '1'
+            )
+        ),
+        'partial'       => array(
+            'selector'              => 'body.archive .aux-customizer-page-title-container',
+            'container_inclusive'   => false,
+            'render_callback'       => function(){
+                auxin_the_main_title_section( array( 'has_helper_wrapper' => false ) );
+            }
+        ),
+        'transport'   => 'postMessage',
+        'default'     => __('Portfolio', 'auxin-portfolio'),
         'type'        => 'text'
     );
 
@@ -2968,7 +2984,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php' ) ) {
 function auxpfo_add_single_portfolio_actions( $show_like_btn, $show_share_btn ){
 
     if( function_exists( 'wp_ulike' ) && $show_like_btn ){
-        wp_ulike( 'get', array( 'style' => 'wpulike-heart' ) );
+        wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'wrapper_class' => 'aux-wpulike' ) );
     }
     if( $show_share_btn ) {
     ?>
@@ -3106,11 +3122,11 @@ function auxpfo_single_portfolio_show_all_portfolios( $post ){
     if ( is_single() ){
 
         global $post;
-    
+
         $sticky_sidebar = auxin_get_post_meta( $post->ID, '_sticky_sidebar', 'default' );
         $sticky_sidebar = 'default' === $sticky_sidebar ? auxin_get_option( 'portfolio_single_sticky_sidebar', false ) : $sticky_sidebar;
         $info_layout_bg = auxin_get_post_meta( $post->ID, '_side_info_color' );
-        
+
         if ( auxin_is_true( $sticky_sidebar ) || ! empty( $info_layout_bg ) ) {
             add_action( 'auxin_portfolio_single_after_article_primary', 'auxpfo_single_portfolio_related_items' );
             add_action( 'auxin_portfolio_single_after_article_primary', 'auxpfo_single_portfolio_show_all_portfolios' );
