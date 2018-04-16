@@ -6,8 +6,8 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: page-builder, elementor, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
 Requires PHP: 5.3
 Requires at least: 4.6
-Tested up to: 4.9.5
-Stable tag: 1.4.9
+Tested up to: 4.9.6
+Stable tag: 1.4.13
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -108,7 +108,7 @@ If you get stuck you can follow these [steps to get support](http://docs.averta.
 
 
 = Will Auxin Portfolio work with my theme? =
-No, Auxin Element only works on [Phlox Theme](http://averta.net/phlox/)
+No, this plugin only works on [Phlox Theme](http://averta.net/phlox/)
 
 = Where can I report bugs? =
 Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-portfolio).
@@ -120,6 +120,9 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 
 == Changelog ==
+
+= Version 1.4.13 / (16.04.2018) =
+- [Improvement]: Bug fix and prformance Improvement.
 
 = Version 1.4.9 / (13.03.2018) =
 - [New]: New option to change the breadcrumb label for a portfolio site
@@ -184,6 +187,5 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Upgrade Notice ==
 
-= 1.4.9 =
-- [New]: New option to change the breadcrumb label for a portfolio site
-- [Improvement]: Improvement for sticky portfolio metadata in portfolio single page.
+= 1.4.13 =
+- [Improvement]: Bug fix and prformance Improvement.

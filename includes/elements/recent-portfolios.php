@@ -553,7 +553,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'group'             => '',
                 'edit_field_class'  => ''
-            ),
+            ),         
             array(
                 'heading'           => __('Deeplink', 'auxin-portfolio' ),
                 'description'       => __('Enables the deeplink feature, it updates URL based on page and filter status.', 'auxin-portfolio' ),
@@ -611,6 +611,62 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'group'             => '',
                 'edit_field_class'  => ''
             ),
+            array(
+                'heading'          => __('Load More Type','auxin-portfolio' ),
+                'description'      => '',
+                'param_name'       => 'loadmore_type',
+                'type'             => 'aux_visual_select',
+                'value'            => '',
+                'class'            => 'loadmore_type',
+                'admin_label'      => false,
+                'dependency'       => array(
+                    'element'   => 'paginate',
+                    'value'     => array( '0' )
+                ),
+                'weight'           => '',
+                'group'            => '' ,
+                'edit_field_class' => '',
+                'choices'          => array(
+                    ''             => array(
+                        'label' => __('None', 'auxin-portfolio' ),
+                        'image' => AUXIN_URL . 'images/visual-select/load-more-none.svg'
+                    ),
+                    'scroll'       => array(
+                        'label' => __('Infinite Scroll', 'auxin-portfolio' ),
+                        'image' => AUXIN_URL . 'images/visual-select/load-more-infinite.svg'
+                    ),
+                    'next'         => array(
+                        'label' => __('Next Button', 'auxin-portfolio' ),
+                        'image' => AUXIN_URL . 'images/visual-select/load-more-button.svg'
+                    ),
+                    'next-prev'    => array(
+                        'label' => __('Next Prev', 'auxin-portfolio' ),
+                        'image' => AUXIN_URL . 'images/visual-select/load-more-next-prev.svg'
+                    )
+                )
+            ),                 
+            array(
+                'heading'           => __('Load More Label', 'auxin-portfolio'),
+                'description'       => '',
+                'param_name'        => 'loadmore_label',
+                'type'              => 'dropdown',
+                'def_value'         => 'text',
+                'holder'            => '',
+                'class'             => 'loadmore_label',
+                'value'             => array(
+                    'text'       => __('Text', 'auxin-portfolio'),
+                    'arrow'      => __('Arrow', 'auxin-portfolio'),
+                    'text-arrow' => __('Text & Arrow', 'auxin-portfolio')
+                ),
+                'admin_label'       => false,
+                'dependency'        => array(
+                    'element'   => 'paginate',
+                    'value'     => array( '0' )
+                ),
+                'weight'            => '',
+                'group'             => 'Layout',
+                'edit_field_class'  => ''
+            ),               
             array(
                 'heading'           => __('Space', 'auxin-portfolio' ),
                 'description'       => __('Specifies space between items in pixels.', 'auxin-portfolio' ),
@@ -769,10 +825,16 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         'tax_args'                    => '',
         'tag'                         => '',
         'extra_classes'               => '',
+        'extra_column_classes'        => '',
         'custom_el_id'                => '',
+        'universal_id'                => '',
         'reset_query'                 => true,
         'use_wp_query'                => false, // true to use the global wp_query, false to use internal custom query
         'wp_query_args'               => array(), // additional wp_query args
+        'loadmore_type'               => '', // 'next' (more button), 'scroll', 'next-prev'
+        'loadmore_label'              => 'text',
+        'loadmore_per_page'           => '',
+        'base'                        => 'aux_recent_portfolios_grid',
         'base_class'                  => 'aux-widget-recent-portfolios'
     );
 
@@ -781,24 +843,20 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
     ob_start();
 
-
     if( gettype( $cat ) === "string" ) {
         if( empty( $cat ) || $cat == " " ) {
-         $tax_args = "";
-        } else {
-            $cat = explode( ",", $cat);
+            $tax_args = array();
+        } else {         
+            $tax_args = array(
+                array(
+                    'taxonomy' => 'portfolio-cat',
+                    'field'    => 'term_id',
+                    'terms'    => explode( ",", $cat)
+                )
+            );            
         }
     }
-
-    if(!empty($tax_args)) {
-        $tax_args = array(
-            array(
-                'taxonomy' => 'portfolio-cat',
-                'field'    => 'term_id',
-                'terms'    => $cat
-            )
-        );
-    }
+    
 
     global $wp_query;
 
@@ -812,7 +870,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             'paged'                 => $paged,
             'tax_query'             => $tax_args,
             'post_status'           => 'publish',
-            'posts_per_page'        => $posts_per_page,
+            'posts_per_page'        => $num,
             'ignore_sticky_posts'   => 1,
 
             'include_posts__in'     => $include, // include posts in this list
@@ -833,15 +891,15 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         $wp_query = new WP_Query( auxin_parse_query_args( $args ) );
     }
 
-    $post_counter       = 0;
-    $items_classes      = '';
-    $isoxin_attrs       = '';
-    $item_classes       = '';
-    $isotope_id         = uniqid();
-    $phone_break_point  = 767;
-    $crop               = true;
-    $isotop_layout      = 'fitRows';
-    $is_tiles           = 'tiles' == $layout;
+    $post_counter      = 0;
+    $items_classes     = '';
+    $isoxin_attrs      = '';
+    $item_classes      = '';
+    $isotope_id        = uniqid();
+    $phone_break_point = 767;
+    $crop              = true;
+    $isotop_layout     = 'fitRows';
+    $is_tiles          = 'tiles' == $layout; 
 
     // widget header ------------------------------
     echo $result['widget_header'];
@@ -904,14 +962,14 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
         // generate columns class
     if ( $is_tiles ) {
-        $items_classes = 'aux-tiles-layout aux-isotope-animated aux-portfolio-columns';
+        $items_classes = 'aux-tiles-layout aux-ajax-view aux-isotope-animated aux-portfolio-columns';
         $column_media_width = auxin_get_content_column_width( 4, $space );
     } else {
         $tablet_cnum = ('inherit' == $tablet_cnum  ) ? $desktop_cnum : $tablet_cnum ;
         // $tablet_cnum = 'inherit' != $tablet_cnum ? $tablet_cnum : $desktop_cnum;
         // $phone_cnum  = 'inherit' != $phone_cnum  ? $phone_cnum : $tablet_cnum;
 
-        $items_classes = 'aux-isotope-layout aux-layout-grid aux-isotope-animated aux-no-gutter aux-portfolio-columns aux-row';
+        $items_classes = 'aux-isotope-layout aux-ajax-view aux-layout-grid aux-isotope-animated aux-no-gutter aux-portfolio-columns aux-row';
         $items_classes .= ' aux-de-col' . $desktop_cnum;
         $items_classes .= ' aux-tb-col' . $tablet_cnum;
         $items_classes .= ' aux-mb-col' . $phone_cnum;
@@ -937,7 +995,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     if( $have_posts ){
 
         // show filters
-        if ( $show_filters ) {
+        if ( $show_filters && ! $skip_wrappers ) {
 
             $terms = get_terms(
                 array(
@@ -987,16 +1045,9 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             }
 
         }
+
+        echo ! $skip_wrappers ? sprintf( '<div id="%s" data-element-id="%s" class="%s" %s> %s', esc_attr( $isotope_id ), esc_attr( $universal_id ), esc_attr( $items_classes ), $isoxin_attrs, '<div class="aux-items-loading"><div class="aux-loading-loop"><svg class="aux-circle" width="100%" height="100%" viewBox="0 0 42 42"><circle class="aux-stroke-bg" r="20" cx="21" cy="21" fill="none"></circle><circle class="aux-progress" r="20" cx="21" cy="21" fill="none" transform="rotate(-90 21 21)"></circle></svg></div></div>' ) : '';
 ?>
-        <div id="<?php echo esc_attr( $isotope_id ); ?>" class="<?php echo esc_attr( $items_classes ); ?>" <?php echo $isoxin_attrs ?>>
-        <div class="aux-items-loading">
-            <div class="aux-loading-loop">
-              <svg class="aux-circle" width="100%" height="100%" viewBox="0 0 42 42">
-                <circle class="aux-stroke-bg" r="20" cx="21" cy="21" fill="none"></circle>
-                <circle class="aux-progress" r="20" cx="21" cy="21" fill="none" transform="rotate(-90 21 21)"></circle>
-              </svg>
-            </div>
-        </div>
 
          <?php
         while ( $wp_query->have_posts() ) {
@@ -1077,6 +1128,10 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                 $item_classes .= ' aux-entry-boxed';
             }
 
+            if( ! empty( $loadmore_type ) ) {
+                $item_classes  .= ' aux-ajax-item';
+            }           
+
             // Lightbox attributes
             if ( $show_lightbox ) {
                 $attach_id = get_post_thumbnail_id($post->ID);
@@ -1093,9 +1148,17 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             include auxin_get_template_file( 'theme-parts/entry/portfolio', $tamplate_file, AUXPFO()->template_path() );
             ?></div><?php
         }
-    ?>
-        </div>
-    <?php
+
+        if( ! $skip_wrappers ) {
+            // End tag for aux-ajax-view wrapper
+            echo '</div>';
+            // Execute load more functionality
+            echo auxin_get_load_more_controller( $loadmore_type, $loadmore_label );
+
+        } else {
+            // Get post counter in the query
+            echo '<span class="aux-post-count hidden">'.$wp_query->post_count.'</span>';
+        }        
 
         if ( $is_boxed ) {
             // Set background color style
@@ -1115,6 +1178,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         }
 
     } // End if have_posts
+
 
     if( $reset_query ){
         wp_reset_query();

@@ -69,15 +69,15 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             ),
             'top'   => array(
                 'label' => __('Info on Top', 'auxin-portfolio'),
-                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top.svg'
             ),
             'top-reverse'   => array(
                 'label' => __('Info on Top - Direction reverse', 'auxin-portfolio'),
-                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top-direction-reverse.svg'
             ),
             'top-down'   => array(
                 'label' => __('Info on Top - Metadata Below', 'auxin-portfolio'),
-                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top-metadata-on-blow.svg'
             ),
             'bottom'   => array(
                 'label' => __('Info on Bottom', 'auxin-portfolio'),
@@ -85,11 +85,11 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             ),
             'bottom-reverse'   => array(
                 'label' => __('Info on Bottom - Direction reverse', 'auxin-portfolio'),
-                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide2.svg'
             ),
             'bottom-down'   => array(
                 'label' => __('Info on Bottom - Metadata Below', 'auxin-portfolio'),
-                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-bottom-metadata-blow.svg'
             )
         ),
         'default'     => 'right',
@@ -103,6 +103,26 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             }
         )
     );
+
+    $options[] = array(
+        'title'       => __( 'Custom Max Width', THEME_DOMAIN ),
+        'description' => __( 'Specifies the maximum width of website.', THEME_DOMAIN ),
+        'id'          => 'portfolio_max_width_layout',
+        'section'     => 'portfolio-section-single',
+        'type'        => 'select',
+        'transport'   => 'postMessage',
+        'dependency'  => array(),
+        'choices'     => array(
+            ''      => __( 'Default Site Max Width', THEME_DOMAIN ),
+            'nd'    => __( '1000 Pixels', THEME_DOMAIN ),
+            'hd'    => __( '1200 Pixels', THEME_DOMAIN ),
+            'xhd'   => __( '1400 Pixels', THEME_DOMAIN ),
+            's-fhd' => __( '1600 Pixels', THEME_DOMAIN ),
+            'fhd'   => __( '1900 Pixels', THEME_DOMAIN )
+        ),
+        'post_js'   => '$( "body.single-portfolio" ).removeClass( "aux-nd aux-hd aux-xhd aux-s-fhd aux-fhd" ).addClass( "aux-" + to ); $(window).trigger("resize");',
+        'default'   => ''
+    );     
 
     $options[] = array(
         'title'       => __('Overview Alignment', 'auxin-portfolio'),
@@ -1561,6 +1581,29 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'type'        => 'text'
     );
 
+    $options[] = array(
+        'title'       => __( 'Image aspect ratio', THEME_DOMAIN ),
+        'description' => '',
+        'id'          => 'portfolio_related_image_aspect_ratio',
+        'section'     => 'portfolio-section-single-related',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_related_posts',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            )
+        ),
+        'type'        => 'select',
+        'choices'     => array(
+            '0.75'          => __( 'Horizontal 4:3' , THEME_DOMAIN ),
+            '0.56'          => __( 'Horizontal 16:9', THEME_DOMAIN ),
+            '1.00'          => __( 'Square 1:1'     , THEME_DOMAIN ),
+            '1.33'          => __( 'Vertical 3:4'   , THEME_DOMAIN )
+        ),
+        'transport'   => 'refresh',
+        'default'     => '0.56',
+    );    
+
     $options[] =    array(
         'title'       => __('Related Items Type', 'auxin-portfolio'),
         'description' => __('Specifies the appearance type for related portfolio element.', 'auxin-portfolio'),
@@ -2015,6 +2058,26 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         ),
         'default'     => '4',
     );
+
+    $options[] = array(
+        'title'       => __( 'Custom Max Width', THEME_DOMAIN ),
+        'description' => __( 'Specifies the maximum width of website.', THEME_DOMAIN ),
+        'id'          => 'portfolio_archive_max_width_layout',
+        'section'     => 'portfolio-section-archive',
+        'type'        => 'select',
+        'transport'   => 'postMessage',
+        'dependency'  => array(),
+        'choices'     => array(
+            ''      => __( 'Default Site Max Width', THEME_DOMAIN ),
+            'nd'    => __( '1000 Pixels', THEME_DOMAIN ),
+            'hd'    => __( '1200 Pixels', THEME_DOMAIN ),
+            'xhd'   => __( '1400 Pixels', THEME_DOMAIN ),
+            's-fhd' => __( '1600 Pixels', THEME_DOMAIN ),
+            'fhd'   => __( '1900 Pixels', THEME_DOMAIN )
+        ),
+        'post_js'   => '$( "body.post-type-archive-portfolio" ).removeClass( "aux-nd aux-hd aux-xhd aux-s-fhd aux-fhd" ).addClass( "aux-" + to ); $(window).trigger("resize");',
+        'default'   => ''
+    );     
 
     $options[] = array(
         'title'       => __('Number of Columns in Tablet', 'auxin-portfolio'),
@@ -3008,7 +3071,7 @@ add_action( 'auxin_single_portfolio_actions', 'auxpfo_add_single_portfolio_actio
  * @return string
  */
 function auxpfo_add_single_portfolio_overview( $overview ){
-    echo $overview;
+    echo apply_filters( 'the_content', $overview );
 }
 add_action( 'auxin_single_portfolio_overview', 'auxpfo_add_single_portfolio_overview', 10, 2 );
 

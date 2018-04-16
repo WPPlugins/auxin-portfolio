@@ -100,15 +100,15 @@ function auxpfo_metabox_fields_portfolio_metadata(){
                 ),
                 'top'   => array(
                     'label' => __('Info on Top', 'auxin-portfolio'),
-                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top.svg'
                 ),
                 'top-reverse'   => array(
                     'label' => __('Info on Top - Direction reverse', 'auxin-portfolio'),
-                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top-direction-reverse.svg'
                 ),
                 'top-down'   => array(
                     'label' => __('Info on Top - Metadata Below', 'auxin-portfolio'),
-                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top-metadata-on-blow.svg'
                 ),
                 'bottom'   => array(
                     'label' => __('Info on Bottom', 'auxin-portfolio'),
@@ -116,11 +116,11 @@ function auxpfo_metabox_fields_portfolio_metadata(){
                 ),
                 'bottom-reverse'   => array(
                     'label' => __('Info on Bottom - Direction reverse', 'auxin-portfolio'),
-                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide2.svg'
                 ),
                 'bottom-down'   => array(
                     'label' => __('Info on Bottom - Metadata Below', 'auxin-portfolio'),
-                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-wide.svg'
+                    'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-bottom-metadata-blow.svg'
                 )
             )
         ),
