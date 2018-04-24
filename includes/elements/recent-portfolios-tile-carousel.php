@@ -417,8 +417,6 @@ add_filter( 'auxin_master_array_shortcodes', 'auxin_get_recent_portfolios_tiles_
  */
 function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortcode_content = null ){
 
-    global $aux_content_width;
-
     // Defining default attributes
     $default_atts = array(
         'title'                       => '', // header title
@@ -570,7 +568,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
     $carousel_attrs .= ' data-bullet-class="aux-bullets aux-small aux-mask"';
     $carousel_attrs .= ' data-arrows="' . ('arrows' == $carousel_navigation_control ? 'true' : 'false') . '"';
     $carousel_attrs .= ' data-same-height="false"';
-    $column_media_width = auxin_get_content_column_width( 4, 0 );
+    $column_media_width = auxin_get_content_column_width( 4, 0, $content_width );
 
     $have_posts = $wp_query->have_posts();
 
@@ -657,7 +655,10 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
 
         if( ! $skip_wrappers ) {
             // End tag for aux-ajax-view wrapper & Execute load more functionality
-            echo '</div>' . auxin_get_load_more_controller( $loadmore_type );
+            echo '</div>';
+            if( $wp_query->found_posts > $loadmore_per_page ) {
+                echo auxin_get_load_more_controller( $loadmore_type );
+            }            
 
         } else {
             // Get post counter in the query

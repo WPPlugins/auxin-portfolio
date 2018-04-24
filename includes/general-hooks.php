@@ -69,11 +69,11 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             ),
             'top'   => array(
                 'label' => __('Info on Top', 'auxin-portfolio'),
-                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top.svg'
+                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top-direction-reverse.svg'
             ),
             'top-reverse'   => array(
                 'label' => __('Info on Top - Direction reverse', 'auxin-portfolio'),
-                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top-direction-reverse.svg'
+                'image' => AUXIN_URL . 'images/visual-select/portfolio-single-info-on-top.svg'
             ),
             'top-down'   => array(
                 'label' => __('Info on Top - Metadata Below', 'auxin-portfolio'),

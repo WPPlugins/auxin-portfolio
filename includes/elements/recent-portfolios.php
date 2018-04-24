@@ -781,8 +781,6 @@ add_filter( 'auxin_master_array_shortcodes', 'auxin_get_recent_portfolios_master
  */
 function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content = null ){
 
-    global $aux_content_width;
-
     // Defining default attributes
     $default_atts = array(
         'title'                       => '', // header title
@@ -963,7 +961,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         // generate columns class
     if ( $is_tiles ) {
         $items_classes = 'aux-tiles-layout aux-ajax-view aux-isotope-animated aux-portfolio-columns';
-        $column_media_width = auxin_get_content_column_width( 4, $space );
+        $column_media_width = auxin_get_content_column_width( 4, $space, $content_width );
     } else {
         $tablet_cnum = ('inherit' == $tablet_cnum  ) ? $desktop_cnum : $tablet_cnum ;
         // $tablet_cnum = 'inherit' != $tablet_cnum ? $tablet_cnum : $desktop_cnum;
@@ -974,7 +972,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         $items_classes .= ' aux-tb-col' . $tablet_cnum;
         $items_classes .= ' aux-mb-col' . $phone_cnum;
         $items_classes .= 'grid' === $layout ? ' aux-match-height' : '';
-        $column_media_width  = auxin_get_content_column_width( $desktop_cnum, 15 );
+        $column_media_width  = auxin_get_content_column_width( $desktop_cnum, 15, $content_width );
         $column_media_height = 'masonry' == $layout ? 0 : $column_media_width * $image_aspect_ratio;
     }
 
@@ -1153,7 +1151,9 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             // End tag for aux-ajax-view wrapper
             echo '</div>';
             // Execute load more functionality
-            echo auxin_get_load_more_controller( $loadmore_type, $loadmore_label );
+            if( $wp_query->found_posts > $loadmore_per_page ) {
+                echo auxin_get_load_more_controller( $loadmore_type, $loadmore_label );
+            }
 
         } else {
             // Get post counter in the query
