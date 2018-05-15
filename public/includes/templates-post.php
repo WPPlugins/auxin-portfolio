@@ -63,14 +63,14 @@ function auxpfo_get_portfolio_related_posts( $args = array() ){
     );
 
     // get snap option
-    if( 'default' == $snap_related_item = auxin_get_post_meta( $post->ID, '_related_posts_snap_items', 'default' ) ) {
+    if( 'default' == $snap_related_item = auxin_get_post_meta( $post, '_related_posts_snap_items', 'default' ) ) {
         $snap_related_item = auxin_get_option( 'portfolio_related_posts_snap_items', false );
     }
     $defaults['carousel_space'] = $snap_related_item = auxin_is_true( $snap_related_item )? 0: 30;
 
     // whether the wapper is full width or not
     // get full width option
-    if( 'default' == $full_width = auxin_get_post_meta( $post->ID, '_related_posts_full_width', 'default' ) ) {
+    if( 'default' == $full_width = auxin_get_post_meta( $post, '_related_posts_full_width', 'default' ) ) {
         $full_width = auxin_get_option( 'portfolio_related_posts_full_width', false );
     }
 

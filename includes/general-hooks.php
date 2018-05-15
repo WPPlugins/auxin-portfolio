@@ -3071,7 +3071,7 @@ add_action( 'auxin_single_portfolio_actions', 'auxpfo_add_single_portfolio_actio
  * @return string
  */
 function auxpfo_add_single_portfolio_overview( $overview ){
-    echo apply_filters( 'the_content', $overview );
+    echo do_shortcode( $overview );
 }
 add_action( 'auxin_single_portfolio_overview', 'auxpfo_add_single_portfolio_overview', 10, 2 );
 
@@ -3085,34 +3085,34 @@ add_action( 'auxin_single_portfolio_overview', 'auxpfo_add_single_portfolio_over
 function auxpfo_single_portfolio_related_items( $post ){
 
     // get display_related option
-    if( 'default' == $display_related = auxin_get_post_meta( $post->ID, '_display_related', 'default' ) ) {
+    if( 'default' == $display_related = auxin_get_post_meta( $post, '_display_related', 'default' ) ) {
         $display_related = auxin_get_option( 'show_portfolio_related_posts', true );
     }
 
     if( auxin_is_true( $display_related ) || is_customize_preview() ){
 
         // get title_label option
-        if( 'default' == $related_title_label = auxin_get_post_meta( $post->ID, '_related_posts_label', 'default' ) ) {
+        if( 'default' == $related_title_label = auxin_get_post_meta( $post, '_related_posts_label', 'default' ) ) {
             $related_title_label = auxin_get_option( 'portfolio_related_posts_label', __( 'Related Projects', 'auxin-portfolio' ) );
         }
 
         // get desktop_cnum option
-        if( 'default' == $desktop_cnum = auxin_get_post_meta( $post->ID, '_related_posts_column_number', 'default' ) ) {
+        if( 'default' == $desktop_cnum = auxin_get_post_meta( $post, '_related_posts_column_number', 'default' ) ) {
             $desktop_cnum = auxin_get_option( 'portfolio_related_posts_column_number', true );
         }
 
         // get preview_mode option
-        if( 'default' == $preview_mode = auxin_get_post_meta( $post->ID, '_related_posts_preview_mode', 'default' ) ) {
+        if( 'default' == $preview_mode = auxin_get_post_meta( $post, '_related_posts_preview_mode', 'default' ) ) {
             $preview_mode = auxin_get_option( 'portfolio_related_posts_preview_mode', true );
         }
 
         // get alignment option
-        if( 'default' == $do_align_center = auxin_get_post_meta( $post->ID, '_related_posts_align_center', 'default' ) ) {
+        if( 'default' == $do_align_center = auxin_get_post_meta( $post, '_related_posts_align_center', 'default' ) ) {
             $do_align_center = auxin_get_option( 'portfolio_related_posts_align_center', true );
         }
 
         // get display_categories option
-        if( 'default' == $display_categories = auxin_get_post_meta( $post->ID, '_related_posts_display_taxonomies', 'default' ) ) {
+        if( 'default' == $display_categories = auxin_get_post_meta( $post, '_related_posts_display_taxonomies', 'default' ) ) {
             $display_categories = auxin_get_option( 'portfolio_related_posts_display_taxonomies', true );
         }
         $display_categories = auxin_is_true( $display_categories )? true: false;
@@ -3142,23 +3142,23 @@ function auxpfo_single_portfolio_related_items( $post ){
  */
 function auxpfo_single_portfolio_show_all_portfolios( $post ){
 
-    $btn_display = auxin_get_post_meta( $post->ID, '_related_posts_all_items_btn_display', 'default' ) ;
+    $btn_display = auxin_get_post_meta( $post, '_related_posts_all_items_btn_display', 'default' ) ;
     $btn_display = 'default' === $btn_display ?  auxin_get_option( "portfolio_single_all_related_items_btn_display", "1" )  : $btn_display ;
 
-    $btn_url_type = auxin_get_post_meta( $post->ID, '_related_posts_all_items_url_type', 'default' ) ;
+    $btn_url_type = auxin_get_post_meta( $post, '_related_posts_all_items_url_type', 'default' ) ;
     $btn_url_type = 'default' === $btn_url_type ?  auxin_get_option( "portfolio_single_all_related_items_url_type", 'hide' )  : $btn_url_type ;
 
 
     if( "custom" ===  $btn_url_type ){
 
-        $portfolio_link = auxin_get_post_meta( $post->ID, '_related_posts_all_items_url_type_custom', '' ) ;
+        $portfolio_link = auxin_get_post_meta( $post, '_related_posts_all_items_url_type_custom', '' ) ;
         $portfolio_link = empty( $portfolio_link ) ? auxin_get_option( "portfolio_single_all_related_items_btn_url", "" ) : $portfolio_link ;
 
     } else {
         $portfolio_link  = get_post_type_archive_link( "portfolio" );
     }
 
-    $portfolio_label = auxin_get_post_meta( $post->ID, '_related_posts_all_items_btn_label', '' ) ;
+    $portfolio_label = auxin_get_post_meta( $post, '_related_posts_all_items_btn_label', '' ) ;
     $portfolio_label = empty( $portfolio_label ) ? auxin_get_option( "portfolio_single_all_related_items_btn_label", "" ) : $portfolio_label ;
 
     if( ! empty( $portfolio_label ) && auxin_is_true( $btn_display ) ){
@@ -3186,9 +3186,9 @@ function auxpfo_single_portfolio_show_all_portfolios( $post ){
 
         global $post;
 
-        $sticky_sidebar = auxin_get_post_meta( $post->ID, '_sticky_sidebar', 'default' );
+        $sticky_sidebar = auxin_get_post_meta( $post, '_sticky_sidebar', 'default' );
         $sticky_sidebar = 'default' === $sticky_sidebar ? auxin_get_option( 'portfolio_single_sticky_sidebar', false ) : $sticky_sidebar;
-        $info_layout_bg = auxin_get_post_meta( $post->ID, '_side_info_color' );
+        $info_layout_bg = auxin_get_post_meta( $post, '_side_info_color' );
 
         if ( auxin_is_true( $sticky_sidebar ) || ! empty( $info_layout_bg ) ) {
             add_action( 'auxin_portfolio_single_after_article_primary', 'auxpfo_single_portfolio_related_items' );

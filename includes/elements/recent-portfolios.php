@@ -229,6 +229,63 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'group'             => '',
                 'edit_field_class'  => ''
             ),
+
+            array(
+                'heading'          => __( 'Post Tile styles','auxin-portfolio' ),
+                'description'      => '',
+                'param_name'       => 'tile_style_pattern',
+                'type'             => 'aux_visual_select',
+                'def_value'        => 'default',
+                'holder'           => '',
+                'class'            => 'tile_style_pattern',
+                'admin_label'      => false,
+                'dependency'        => array(
+                    'element'       => 'layout',
+                    'value'         => array( 'tiles' )
+                ),
+                'weight'           => '',
+                'group'            => '',
+                'edit_field_class' => '',
+                'choices'          => array(
+                    'default'    => array(
+                        'label'    => __( 'Default', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-5.svg'
+                    ),
+                    'pattern-1'  => array(
+                        'label'    => __( 'Pattern 1', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-3.svg'
+                    ),
+                    'pattern-2'  => array(
+                        'label'    => __( 'Pattern 2', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-6.svg'
+                    ),
+                    'pattern-3'  => array(
+                        'label'    => __( 'Pattern 3', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-7.svg'
+                    ),
+                    'pattern-4'  => array(
+                        'label'    => __( 'Pattern 4', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-8.svg'
+                    ),
+                    'pattern-5'  => array(
+                        'label'    => __( 'Pattern 5', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-4.svg'
+                    ),
+                    'pattern-6'  => array(
+                        'label'    => __('Pattern 6', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-1.svg'
+                    ),
+                    'pattern-7'  => array(
+                        'label'    => __('Pattern 7', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-2.svg'
+                    ),
+                    'pattern-8'  => array(
+                        'label'    => __('Pattern 8', 'auxin-portfolio' ),
+                        'image'    => AUXELS_ADMIN_URL . '/assets/images/visual-select/tile-2.svg'
+                    ),
+                )
+            ),
+
             array(
                 'heading'           => __('Image aspect ratio', 'auxin-portfolio'),
                 'description'       => '',
@@ -553,7 +610,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'group'             => '',
                 'edit_field_class'  => ''
-            ),         
+            ),
             array(
                 'heading'           => __('Deeplink', 'auxin-portfolio' ),
                 'description'       => __('Enables the deeplink feature, it updates URL based on page and filter status.', 'auxin-portfolio' ),
@@ -644,7 +701,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                         'image' => AUXIN_URL . 'images/visual-select/load-more-next-prev.svg'
                     )
                 )
-            ),                 
+            ),
             array(
                 'heading'           => __('Load More Label', 'auxin-portfolio'),
                 'description'       => '',
@@ -666,7 +723,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'weight'            => '',
                 'group'             => 'Layout',
                 'edit_field_class'  => ''
-            ),               
+            ),
             array(
                 'heading'           => __('Space', 'auxin-portfolio' ),
                 'description'       => __('Specifies space between items in pixels.', 'auxin-portfolio' ),
@@ -807,6 +864,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         'hide_transition_duration'    => '600',
         'hide_between_delay'          => '30',
         'item_style'                  => 'classic',
+        'tile_style_pattern'          => 'default',
         'tiles_item_style'            => 'overlay',
         'entry_background_color'      => '',
         'entry_border_color'          => '',
@@ -844,17 +902,17 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     if( gettype( $cat ) === "string" ) {
         if( empty( $cat ) || $cat == " " ) {
             $tax_args = array();
-        } else {         
+        } else {
             $tax_args = array(
                 array(
                     'taxonomy' => 'portfolio-cat',
                     'field'    => 'term_id',
                     'terms'    => explode( ",", $cat)
                 )
-            );            
+            );
         }
     }
-    
+
 
     global $wp_query;
 
@@ -868,7 +926,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             'paged'                 => $paged,
             'tax_query'             => $tax_args,
             'post_status'           => 'publish',
-            'posts_per_page'        => $num,
+            'posts_per_page'        => $num ? $num : -1,
             'ignore_sticky_posts'   => 1,
 
             'include_posts__in'     => $include, // include posts in this list
@@ -897,7 +955,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     $phone_break_point = 767;
     $crop              = true;
     $isotop_layout     = 'fitRows';
-    $is_tiles          = 'tiles' == $layout; 
+    $is_tiles          = 'tiles' == $layout;
 
     // widget header ------------------------------
     echo $result['widget_header'];
@@ -1051,7 +1109,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         while ( $wp_query->have_posts() ) {
 
             // break the loop if it is reached to the limit
-            if ( $num == '' || $post_counter < $num ) {
+            if ( ! $num || $post_counter < $num ) {
                 $post_counter ++;
             } else {
                 break;
@@ -1062,7 +1120,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             $item_classes = '';
 
             if ( $is_tiles ) {
-                $item_pattern_info = auxin_get_tile_pattern( 'default', $post_counter - 1, $column_media_width );
+                $item_pattern_info = auxin_get_tile_pattern( $tile_style_pattern, $post_counter - 1, $column_media_width );
                 $post_vars = auxpfo_get_portfolio_config(
                     $post,
                     array(
@@ -1128,7 +1186,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
             if( ! empty( $loadmore_type ) ) {
                 $item_classes  .= ' aux-ajax-item';
-            }           
+            }
 
             // Lightbox attributes
             if ( $show_lightbox ) {
@@ -1158,7 +1216,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         } else {
             // Get post counter in the query
             echo '<span class="aux-post-count hidden">'.$wp_query->post_count.'</span>';
-        }        
+        }
 
         if ( $is_boxed ) {
             // Set background color style

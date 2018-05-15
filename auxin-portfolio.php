@@ -12,7 +12,7 @@
  * Plugin Name:       Phlox Portfolio
  * Plugin URI:        http://averta.net/phlox/
  * Description:       Showcase your projects beautifully in Phlox theme
- * Version:           1.4.14
+ * Version:           1.5.0
  * Author:            averta
  * Author URI:        http://averta.net
  * License:           GPL2
@@ -61,7 +61,7 @@ if( is_admin() || false === get_transient( 'auxpfo_plugin_requirements_check' ) 
             array(
                 'name'               => __('Phlox Pro', 'auxin-portfolio'), // The theme name.
                 'id'                 => 'phlox-pro', // The theme id name.
-                'version'            => '4.3.14', // E.g. 1.0.0. If set, the active theme must be this version or higher.
+                'version'            => '4.4.0', // E.g. 1.0.0. If set, the active theme must be this version or higher.
                 'is_callable'        => '', // If set, this callable will be be checked for availability to determine if a theme is active.
                 'file_required'      => get_template_directory() . '/auxin-content/init/const.php'
             ),
@@ -69,7 +69,7 @@ if( is_admin() || false === get_transient( 'auxpfo_plugin_requirements_check' ) 
                 'name'               => __('Phlox', 'auxin-portfolio'), // The theme name.
                 'id'                 => 'phlox', // The theme id name.
                 'update_link'        => 'themes.php?theme=phlox',
-                'version'            => '2.0.14', // E.g. 1.0.0. If set, the active theme must be this version or higher.
+                'version'            => '2.1.0', // E.g. 1.0.0. If set, the active theme must be this version or higher.
                 'is_callable'        => '', // If set, this callable will be be checked for availability to determine if a theme is active.
                 'file_required'      => get_template_directory() . '/auxin-content/init/const.php'
             )

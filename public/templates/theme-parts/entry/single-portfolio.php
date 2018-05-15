@@ -23,9 +23,9 @@
 
         if( $show_side ) {
 
-            $info_layout_bg         = auxin_get_post_meta( $post->ID, '_side_info_color' );
-            $info_layout_font_color = auxin_get_post_meta( $post->ID, '_side_info_font_color' );
-            $info_pos               = auxin_get_post_meta( $post->ID, '_side_info_pos');
+            $info_layout_bg         = auxin_get_post_meta( $post, '_side_info_color' );
+            $info_layout_font_color = auxin_get_post_meta( $post, '_side_info_font_color' );
+            $info_pos               = auxin_get_post_meta( $post, '_side_info_pos');
 
             if ( ! empty( $info_layout_bg ) ){
                 $layout_bg        = ' background-color: ' . $info_layout_bg . ';';
@@ -59,7 +59,7 @@
                 }
             }
 
-            $lunch_btn_url = auxin_get_post_meta( $post->ID, '_lunch_button_url', '' );
+            $lunch_btn_url = auxin_get_post_meta( $post, '_lunch_button_url', '' );
             if( !empty( $lunch_btn_url ) ) {
                 $display_lunch = true;
             } else { $display_lunch = false; }
@@ -85,28 +85,27 @@
         <?php } else { ?>
         <div class="entry-side <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  >
         <?php }
-        if( $_overview_title = auxin_get_post_meta( $post->ID, '_overview_title', '' ) ){
+        if( $_overview_title = auxin_get_post_meta( $post, '_overview_title', '' ) ){
             echo '<div class="entry-side-title"><h1>'. do_shortcode( $_overview_title ). '</h1></div>';
         }
         ?>
-            <div class="entry-overview-container">
         <?php
-                $_overview       = auxin_get_post_meta( $post->ID, '_overview', '' );
-
-                if( $_overview || $show_actions ) {
-                    if( $_overview ){
-                        echo '<div class="entry-side-overview">';
-                        do_action('auxin_single_portfolio_overview', $_overview, $show_like_btn, $show_share_btn );
-                        echo '</div>';
-                    }
-                    if( $show_actions ) {
-                        echo '<div class="entry-actions">';
-                        do_action('auxin_single_portfolio_actions', $show_like_btn, $show_share_btn );
-                        echo '</div>';
-                    }
+            $_overview       = auxin_get_post_meta( $post, '_overview', '' );
+            if( $_overview || $show_actions ) {
+                echo '<div class="entry-overview-container">';
+                if( $_overview ){
+                    echo '<div class="entry-side-overview">';
+                    do_action('auxin_single_portfolio_overview', $_overview, $show_like_btn, $show_share_btn );
+                    echo '</div>';
                 }
+                if( $show_actions ) {
+                    echo '<div class="entry-actions">';
+                    do_action('auxin_single_portfolio_actions', $show_like_btn, $show_share_btn );
+                    echo '</div>';
+                }
+                echo '</div>';
+            }
         ?>
-            </div>
         <?php
             if( $is_side_meta_set ){ // start of displaying condition
                 echo '<div class="entry-meta-data-container">';
@@ -129,7 +128,7 @@
                 }
 
                 foreach ( $metafields as $metadata_info ) {
-                    if( ! empty( $metadata_info['id'] ) && $meta_value = auxin_get_post_meta( $post->ID, '_auxin_meta_' . $metadata_info['id'] ) ){
+                    if( ! empty( $metadata_info['id'] ) && $meta_value = auxin_get_post_meta( $post, '_auxin_meta_' . $metadata_info['id'] ) ){
                         echo "<dt>{$metadata_info['value']}</dt>";
                         echo "<dd>{$meta_value}</dd>";
                     }
@@ -163,14 +162,14 @@
         wp_link_pages( array( 'before' => '<div class="page-links"><span>' . __( 'Pages:', 'auxin-portfolio') .'</span>', 'after' => '</div>' ) );
 
         // get next/prev portfolio buttons
-        if( 'default' == $display_next_pre = auxin_get_post_meta( $post->ID, '_show_next_prev_nav', 'default' ) ){
+        if( 'default' == $display_next_pre = auxin_get_post_meta( $post, '_show_next_prev_nav', 'default' ) ){
             $display_next_pre = auxin_get_option( 'show_portfolio_single_next_prev_nav', false );
         }
 
         $next_prev_navigation = '';
 
         if( auxin_is_true( $display_next_pre ) ) {
-            if( 'default' == $next_prev_skin = auxin_get_post_meta( $post->ID, '_next_prev_nav_skin', 'default' ) ){
+            if( 'default' == $next_prev_skin = auxin_get_post_meta( $post, '_next_prev_nav_skin', 'default' ) ){
                 $next_prev_skin = auxin_get_option( 'portfolio_single_next_prev_nav_skin', false );
             }
 

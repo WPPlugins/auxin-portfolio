@@ -465,16 +465,16 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
     if( gettype( $cat ) === "string" ) {
         if( empty( $cat ) || $cat == " " ) {
             $tax_args = array();
-        } else {         
+        } else {
             $tax_args = array(
                 array(
                     'taxonomy' => 'portfolio-cat',
                     'field'    => 'term_id',
                     'terms'    => explode( ",", $cat)
                 )
-            );            
+            );
         }
-    }    
+    }
 
     global $wp_query;
 
@@ -488,7 +488,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
             'offset'                  => $offset,
             'tax_query'               => $tax_args,
             'post_status'             => 'publish',
-            'posts_per_page'          => $num * $page,
+            'posts_per_page'          => $num ? $num * $page : -1,
             'ignore_sticky_posts'     => 1,
             'include_posts__in'       => $include, // include posts in this liat
             'posts__not_in'           => $exclude, // exclude posts in this list
@@ -658,7 +658,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
             echo '</div>';
             if( $wp_query->found_posts > $loadmore_per_page ) {
                 echo auxin_get_load_more_controller( $loadmore_type );
-            }            
+            }
 
         } else {
             // Get post counter in the query

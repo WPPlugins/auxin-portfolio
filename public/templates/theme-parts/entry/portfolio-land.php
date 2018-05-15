@@ -63,7 +63,7 @@
                                             // $content_listing_length = is_category() || is_tag() ? auxin_get_option( 'post_taxonomy_archive_on_listing_length', 255 ) : auxin_get_option( 'excerpt_len', 255 );
 
                                             // get overview context
-                                            $_overview = auxin_get_post_meta( $post->ID, '_overview' );
+                                            $_overview = auxin_get_post_meta( $post, '_overview' );
 
                                             if( has_excerpt() ) {
                                                 the_excerpt();
