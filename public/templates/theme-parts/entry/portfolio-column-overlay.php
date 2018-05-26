@@ -1,6 +1,10 @@
  <?php
     $tile_skin_scheme =  ! isset( $tile_skin ) || 'darken' === $tile_skin  ? 'aux-white' : 'aux-black';
     $tile_skin_hover  =  ! isset( $tile_skin ) || 'darken' === $tile_skin  ? 'aux-black' : 'aux-white';
+
+    // validate the boolean variables
+    $show_title = auxin_is_true( $show_title );
+    $show_info  = auxin_is_true( $show_info );
 ?>
                         <article <?php post_class( 'aux-item-overlay' . ' ' . $hover_classes . '  ' . $item_inner_classes ); ?> >
                                 <div class="entry-media <?php echo $frame_effect_classes . ' ' . $item_inner_classes ?>">

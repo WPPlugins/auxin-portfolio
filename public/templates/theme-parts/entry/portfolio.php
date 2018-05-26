@@ -1,6 +1,10 @@
 <?php
     // Add class name for custom styles
-    $classic_item_class_name = auxin_get_option( 'show_portfolio_entry_box_colors' ) ? 'aux-entry-boxed' : '';  
+    $classic_item_class_name = auxin_get_option( 'show_portfolio_entry_box_colors' ) ? 'aux-entry-boxed' : '';
+
+    // validate the boolean variables
+    $show_title = auxin_is_true( $show_title );
+    $display_like = auxin_is_true( $display_like );
 ?>
 
                         <article <?php post_class( $classic_item_class_name ); ?> >
@@ -32,7 +36,7 @@
                                         wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'wrapper_class' => 'aux-wpulike' ) );
                                         echo '</div>';
                                     }
-                                ?> 
+                                ?>
                                 <div class="entry-info">
                                     <span class="entry-tax">
                                         <?php // the_category(' '); we can use this template tag, but customizable way is needed! ?>
@@ -44,7 +48,6 @@
                                               }
                                         ?>
                                     </span>
-                                    <?php edit_post_link(__("Edit", 'auxin-portfolio'), '<i> | </i>', ''); ?>
                                 </div>
 
                             </div>

@@ -184,7 +184,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
             ),
             array(
                 'heading'           => __('Start offset','auxin-portfolio' ),
-                'description'       => __('Number of post to displace or pass over.', 'auxin-portfolio' ),
+                'description'       => __('Number of portfolios to display or pass over.', 'auxin-portfolio' ),
                 'param_name'        => 'offset',
                 'type'              => 'textfield',
                 'value'             => '',
@@ -897,6 +897,15 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     $result = auxin_get_widget_scafold( $atts, $default_atts, $shortcode_content );
     extract( $result['parsed_atts'] );
 
+    // Validate the boolean variables
+    $exclude_without_media = auxin_is_true( $exclude_without_media );
+    $display_like          = auxin_is_true( $display_like );
+    $deeplink              = auxin_is_true( $deeplink );
+    $show_filters          = auxin_is_true( $show_filters );
+    $paginate              = auxin_is_true( $paginate );
+    $show_title            = auxin_is_true( $show_title );
+    $show_info             = auxin_is_true( $show_info );
+
     ob_start();
 
     if( gettype( $cat ) === "string" ) {
@@ -1013,7 +1022,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             $frame_effect_classes = '';
             $hover_classes = '';
             $show_lightbox = false;
-            $tamplate_file = 'portfolio-column';
+            $tamplate_file = 'column';
     }
 
         // generate columns class
@@ -1103,9 +1112,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         }
 
         echo ! $skip_wrappers ? sprintf( '<div id="%s" data-element-id="%s" class="%s" %s> %s', esc_attr( $isotope_id ), esc_attr( $universal_id ), esc_attr( $items_classes ), $isoxin_attrs, '<div class="aux-items-loading"><div class="aux-loading-loop"><svg class="aux-circle" width="100%" height="100%" viewBox="0 0 42 42"><circle class="aux-stroke-bg" r="20" cx="21" cy="21" fill="none"></circle><circle class="aux-progress" r="20" cx="21" cy="21" fill="none" transform="rotate(-90 21 21)"></circle></svg></div></div>' ) : '';
-?>
 
-         <?php
         while ( $wp_query->have_posts() ) {
 
             // break the loop if it is reached to the limit
@@ -1124,15 +1131,17 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                 $post_vars = auxpfo_get_portfolio_config(
                     $post,
                     array(
-                        'request_from'       => 'archive',
-                        'media_width'        => $phone_break_point,
-                        'media_size'         => $item_pattern_info['size'],
-                        'upscale_image'      => true,
-                        'preloadable_image'  => true,
-                        'crop'               => true,
-                        'add_image_hw'       => false, // whether add width and height attr or not
-                        'image_sizes'    => $item_pattern_info['image_sizes'],
-                        'srcset_sizes'   => $item_pattern_info['srcset_sizes']
+                        'request_from'    => 'archive',
+                        'media_width'     => $phone_break_point,
+                        'media_size'      => $item_pattern_info['size'],
+                        'upscale_image'   => true,
+                        'preload_off'     => true,
+                        'preloadable'     => true,
+                        'preload_preview' => false,
+                        'crop'            => true,
+                        'add_image_hw'    => false, // whether add width and height attr or not
+                        'image_sizes'     => $item_pattern_info['image_sizes'],
+                        'srcset_sizes'    => $item_pattern_info['srcset_sizes']
                     )
                 );
 
@@ -1142,28 +1151,27 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                 $post_vars = auxpfo_get_portfolio_config(
                     $post,
                     array(
-                        'request_from'       => 'archive',
-                        'media_width'        => $phone_break_point,
-                        'media_size'         => array( 'width' => $column_media_width, 'height' =>  $column_media_height ),
-                        'upscale_image'      => true,
-                        'preloadable_image'  => false,
-                        'crop'               => $crop,
-                        'add_image_hw'       => true, // whether add width and height attr or not
-                        'image_sizes'        => array(
+                        'request_from'    => 'archive',
+                        'media_width'     => $phone_break_point,
+                        'media_size'      => array( 'width' => $column_media_width, 'height' =>  $column_media_height ),
+                        'preload_off'     => true,
+                        'preloadable'     => true,
+                        'preload_preview' => false,
+                        'crop'            => $crop,
+                        'add_image_hw'    => true, // whether add width and height attr or not
+                        'image_sizes'     => array(
                             array( 'min' => '',      'max' => '767px', 'width' => '80vw' ),
                             array( 'min' => '768px', 'max' => '992px', 'width' => '40vw' ),
                             array( 'min' => ''     , 'max' => '',      'width' => round( $column_media_width ) .'px' )
                         ),
-                        'srcset_sizes'  => array(
-                            array( 'width' =>     $column_media_width, 'height' =>     $column_media_height ),
-                            array( 'width' => 2 * $column_media_width, 'height' => 2 * $column_media_height ),
-                            array( 'width' => 4 * $column_media_width, 'height' => 4 * $column_media_height )
-                        )
+                        'srcset_sizes'  => 'auto'
                     )
                 );
                 $item_classes = 'aux-col';
                 $item_inner_classes = '';
             }
+
+            unset( $post_vars['show_title'] );
 
             extract( $post_vars );
 

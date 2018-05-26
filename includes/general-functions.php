@@ -43,16 +43,18 @@ if ( ! function_exists('auxpfo_get_portfolio_config') ) {
         global $aux_content_width;
 
         $defaults = array(
-            'request_from'       => 'archive',
-            'content_width'      => '',
-            'upscale_image'      => true,
-            'preloadable_image'  => false,
-            'media_size'         => '', // large, medium, thumbnail
-            'aspect_ratio'       => 1,
-            'add_image_hw'       => true, // whether to add with and height attrs to image
-            'image_sizes'        => array(),
-            'srcset_sizes'       => array(),
-            'crop'               => true
+            'request_from'    => 'archive',
+            'content_width'   => '',
+            'preload_off'     => true,
+            'preloadable'     => true,
+            'preload_preview' => false,
+            'media_size'      => '', // large, medium, thumbnail
+            'aspect_ratio'    => 1,
+            'add_image_hw'    => true, // whether to add with and height attrs to image
+            'image_sizes'     => array(),
+            'srcset_sizes'    => array(),
+            'upscale_image'   => false,
+            'crop'            => true
         );
 
         $settings = wp_parse_args( $settings, $defaults );
@@ -188,13 +190,16 @@ if ( ! function_exists('auxpfo_get_portfolio_config') ) {
                 $args['the_attach'] = auxin_get_the_post_responsive_thumbnail(
                     $post->ID,
                     array(
-                        'size'         => $size,
-                        'crop'         => $crop,
-                        'preloadable'  => $preloadable_image,
-                        'add_hw'       => $add_image_hw,
-                        'image_sizes'  => $image_sizes,
-                        'srcset_sizes' => $srcset_sizes,
-                        'upscale'      => $upscale_image
+                        'size'            => $size,
+                        'crop'            => $crop,
+                        'preload_off'     => $preload_off,
+                        'preloadable'     => $preloadable,
+                        'preload_preview' => $preload_preview,
+                        'add_hw'          => $add_image_hw,
+                        'image_sizes'     => $image_sizes,
+                        'srcset_sizes'    => $srcset_sizes,
+                        'upscale'         => $upscale_image,
+                        'original_src'    => false
                     )
                 );
             }

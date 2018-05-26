@@ -13,3 +13,5 @@ include_once( 'classes/class-auxpfo-template-loader.php' );
 // load elements
 include_once( 'elements/recent-portfolios.php' );
 include_once( 'elements/recent-portfolios-tile-carousel.php' );
+
+include_once( 'elements/elementor/class-auxpfo-elementor-elements.php' );

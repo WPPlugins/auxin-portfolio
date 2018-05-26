@@ -495,7 +495,6 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
             'posts__in'               => $only_posts__in, // only posts in this list
 
             'exclude_without_media'   => $exclude_without_media,
-            'exclude_post_formats_in' => $exclude_post_formats_in
         );
 
         // ---------------------------------------------------------------------
@@ -569,7 +568,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
     $carousel_attrs .= ' data-arrows="' . ('arrows' == $carousel_navigation_control ? 'true' : 'false') . '"';
     $carousel_attrs .= ' data-same-height="false"';
     $column_media_width = auxin_get_content_column_width( 4, 0, $content_width );
-
+    $item_inner_classes = '';
     $have_posts = $wp_query->have_posts();
 
     if( $have_posts ){

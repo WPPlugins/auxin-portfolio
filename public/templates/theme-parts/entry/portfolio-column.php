@@ -1,8 +1,12 @@
 <?php
     // Add class name for custom styles
-    $classic_item_class_name = auxin_get_option( 'show_portfolio_entry_box_colors' ) ? 'aux-entry-boxed' : ''; 
-?>
+    $classic_item_class_name = auxin_get_option( 'show_portfolio_entry_box_colors' ) ? 'aux-entry-boxed' : '';
 
+    // validate the boolean variables
+    $show_title    = auxin_is_true( $show_title );
+    $show_info     = auxin_is_true( $show_info );
+    $show_lightbox = auxin_is_true( $show_lightbox );
+?>
                         <article <?php post_class( $classic_item_class_name ); ?> >
                             <div class="<?php echo $hover_classes ?>">
                                 <div class="entry-media <?php echo $frame_effect_classes ?>">
@@ -64,12 +68,6 @@
                                               }
                                         ?>
                                     </span>
-                                    <?php if( ! empty($cat_terms) ){
-                                            edit_post_link(__("Edit", 'auxin-portfolio'), '<i> | </i>', '');
-                                        } else {
-                                            edit_post_link(__("Edit", 'auxin-portfolio'), '', '');
-                                        } 
-                                    ?>
                                 </div>
                                 <?php } ?>
                             </div>
