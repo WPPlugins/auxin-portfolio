@@ -4,6 +4,7 @@ namespace Auxin\Plugin\Portfolio\Elementor\Elements;
 use Elementor\Plugin;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Post_CSS_File;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
 use Elementor\Scheme_Color;
@@ -11,6 +12,7 @@ use Elementor\Scheme_Typography;
 use Elementor\Utils;
 use Elementor\Control_Media;
 use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Background;
 
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -65,7 +67,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
      * @return string Widget icon.
      */
     public function get_icon() {
-        return 'eicon-posts-grid';
+        return 'eicon-posts-grid auxin-badge';
     }
 
     /**
@@ -624,12 +626,11 @@ class Recent_Portfolios_Grid extends Widget_Base {
             array(
                 'label'       => __('Space', 'auxin-portfolio' ),
                 'description' => __('Specifies space between items in pixels.', 'auxin-portfolio' ),
-                'type'        => Controls_Manager::SLIDER,
-                'range'       => array(
-                    'px' => array(
-                        'max' => 100
-                    )
-                )
+                'label_block' => true,
+                'type'        => Controls_Manager::NUMBER,
+                'default'     => '30',
+                'min'         => 0,
+                'step'        => 1
             )
         );
 
@@ -698,6 +699,17 @@ class Recent_Portfolios_Grid extends Widget_Base {
                 'selectors'  => array(
                     '{{WRAPPER}} .aux-media-image' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 )
+            )
+        );
+
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            array(
+                'name' => 'item_hover_style',
+                'label' => __( 'Background', 'auxin-portfolio' ),
+                'types' => array( 'classic', 'gradient' ),
+                'selector' => '{{WRAPPER}} .entry-media::after',
             )
         );
 
@@ -942,6 +954,39 @@ class Recent_Portfolios_Grid extends Widget_Base {
         );
 
         $this->end_controls_section();
+
+        /*  Custom Css Section
+        /*-------------------------------------*/
+
+        $this->start_controls_section(
+            'custom_css_section',
+            array(
+                'label'     => __( 'Custom Css', 'auxin-portfolio' ),
+                'tab'       => Controls_Manager::TAB_STYLE
+            )
+        );
+
+        $this->add_control(
+            'custom_css',
+            array(
+                'type'        => Controls_Manager::CODE,
+                'label'       => __( 'Custom CSS', 'auxin-portfolio' ),
+                'label_block' => true,
+                'language'    => 'css'
+            )
+        );
+
+        $this->add_control(
+            'custom_css_description',
+            array(
+                'raw'             => __( 'Use "selector" to target wrapper element. Examples:<br>selector {color: red;} // For main element<br>selector .child-element {margin: 10px;} // For child element<br>.my-class {text-align: center;} // Or use any custom selector', 'auxin-portfolio' ),
+                'type'            => Controls_Manager::RAW_HTML,
+                'content_classes' => 'elementor-descriptor',
+                'separator'       => 'none'
+            )
+        );
+
+        $this->end_controls_section();
     }
 
     /**
@@ -958,11 +1003,11 @@ class Recent_Portfolios_Grid extends Widget_Base {
 
         $args = array(
             'cat'                         => $settings['cat'],
-            'num'                         => $settings['num'],
+            'num'                         => auxin_get_control_size( $settings['num'] ),
             'only_posts__in'              => $settings['only_posts__in'],
             'include'                     => $settings['include'],
             'exclude'                     => $settings['exclude'],
-            'offset'                      => $settings['offset'],
+            'offset'                      => auxin_get_control_size( $settings['offset'] ),
             'order_by'                    => $settings['order_by'],
             'order'                       => $settings['order'],
             'exclude_without_media'       => $settings['exclude_without_media'],
@@ -973,10 +1018,10 @@ class Recent_Portfolios_Grid extends Widget_Base {
             'filter_by'                   => $settings['filter_by'],
             'filter_style'                => $settings['filter_style'],
             'filter_align'                => $settings['filter_align'],
-            'reveal_transition_duration'  => $settings['reveal_transition_duration'],
-            'reveal_between_delay'        => $settings['reveal_between_delay'],
-            'hide_transition_duration'    => $settings['hide_transition_duration'],
-            'hide_between_delay'          => $settings['hide_between_delay'],
+            'reveal_transition_duration'  => auxin_get_control_size( $settings['reveal_transition_duration'] ),
+            'reveal_between_delay'        => auxin_get_control_size( $settings['reveal_between_delay'] ),
+            'hide_transition_duration'    => auxin_get_control_size( $settings['hide_transition_duration'] ),
+            'hide_between_delay'          => auxin_get_control_size( $settings['hide_between_delay'] ),
 
             'item_style'                  => $settings['item_style'],
 
@@ -985,7 +1030,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
             'show_title'                  => $settings['display_title'],
             'show_info'                   => $settings['show_info'],
             'image_aspect_ratio'          => $settings['image_aspect_ratio'],
-            'space'                       => $settings['space']['size'],
+            'space'                       => auxin_get_control_size( $settings['space'] ),
             'desktop_cnum'                => $settings['columns'],
             'tablet_cnum'                 => $settings['columns_tablet'],
             'phone_cnum'                  => $settings['columns_mobile'],
@@ -994,6 +1039,17 @@ class Recent_Portfolios_Grid extends Widget_Base {
             'loadmore_type'               => $settings['loadmore_type'],
             'loadmore_label'              => $settings['loadmore_label']
         );
+
+        if( ! empty( $settings['custom_css'] ) ){
+            $custom_css = trim( $settings['custom_css'] );
+            $post_css   =  new Post_CSS_File( get_the_ID() );
+            if ( ! empty( $custom_css ) ) {
+                $custom_css = str_replace( 'selector', $post_css->get_element_unique_selector( $this ), $custom_css );
+                // Add a css comment
+                echo sprintf( '<style>/* Start custom CSS for %s, class: %s */', $this->get_name(), $this->get_unique_selector() ) . $custom_css . '/* End custom CSS */</style>';
+                // $post_css->get_stylesheet()->add_raw_css( $custom_css );
+            }
+        }
 
         echo auxin_widget_recent_portfolios_grid_callback( $args );
     }

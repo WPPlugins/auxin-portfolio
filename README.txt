@@ -1,13 +1,13 @@
 === Premium Portfolio Features for Phlox theme ===
 Contributors: averta
-Donate link: http://averta.net/
+Donate link: http://phlox.pro/go/
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: page-builder, elementor, siteorigin, auxin, phlox, averta, fullwidth, masonry, timeline, portfolio, projects, showcase, minimal, wix, flat
 Requires PHP: 5.4
 Requires at least: 4.6
-Tested up to: 4.9.6
-Stable tag: 1.6.0
+Tested up to: 4.9.7
+Stable tag: 1.6.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -16,10 +16,10 @@ Showcase your projects beautifully in Phlox theme
 == Description ==
 
 = Overview =
-When using a theme with auxin framework (like [Phlox Theme](http://averta.net/phlox/wordpress-theme/ "Phlox Theme")), this plugin adds portfolio and corresponding theme options that makes you able to showcase and present your projects in an elegant way.
+When using a theme with auxin framework (like [Phlox Theme](http://phlox.pro "Phlox Theme")), this plugin adds portfolio and corresponding theme options that makes you able to showcase and present your projects in an elegant way.
 
 
->[Demo on Phlox Theme](http://averta.net/phlox/wordpress-theme/ "Live demo of Auxin Portfolio on Phlox Theme") | [Documentation](http://docs.averta.net/display/PD/Phlox+Documentation "Auxin Portfolio documentation") | [Video tutorials](http://support.averta.net/envato/videos/phlox-video-tutorials/ "Watch all video tutorials") | [Support forum](http://wordpress.org/support/plugin/auxin-portfolio "Free support")
+>[Demo on Phlox Theme](http://phlox.pro "Live demo of Phlox Portfolio") | [Documentation](http://support.averta.net/en/e-item/phlox-wordpress-theme/?utm_source=wporg&utm_medium=phlox-portfolio&utm_content=portfolio-doc&utm_term=documentation "Phlox Portfolio documentation") | [Video tutorials](http://support.averta.net/en/videos/phlox-video-tutorials/ "Watch all video tutorials") | [Support forum](http://support.averta.net/en/item/phlox/?utm_source=wporg&utm_medium=phlox-portfolio&utm_content=portfolio-supp&utm_term=support "Free support")
 
 
 = Features =
@@ -33,7 +33,7 @@ When using a theme with auxin framework (like [Phlox Theme](http://averta.net/ph
 
 
 = Some Samples =
-* [Portfolio](http://averta.net/phlox/demo/portfolio/)
+* [Portfolio](http://demo.phlox.pro/portfolio/)
 
 = Compatible Browsers =
 * IE9+
@@ -61,7 +61,7 @@ You can start translating this plugin from here: [online translation service](ht
 * MySQL version 5.0 or greater
 
 
-**This plugin works the best in [Phlox Theme](http://averta.net/phlox/wordpress-theme/)**
+**This plugin works the best in [Phlox Theme](http://phlox.pro)**
 
 
 = Automatic installation (easiest way) =
@@ -108,7 +108,7 @@ If you get stuck you can follow these [steps to get support](http://docs.averta.
 
 
 = Will Auxin Portfolio work with my theme? =
-No, this plugin only works on [Phlox Theme](http://averta.net/phlox/)
+No, this plugin only works on [Phlox Theme](http://phlox.pro/)
 
 = Where can I report bugs? =
 Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-portfolio).
@@ -119,6 +119,13 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 
 == Changelog ==
+
+= Version 1.6.5 / (27.06.2018) =
+- [New]: Introducing 4 New portfolio elements for Elementor page builder.
+- [Fix]: Minor bugs fixed.
+
+= Version 1.6.2 / (14.06.2018) =
+- [Improvement]: Bug fix and under the hood improvements.
 
 = Version 1.6.0 / (26.05.2018) =
 - [Improvement]: Three new elements for Elementor page builder added.
@@ -195,5 +202,6 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Upgrade Notice ==
 
-= 1.6.0 =
-- [Improvement]: Three new elements for Elementor page builder added.
+= 1.6.5 =
+- [New]: Introducing 4 New portfolio elements for Elementor page builder.
+- [Fix]: Minor bugs fixed.

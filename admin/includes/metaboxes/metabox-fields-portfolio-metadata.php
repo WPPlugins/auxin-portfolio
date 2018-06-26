@@ -57,22 +57,22 @@ function auxpfo_metabox_fields_portfolio_metadata(){
         ),
 
         array(
-            'title'         => __('Overview Alignment', THEME_DOMAIN),
-            'description'   => __('Specifies alignment for the project overview and corresponding information.', THEME_DOMAIN),
+            'title'         => __('Overview Alignment', 'auxin-portfolio'),
+            'description'   => __('Specifies alignment for the project overview and corresponding information.', 'auxin-portfolio'),
             'id'            => '_overview_info_alignment',
             'type'          => 'radio-image',
             'default'       => 'default',
             'choices'       => array(
                 'default' => array(
-                    'label'     => __('Default', THEME_DOMAIN),
+                    'label'     => __('Default', 'auxin-portfolio'),
                     'css_class' => 'axiAdminIcon-default',
                 ),
                 'left' => array(
-                    'label'     => __('Left', THEME_DOMAIN),
+                    'label'     => __('Left', 'auxin-portfolio'),
                     'css_class' => 'axiAdminIcon-text-align-left'
                 ),
                 'center' => array(
-                    'label'     => __('Center', THEME_DOMAIN),
+                    'label'     => __('Center', 'auxin-portfolio'),
                     'css_class' => 'axiAdminIcon-text-align-center'
                 )
             )

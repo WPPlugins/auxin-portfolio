@@ -246,7 +246,7 @@ function auxin_get_recent_portfolios_tiles_carousel_master_array( $master_array 
             array(
                 'heading'           => __('Insert portfolio title','auxin-portfolio' ),
                 'description'       => '',
-                'param_name'        => 'show_title',
+                'param_name'        => 'display_title',
                 'type'              => 'aux_switch',
                 'value'             => '1',
                 'class'             => '',
@@ -436,6 +436,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
         'page'                        => '2',
         'exclude_quote_link'          => true,
         'tile_skin'                   => 'darken',
+        'tile_style_pattern'          => 'default',
         'button_style'                => 'pattern-1',
         'display_title'               => true,
         'show_info'                   => true,
@@ -577,7 +578,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
         echo ! $skip_wrappers ? sprintf( '<div data-element-id="%s" class="%s" %s>', esc_attr( $universal_id ), esc_attr( $container_class ), $carousel_attrs ) : '';
 
         while ( $wp_query->have_posts() ) {
-            $item_pattern_info = auxin_get_tile_pattern( 'default', $post_counter, $column_media_width );
+            $item_pattern_info = auxin_get_tile_pattern( $tile_style_pattern, $post_counter, $column_media_width );
 
             $post_counter++;
 

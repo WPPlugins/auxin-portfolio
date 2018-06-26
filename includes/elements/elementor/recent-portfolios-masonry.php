@@ -4,6 +4,7 @@ namespace Auxin\Plugin\Portfolio\Elementor\Elements;
 use Elementor\Plugin;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Post_CSS_File;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
 use Elementor\Scheme_Color;
@@ -65,7 +66,7 @@ class Recent_Portfolios_Masonry extends Widget_Base {
      * @return string Widget icon.
      */
     public function get_icon() {
-        return 'eicon-posts-masonry';
+        return 'eicon-posts-masonry auxin-badge';
     }
 
     /**
@@ -637,12 +638,11 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             array(
                 'label'       => __('Space', 'auxin-portfolio' ),
                 'description' => __('Specifies space between items in pixels.', 'auxin-portfolio' ),
-                'type'        => Controls_Manager::SLIDER,
-                'range'       => array(
-                    'px' => array(
-                        'max' => 100
-                    )
-                )
+                'label_block' => true,
+                'type'        => Controls_Manager::NUMBER,
+                'default'     => '30',
+                'min'         => 0,
+                'step'        => 1
             )
         );
 
@@ -957,6 +957,40 @@ class Recent_Portfolios_Masonry extends Widget_Base {
         );
 
         $this->end_controls_section();
+
+        /*  Custom Css Section
+        /*-------------------------------------*/
+
+        $this->start_controls_section(
+            'custom_css_section',
+            array(
+                'label'     => __( 'Custom Css', 'auxin-portfolio' ),
+                'tab'       => Controls_Manager::TAB_STYLE
+            )
+        );
+
+        $this->add_control(
+            'custom_css',
+            array(
+                'type'        => Controls_Manager::CODE,
+                'label'       => __( 'Custom CSS', 'auxin-portfolio' ),
+                'label_block' => true,
+                'language'    => 'css'
+            )
+        );
+
+        $this->add_control(
+            'custom_css_description',
+            array(
+                'raw'             => __( 'Use "selector" to target wrapper element. Examples:<br>selector {color: red;} // For main element<br>selector .child-element {margin: 10px;} // For child element<br>.my-class {text-align: center;} // Or use any custom selector', 'auxin-portfolio' ),
+                'type'            => Controls_Manager::RAW_HTML,
+                'content_classes' => 'elementor-descriptor',
+                'separator'       => 'none'
+            )
+        );
+
+        $this->end_controls_section(); 
+
     }
 
     /**
@@ -1000,7 +1034,7 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             'show_title'                  => $settings['display_title'],
             'show_info'                   => $settings['show_info'],
             //'image_aspect_ratio'          => $settings['image_aspect_ratio'],
-            'space'                       => $settings['space']['size'],
+            'space'                       => $settings['space'],
             'desktop_cnum'                => $settings['columns'],
             'tablet_cnum'                 => $settings['columns_tablet'],
             'phone_cnum'                  => $settings['columns_mobile'],
@@ -1010,6 +1044,17 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             'loadmore_label'              => $settings['loadmore_label']
         );
 
+        if( ! empty( $settings['custom_css'] ) ){
+            $custom_css = trim( $settings['custom_css'] );
+            $post_css   =  new Post_CSS_File( get_the_ID() );
+            if ( ! empty( $custom_css ) ) {
+                $custom_css = str_replace( 'selector', $post_css->get_element_unique_selector( $this ), $custom_css );
+                // Add a css comment
+                echo sprintf( '<style>/* Start custom CSS for %s, class: %s */', $this->get_name(), $this->get_unique_selector() ) . $custom_css . '/* End custom CSS */</style>';
+                // $post_css->get_stylesheet()->add_raw_css( $custom_css );
+            }
+        }
+        
         echo auxin_widget_recent_portfolios_grid_callback( $args );
     }
 

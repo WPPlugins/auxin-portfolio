@@ -4,6 +4,7 @@ namespace Auxin\Plugin\Portfolio\Elementor\Elements;
 use Elementor\Plugin;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
+use Elementor\Post_CSS_File;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
 use Elementor\Scheme_Color;
@@ -11,6 +12,7 @@ use Elementor\Scheme_Typography;
 use Elementor\Utils;
 use Elementor\Control_Media;
 use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Background;
 
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -65,7 +67,7 @@ class Recent_Portfolios_Tile extends Widget_Base {
      * @return string Widget icon.
      */
     public function get_icon() {
-        return 'eicon-posts-group';
+        return 'eicon-posts-group auxin-badge';
     }
 
     /**
@@ -640,16 +642,38 @@ class Recent_Portfolios_Tile extends Widget_Base {
         $this->add_control(
             'tiles_item_style',
             array(
-                'label'       => __('Tiles hover type', 'auxin-portfolio'),
-                'label_block' => true,
-                'type'        => Controls_Manager::SELECT,
+                'label'       =>  __('Tiles hover type','auxin-portfolio' ),
+                'type'        => 'aux-visual-select',
                 'default'     => 'overlay',
+                'style_items' => 'max-width:200px;',
                 'options'     => array(
-                    'overlay'                =>  __('Overlay title style 1', 'auxin-portfolio' ),
-                    'overlay-boxed'          =>  __('Overlay title style 2', 'auxin-portfolio' ),
-                    'overlay-lightbox'       =>  __('Overlay title with lightbox style 1', 'auxin-portfolio' ),
-                    'overlay-lightbox-boxed' =>  __('Overlay title with lightbox style 2', 'auxin-portfolio' )
+                    'overlay'       => array(
+                        'label'     => __('Overlay title style 1', 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle1.webm webm'
+                    ),
+                    'overlay-boxed' => array(
+                        'label'     => __('Overlay title style 2', 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitle2.webm webm'
+                    ),
+                    'overlay-lightbox' => array(
+                        'label'     => __('Overlay title with lightbox style 1', 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox1.webm webm'
+                    ),
+                    'overlay-lightbox-boxed' => array(
+                        'label'     => __('Overlay title with lightbox style 2', 'auxin-portfolio'),
+                        'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/OverlayTitleLightbox2.webm webm'
+                    )
                 )
+            )
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            array(
+                'name' => 'tile_skin',
+                'label' => __( 'Background', 'auxin-portfolio' ),
+                'types' => array( 'classic', 'gradient' ),
+                'selector' => '{{WRAPPER}} .entry-media::after',
             )
         );
 
@@ -894,6 +918,39 @@ class Recent_Portfolios_Tile extends Widget_Base {
         );
 
         $this->end_controls_section();
+
+        /*  Custom Css Section
+        /*-------------------------------------*/
+
+        $this->start_controls_section(
+            'custom_css_section',
+            array(
+                'label'     => __( 'Custom Css', 'auxin-portfolio' ),
+                'tab'       => Controls_Manager::TAB_STYLE
+            )
+        );
+
+        $this->add_control(
+            'custom_css',
+            array(
+                'type'        => Controls_Manager::CODE,
+                'label'       => __( 'Custom CSS', 'auxin-portfolio' ),
+                'label_block' => true,
+                'language'    => 'css'
+            )
+        );
+
+        $this->add_control(
+            'custom_css_description',
+            array(
+                'raw'             => __( 'Use "selector" to target wrapper element. Examples:<br>selector {color: red;} // For main element<br>selector .child-element {margin: 10px;} // For child element<br>.my-class {text-align: center;} // Or use any custom selector', 'auxin-portfolio' ),
+                'type'            => Controls_Manager::RAW_HTML,
+                'content_classes' => 'elementor-descriptor',
+                'separator'       => 'none'
+            )
+        );
+
+        $this->end_controls_section();         
     }
 
     /**
@@ -947,6 +1004,17 @@ class Recent_Portfolios_Tile extends Widget_Base {
             'loadmore_label'              => $settings['loadmore_label']
         );
 
+        if( ! empty( $settings['custom_css'] ) ){
+            $custom_css = trim( $settings['custom_css'] );
+            $post_css   =  new Post_CSS_File( get_the_ID() );
+            if ( ! empty( $custom_css ) ) {
+                $custom_css = str_replace( 'selector', $post_css->get_element_unique_selector( $this ), $custom_css );
+                // Add a css comment
+                echo sprintf( '<style>/* Start custom CSS for %s, class: %s */', $this->get_name(), $this->get_unique_selector() ) . $custom_css . '/* End custom CSS */</style>';
+                // $post_css->get_stylesheet()->add_raw_css( $custom_css );
+            }
+        }
+    
         echo auxin_widget_recent_portfolios_grid_callback( $args );
     }
 

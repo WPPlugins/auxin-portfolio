@@ -169,6 +169,11 @@ final class Elements {
             'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Tile'
         );
 
+        $widgets['440'] = array(
+            'file'  => $this->dir_path . '/recent-portfolios-tile-carousel.php',
+            'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Tile_Carousel_Carousel'
+        );
+
         return $widgets;
     }
 

@@ -963,7 +963,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     $isotope_id        = uniqid();
     $phone_break_point = 767;
     $crop              = true;
-    $isotop_layout     = 'fitRows';
+    $isotope_layout     = 'fitRows';
     $is_tiles          = 'tiles' == $layout;
 
     // widget header ------------------------------
@@ -972,11 +972,11 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
     if ( 'masonry' == $layout ) {
         $crop = false;
-        $isotop_layout = 'masonry';
+        $isotope_layout = 'masonry';
     } elseif ( $is_tiles ) {
         // in tiles we use tiles_item_style instead
         $item_style = $tiles_item_style;
-        $isotop_layout = 'packery';
+        $isotope_layout = 'packery';
         $space = 0;
     }
 
@@ -986,43 +986,43 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             $frame_effect_classes = 'aux-frame-darken aux-frame-zoom';
             $hover_classes = 'aux-hover-active aux-hover-twoway';
             $show_lightbox = true;
-            $tamplate_file = 'column';
+            $template_file = 'column';
             break;
         case 'classic-lightbox-boxed':
             $frame_effect_classes = 'aux-frame-boxed-darken aux-frame-zoom';
             $hover_classes = 'aux-hover-active aux-hover-twoway';
             $show_lightbox = true;
-            $tamplate_file = 'column';
+            $template_file = 'column';
             break;
         case 'overlay':
             $frame_effect_classes = 'aux-frame-darken aux-frame-zoom';
             $hover_classes = 'aux-hover-active';
             $show_lightbox = false;
-            $tamplate_file = 'column-overlay';
+            $template_file = 'column-overlay';
             break;
         case 'overlay-boxed':
             $frame_effect_classes = 'aux-frame-boxed-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
             $hover_classes = 'aux-hover-active';
             $show_lightbox = false;
-            $tamplate_file = 'column-overlay';
+            $template_file = 'column-overlay';
             break;
         case 'overlay-lightbox':
             $frame_effect_classes = 'aux-frame-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
             $hover_classes = 'aux-hover-active aux-hover-twoway';
             $show_lightbox = true;
-            $tamplate_file = 'column-overlay';
+            $template_file = 'column-overlay';
             break;
         case 'overlay-lightbox-boxed':
             $frame_effect_classes = 'aux-frame-boxed-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
             $hover_classes = 'aux-hover-active aux-hover-twoway';
             $show_lightbox = true;
-            $tamplate_file = 'column-overlay';
+            $template_file = 'column-overlay';
             break;
         default:
             $frame_effect_classes = '';
             $hover_classes = '';
             $show_lightbox = false;
-            $tamplate_file = 'column';
+            $template_file = 'column';
     }
 
         // generate columns class
@@ -1039,7 +1039,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         $items_classes .= ' aux-tb-col' . $tablet_cnum;
         $items_classes .= ' aux-mb-col' . $phone_cnum;
         $items_classes .= 'grid' === $layout ? ' aux-match-height' : '';
-        $column_media_width  = auxin_get_content_column_width( $desktop_cnum, 15, $content_width );
+        $column_media_width  = auxin_get_content_column_width( $desktop_cnum, $space, $content_width );
         $column_media_height = 'masonry' == $layout ? 0 : $column_media_width * $image_aspect_ratio;
     }
 
@@ -1051,7 +1051,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     $is_boxed = in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) && ( $entry_background_color || $entry_border_color );
 
     $isoxin_attrs   = 'data-lazyload="true" data-space="'.esc_attr( $space ).'" data-pagination="'. ( $paginate ? 'true' : 'false' ) . '" data-deeplink="'. ( $deeplink ? 'true' : 'false' ) . '"';
-    $isoxin_attrs  .= ' data-slug="'. esc_attr( $deeplink_slug ).'" data-perpage="'.esc_attr( $perpage ).'" data-layout="'.esc_attr( $isotop_layout ).'"';
+    $isoxin_attrs  .= ' data-slug="'. esc_attr( $deeplink_slug ).'" data-perpage="'.esc_attr( $perpage ).'" data-layout="'.esc_attr( $isotope_layout ).'"';
     $isoxin_attrs  .= ' data-reveal-transition-duration="'. esc_attr( $reveal_transition_duration ).'" data-reveal-between-delay="'.esc_attr( $reveal_between_delay ).'"';
     $isoxin_attrs  .= ' data-hide-transition-duration="'. esc_attr( $hide_transition_duration ).'" data-hide-between-delay="'.esc_attr( $hide_between_delay ).'"';
 
@@ -1098,9 +1098,9 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                 }
 
                 $output_classes  = 'aux-isotope-filters aux-filters ' . $filter_style . ' ' . $filter_align . ' ';
-                $output_classes .= 'aux-dropdown-filter' != $filter_style ? 'aux-togglable ':                         '';
+                $output_classes .= 'aux-dropdown-filter' != $filter_style ? 'aux-togglable ': '';
 
-                $filter_output   = '<div class="' . esc_attr( $output_classes ) . '" data-isotope="' . esc_attr( $isotope_id ) . '">' ;
+                $filter_output   = '<div class="' . esc_attr( trim( $output_classes ) ) . '" data-isotope-id="' . esc_attr( $isotope_id ) . '">' ;
                 $filter_output  .= 'aux-dropdown-filter' != $filter_style ? '<div class="aux-select-overlay"></div>': '';
                 $filter_output  .= 'aux-dropdown-filter' === $filter_style ? '<span class="aux-filter-by"> ' . __('Category:', 'auxin-portfolio') . ' <span class="aux-filter-name"> ' . __('all', 'auxin-portfolio') . ' </span></span>': '';
                 $filter_output  .= $list_output . '</ul>';
@@ -1135,11 +1135,10 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                         'media_width'     => $phone_break_point,
                         'media_size'      => $item_pattern_info['size'],
                         'upscale_image'   => true,
-                        'preload_off'     => true,
                         'preloadable'     => true,
                         'preload_preview' => false,
                         'crop'            => true,
-                        'add_image_hw'    => false, // whether add width and height attr or not
+                        'add_image_hw'    => true, // whether add width and height attr or not
                         'image_sizes'     => $item_pattern_info['image_sizes'],
                         'srcset_sizes'    => $item_pattern_info['srcset_sizes']
                     )
@@ -1154,17 +1153,12 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                         'request_from'    => 'archive',
                         'media_width'     => $phone_break_point,
                         'media_size'      => array( 'width' => $column_media_width, 'height' =>  $column_media_height ),
-                        'preload_off'     => true,
-                        'preloadable'     => true,
+                        'preloadable'     => null, // pass null to disable lazyloading while respecting the "sizes" => "auto"
                         'preload_preview' => false,
                         'crop'            => $crop,
                         'add_image_hw'    => true, // whether add width and height attr or not
-                        'image_sizes'     => array(
-                            array( 'min' => '',      'max' => '767px', 'width' => '80vw' ),
-                            array( 'min' => '768px', 'max' => '992px', 'width' => '40vw' ),
-                            array( 'min' => ''     , 'max' => '',      'width' => round( $column_media_width ) .'px' )
-                        ),
-                        'srcset_sizes'  => 'auto'
+                        'image_sizes'     => 'auto',
+                        'srcset_sizes'    => 'auto'
                     )
                 );
                 $item_classes = 'aux-col';
@@ -1209,7 +1203,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
             } else {
                 ?><div class="aux-iso-item aux-loading <?php echo $item_classes; ?>"><?php
             }
-            include auxin_get_template_file( 'theme-parts/entry/portfolio', $tamplate_file, AUXPFO()->template_path() );
+            include auxin_get_template_file( 'theme-parts/entry/portfolio', $template_file, AUXPFO()->template_path() );
             ?></div><?php
         }
 

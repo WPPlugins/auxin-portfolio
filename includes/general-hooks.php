@@ -105,20 +105,20 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
     $options[] = array(
-        'title'       => __( 'Custom Max Width', THEME_DOMAIN ),
-        'description' => __( 'Specifies the maximum width of website.', THEME_DOMAIN ),
+        'title'       => __( 'Custom Max Width', 'auxin-portfolio' ),
+        'description' => __( 'Specifies the maximum width of website.', 'auxin-portfolio' ),
         'id'          => 'portfolio_max_width_layout',
         'section'     => 'portfolio-section-single',
         'type'        => 'select',
         'transport'   => 'postMessage',
         'dependency'  => array(),
         'choices'     => array(
-            ''      => __( 'Default Site Max Width', THEME_DOMAIN ),
-            'nd'    => __( '1000 Pixels', THEME_DOMAIN ),
-            'hd'    => __( '1200 Pixels', THEME_DOMAIN ),
-            'xhd'   => __( '1400 Pixels', THEME_DOMAIN ),
-            's-fhd' => __( '1600 Pixels', THEME_DOMAIN ),
-            'fhd'   => __( '1900 Pixels', THEME_DOMAIN )
+            ''      => __( 'Default Site Max Width', 'auxin-portfolio' ),
+            'nd'    => __( '1000 Pixels', 'auxin-portfolio' ),
+            'hd'    => __( '1200 Pixels', 'auxin-portfolio' ),
+            'xhd'   => __( '1400 Pixels', 'auxin-portfolio' ),
+            's-fhd' => __( '1600 Pixels', 'auxin-portfolio' ),
+            'fhd'   => __( '1900 Pixels', 'auxin-portfolio' )
         ),
         'post_js'   => '$( "body.single-portfolio" ).removeClass( "aux-nd aux-hd aux-xhd aux-s-fhd aux-fhd" ).addClass( "aux-" + to ); $(window).trigger("resize");',
         'default'   => ''
@@ -1582,7 +1582,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
     $options[] = array(
-        'title'       => __( 'Image aspect ratio', THEME_DOMAIN ),
+        'title'       => __( 'Image aspect ratio', 'auxin-portfolio' ),
         'description' => '',
         'id'          => 'portfolio_related_image_aspect_ratio',
         'section'     => 'portfolio-section-single-related',
@@ -1595,10 +1595,10 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         ),
         'type'        => 'select',
         'choices'     => array(
-            '0.75'          => __( 'Horizontal 4:3' , THEME_DOMAIN ),
-            '0.56'          => __( 'Horizontal 16:9', THEME_DOMAIN ),
-            '1.00'          => __( 'Square 1:1'     , THEME_DOMAIN ),
-            '1.33'          => __( 'Vertical 3:4'   , THEME_DOMAIN )
+            '0.75'          => __( 'Horizontal 4:3' , 'auxin-portfolio' ),
+            '0.56'          => __( 'Horizontal 16:9', 'auxin-portfolio' ),
+            '1.00'          => __( 'Square 1:1'     , 'auxin-portfolio' ),
+            '1.33'          => __( 'Vertical 3:4'   , 'auxin-portfolio' )
         ),
         'transport'   => 'refresh',
         'default'     => '0.56',
@@ -2060,20 +2060,20 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
     $options[] = array(
-        'title'       => __( 'Custom Max Width', THEME_DOMAIN ),
-        'description' => __( 'Specifies the maximum width of website.', THEME_DOMAIN ),
+        'title'       => __( 'Custom Max Width', 'auxin-portfolio' ),
+        'description' => __( 'Specifies the maximum width of website.', 'auxin-portfolio' ),
         'id'          => 'portfolio_archive_max_width_layout',
         'section'     => 'portfolio-section-archive',
         'type'        => 'select',
         'transport'   => 'postMessage',
         'dependency'  => array(),
         'choices'     => array(
-            ''      => __( 'Default Site Max Width', THEME_DOMAIN ),
-            'nd'    => __( '1000 Pixels', THEME_DOMAIN ),
-            'hd'    => __( '1200 Pixels', THEME_DOMAIN ),
-            'xhd'   => __( '1400 Pixels', THEME_DOMAIN ),
-            's-fhd' => __( '1600 Pixels', THEME_DOMAIN ),
-            'fhd'   => __( '1900 Pixels', THEME_DOMAIN )
+            ''      => __( 'Default Site Max Width', 'auxin-portfolio' ),
+            'nd'    => __( '1000 Pixels', 'auxin-portfolio' ),
+            'hd'    => __( '1200 Pixels', 'auxin-portfolio' ),
+            'xhd'   => __( '1400 Pixels', 'auxin-portfolio' ),
+            's-fhd' => __( '1600 Pixels', 'auxin-portfolio' ),
+            'fhd'   => __( '1900 Pixels', 'auxin-portfolio' )
         ),
         'post_js'   => '$( "body.post-type-archive-portfolio" ).removeClass( "aux-nd aux-hd aux-xhd aux-s-fhd aux-fhd" ).addClass( "aux-" + to ); $(window).trigger("resize");',
         'default'   => ''
