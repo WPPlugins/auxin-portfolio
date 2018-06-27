@@ -7,7 +7,7 @@ Tags: page-builder, elementor, siteorigin, auxin, phlox, averta, fullwidth, maso
 Requires PHP: 5.4
 Requires at least: 4.6
 Tested up to: 4.9.7
-Stable tag: 1.6.5
+Stable tag: 1.6.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -120,7 +120,7 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Changelog ==
 
-= Version 1.6.5 / (27.06.2018) =
+= Version 1.6.6 / (27.06.2018) =
 - [New]: Introducing 4 New portfolio elements for Elementor page builder.
 - [Fix]: Minor bugs fixed.
 
@@ -202,6 +202,6 @@ Bugs can be reported in our [support forums](http://wordpress.org/tags/auxin-por
 
 == Upgrade Notice ==
 
-= 1.6.5 =
+= 1.6.6 =
 - [New]: Introducing 4 New portfolio elements for Elementor page builder.
 - [Fix]: Minor bugs fixed.

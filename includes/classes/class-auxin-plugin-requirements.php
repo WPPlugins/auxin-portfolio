@@ -264,6 +264,11 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
          *
          * @return void
          */
+        /**
+         * Check them requirements
+         *
+         * @return void
+         */
         function check_theme_requirement(){
 
             if( empty( $this->requirements['themes'] ) ){
@@ -282,8 +287,25 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
                     }
                     $theme_requirement = apply_filters( 'auxin_plugin_requirements_theme_dependency', $theme_requirement, $theme_requirement['id'] );
 
-                    if ( ! empty( $theme_requirement['file_required'] ) && file_exists( $theme_requirement['file_required'] ) ){
-                        require_once( $theme_requirement['file_required'] );
+                    if ( ! empty( $theme_requirement['file_required'] ) ){
+                        if( is_array( $theme_requirement['file_required'] ) ){
+
+                            foreach ( $theme_requirement['file_required'] as $the_required_file_path ) {
+
+                                if( file_exists( $the_required_file_path ) ){
+                                    require_once( $the_required_file_path );
+                                } else {
+                                    $this->requirements_passed = false;
+                                    continue 2;
+                                }
+                            }
+
+                        } elseif( file_exists( $theme_requirement['file_required'] ) ){
+                            require_once( $theme_requirement['file_required'] );
+                        } else {
+                            $this->requirements_passed = false;
+                            continue;
+                        }
                     } else {
                         $this->requirements_passed = false;
                         continue;
@@ -292,6 +314,28 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
                     if( THEME_ID !== $theme_requirement['id'] ){
                         $this->requirements_passed = false;
                         continue;
+                    }
+
+                    if( ! empty( $theme_requirement['theme_requires_const'] ) && defined( $theme_requirement['theme_requires_const'] ) ){
+
+                        $all_plugins = $this->get_plugins();
+
+                        if( ! empty( $all_plugins[ $this->requirements['config']['plugin_basename'] ]['Version'] ) ){
+                            $plugin_info = $all_plugins[ $this->requirements['config']['plugin_basename'] ];
+
+                            if( version_compare( $plugin_info['Version'], constant( $theme_requirement['theme_requires_const'] ), '<' ) ){
+                                $this->admin_notices['theme'] .= sprintf(
+                                    __( '%s theme requires %s plugin version %s or higher in order to function property. Your current plugin version is %s, please update it to latest version.', 'auxin-portfolio' ),
+                                    THEME_NAME_I18N,
+                                    '<strong>'. $plugin_info['Name'] . '</strong>',
+                                    '<strong>'. constant( $theme_requirement['theme_requires_const'] ) . '</strong>',
+                                    '<strong>'. $plugin_info['Version'] . '</strong>'
+                                );
+
+                                $this->requirements_passed = false;
+                                continue;
+                            }
+                        }
                     }
 
                     if ( $theme_requirement['version'] ){
