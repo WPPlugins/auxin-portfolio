@@ -53,7 +53,7 @@
                                 <?php } ?>
                                 <?php
                                     if( $display_like && function_exists('wp_ulike') ){
-                                        wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'wrapper_class' => 'aux-wpulike' ) );
+                                        wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'button_type' => 'image', 'wrapper_class' => 'aux-wpulike' ) );
                                     }
                                 ?>
                                 <?php if( $show_info ) { ?>

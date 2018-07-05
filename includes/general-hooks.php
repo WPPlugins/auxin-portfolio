@@ -122,7 +122,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         ),
         'post_js'   => '$( "body.single-portfolio" ).removeClass( "aux-nd aux-hd aux-xhd aux-s-fhd aux-fhd" ).addClass( "aux-" + to ); $(window).trigger("resize");',
         'default'   => ''
-    );     
+    );
 
     $options[] = array(
         'title'       => __('Overview Alignment', 'auxin-portfolio'),
@@ -1602,7 +1602,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         ),
         'transport'   => 'refresh',
         'default'     => '0.56',
-    );    
+    );
 
     $options[] =    array(
         'title'       => __('Related Items Type', 'auxin-portfolio'),
@@ -1732,7 +1732,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             )
         ),
         'type'        => 'switch',
-        'default'     => '1'
+        'default'     => '0'
     );
 
     $options[] =    array(
@@ -2077,7 +2077,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         ),
         'post_js'   => '$( "body.post-type-archive-portfolio" ).removeClass( "aux-nd aux-hd aux-xhd aux-s-fhd aux-fhd" ).addClass( "aux-" + to ); $(window).trigger("resize");',
         'default'   => ''
-    );     
+    );
 
     $options[] = array(
         'title'       => __('Number of Columns in Tablet', 'auxin-portfolio'),
@@ -3014,7 +3014,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php' ) ) {
     function auxpfo_respond_for_liked_data( $value, $id ) {
 
         if( get_post_type( $id ) === 'portfolio' ){
-            return __( 'Like', 'auxin-portfolio' ) . ' (' . $value . ')' ;
+            return __( 'Likes', 'auxin-portfolio' ) . ' (' . $value . ')' ;
         } else {
             return $value;
         }
@@ -3022,18 +3022,19 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php' ) ) {
     }
     add_filter( 'wp_ulike_respond_for_liked_data' ,     'auxpfo_respond_for_liked_data',    10 ,    2 );
     add_filter( 'wp_ulike_respond_for_not_liked_data' , 'auxpfo_respond_for_liked_data',    10 ,    2 );
+    add_filter( 'wp_ulike_respond_for_unliked_data' ,   'auxpfo_respond_for_liked_data',    10 ,    2 );
 
 
-    function auxpfo_respond_for_unliked_data( $value, $id ) {
+    // function auxpfo_respond_for_unliked_data( $value, $id ) {
 
-        if( get_post_type( $id ) === 'portfolio' ){
-            return __( 'Unlike', 'auxin-portfolio' ) . ' (' . $value . ')' ;
-        } else {
-            return $value;
-        }
+    //     if( get_post_type( $id ) === 'portfolio' ){
+    //         return __( 'Unlike', 'auxin-portfolio' ) . ' (' . $value . ')' ;
+    //     } else {
+    //         return $value;
+    //     }
 
-    }
-    add_filter( 'wp_ulike_respond_for_unliked_data' ,   'auxpfo_respond_for_unliked_data',  10 ,    2 );
+    // }
+    // add_filter( 'wp_ulike_respond_for_unliked_data' ,   'auxpfo_respond_for_unliked_data',  10 ,    2 );
 
 }
 
@@ -3047,7 +3048,7 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php' ) ) {
 function auxpfo_add_single_portfolio_actions( $show_like_btn, $show_share_btn ){
 
     if( function_exists( 'wp_ulike' ) && $show_like_btn ){
-        wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'wrapper_class' => 'aux-wpulike' ) );
+        wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'button_type' => 'image', 'wrapper_class' => 'aux-wpulike' ) );
     }
     if( $show_share_btn ) {
     ?>

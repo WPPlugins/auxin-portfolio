@@ -764,39 +764,8 @@ class Recent_Portfolios_Tile_Carousel_Carousel extends Widget_Base {
 
         $this->end_controls_section();
 
-        /*  Custom Css Section
-        /*-------------------------------------*/
-
-        $this->start_controls_section(
-            'custom_css_section',
-            array(
-                'label'     => __( 'Custom Css', 'auxin-portfolio' ),
-                'tab'       => Controls_Manager::TAB_STYLE
-            )
-        );
-
-        $this->add_control(
-            'custom_css',
-            array(
-                'type'        => Controls_Manager::CODE,
-                'label'       => __( 'Custom CSS', 'auxin-portfolio' ),
-                'label_block' => true,
-                'language'    => 'css'
-            )
-        );
-
-        $this->add_control(
-            'custom_css_description',
-            array(
-                'raw'             => __( 'Use "selector" to target wrapper element. Examples:<br>selector {color: red;} // For main element<br>selector .child-element {margin: 10px;} // For child element<br>.my-class {text-align: center;} // Or use any custom selector', 'auxin-portfolio' ),
-                'type'            => Controls_Manager::RAW_HTML,
-                'content_classes' => 'elementor-descriptor',
-                'separator'       => 'none'
-            )
-        );
-
-        $this->end_controls_section(); 
-
+        // Auxin hook for registering general controls
+        do_action( 'auxin/elementor/register_controls', $this );
     }
 
     /**
@@ -844,17 +813,6 @@ class Recent_Portfolios_Tile_Carousel_Carousel extends Widget_Base {
 
         );
 
-        if( ! empty( $settings['custom_css'] ) ){
-            $custom_css = trim( $settings['custom_css'] );
-            $post_css   =  new Post_CSS_File( get_the_ID() );
-            if ( ! empty( $custom_css ) ) {
-                $custom_css = str_replace( 'selector', $post_css->get_element_unique_selector( $this ), $custom_css );
-                // Add a css comment
-                echo sprintf( '<style>/* Start custom CSS for %s, class: %s */', $this->get_name(), $this->get_unique_selector() ) . $custom_css . '/* End custom CSS */</style>';
-                // $post_css->get_stylesheet()->add_raw_css( $custom_css );
-            }
-        }
-        
         echo auxin_widget_recent_portfolios_tiles_carousel_callback( $args );
     }
 
