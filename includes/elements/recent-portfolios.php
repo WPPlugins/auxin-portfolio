@@ -548,7 +548,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
             ),
             array(
                 'heading'           => __('Transition duration on reveal','auxin-portfolio' ),
-                'description'       => __('The transition duration while the element is going to be appeared (milliseconds).'),
+                'description'       => __('The transition duration while the element is going to be displayed (milliseconds).'),
                 'param_name'        => 'reveal_transition_duration',
                 'type'              => 'textfield',
                 'value'             => '600',

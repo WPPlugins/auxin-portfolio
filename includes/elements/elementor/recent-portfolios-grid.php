@@ -417,7 +417,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
         $this->add_control(
             'filter_style',
             array(
-                'label'       => __('Filter Buttom Style', 'auxin-portfolio'),
+                'label'       => __('Filter Button Style', 'auxin-portfolio'),
                 'description' => __('Style of filter buttons.', 'auxin-portfolio' ),
                 'type'        => 'aux-visual-select',
                 'default'     => 'aux-slideup',
@@ -479,7 +479,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
             'reveal_transition_duration',
             array(
                 'label'       => __('Transition duration on reveal','auxin-portfolio' ),
-                'description' => __('The transition duration while the element is going to be appeared (milliseconds).'),
+                'description' => __('The transition duration while the element is going to be displayed (milliseconds).'),
                 'label_block' => true,
                 'type'        => Controls_Manager::NUMBER,
                 'default'     => '600'
