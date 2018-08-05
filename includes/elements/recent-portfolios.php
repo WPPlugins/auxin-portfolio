@@ -1048,7 +1048,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     }
 
     // apply boxed style to items
-    $is_boxed = in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) && ( $entry_background_color || $entry_border_color );
+    $is_boxed = in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) ;
 
     $isoxin_attrs   = 'data-lazyload="true" data-space="'.esc_attr( $space ).'" data-pagination="'. ( $paginate ? 'true' : 'false' ) . '" data-deeplink="'. ( $deeplink ? 'true' : 'false' ) . '"';
     $isoxin_attrs  .= ' data-slug="'. esc_attr( $deeplink_slug ).'" data-perpage="'.esc_attr( $perpage ).'" data-layout="'.esc_attr( $isotope_layout ).'"';
@@ -1190,11 +1190,12 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                 $item_classes  .= ' aux-ajax-item';
             }
 
+            $lightbox_attrs = 'data-elementor-open-lightbox="no" ';
             // Lightbox attributes
             if ( $show_lightbox ) {
                 $attach_id = get_post_thumbnail_id($post->ID);
                 $image_primary_meta = wp_get_attachment_metadata( $attach_id );
-                $lightbox_attrs = 'data-original-width="' . $image_primary_meta['width'] . '" data-original-height="' . $image_primary_meta['height'] . '" ' .
+                $lightbox_attrs .= 'data-original-width="' . $image_primary_meta['width'] . '" data-original-height="' . $image_primary_meta['height'] . '" ' .
                                   'data-caption="' . auxin_attachment_caption( $attach_id ) . '"';
             }
 

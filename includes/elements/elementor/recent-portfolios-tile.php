@@ -600,7 +600,7 @@ class Recent_Portfolios_Tile extends Widget_Base {
                 ),
                 'default'     => '',
                 'condition'   => array(
-                    'paginate' => 'no'
+                    'paginate!' => 'yes'
                 )
             )
         );
@@ -617,7 +617,7 @@ class Recent_Portfolios_Tile extends Widget_Base {
                     'text-arrow' => __('Text & Arrow', 'auxin-portfolio')
                 ),
                 'condition' => array(
-                    'paginate' => 'no'
+                    'paginate!' => 'yes'
                 )
             )
         );

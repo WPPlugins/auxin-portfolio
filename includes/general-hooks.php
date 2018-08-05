@@ -1840,14 +1840,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'id'          => 'portfolio_index_template_type',
         'section'     => 'portfolio-section-archive',
         'dependency'  => array(),
-        'transport'   => 'postMessage',
-        'partial'     => array(
-            'selector'              => '.post-type-archive-portfolio .aux-archive .content',
-            'container_inclusive'   => false,
-            'render_callback'       => function(){
-                auxpfo_get_template_part( 'theme-parts/loop', 'portfolio' );
-            }
-        ),
+        'transport'   => 'refresh',
         'choices'     => array(
              // default template
             'grid-1'        => array(

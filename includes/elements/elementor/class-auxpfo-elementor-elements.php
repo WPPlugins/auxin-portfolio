@@ -173,6 +173,10 @@ final class Elements {
             'file'  => $this->dir_path . '/recent-portfolios-tile-carousel.php',
             'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Tile_Carousel_Carousel'
         );
+        $widgets['450'] = array(
+            'file'  => $this->dir_path . '/recent-portfolios-grid-carousel.php',
+            'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Grid_Carousel'
+        );
 
         return $widgets;
     }

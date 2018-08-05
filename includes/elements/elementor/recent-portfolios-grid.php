@@ -582,7 +582,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
                 ),
                 'default'     => '',
                 'condition'   => array(
-                    'paginate' => 'no'
+                    'paginate!' => 'yes'
                 )
             )
         );
@@ -599,7 +599,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
                     'text-arrow' => __('Text & Arrow', 'auxin-portfolio')
                 ),
                 'condition' => array(
-                    'paginate' => 'no'
+                    'paginate!' => 'yes'
                 )
             )
         );
@@ -955,6 +955,78 @@ class Recent_Portfolios_Grid extends Widget_Base {
 
         $this->end_controls_section();
 
+
+        /*  Wrapper Section
+        /*-------------------------------------*/
+
+        $this->start_controls_section(
+            'wrapper_style_section',
+            array(
+                'label'      => __( 'Wrapper', 'auxin-portfolio' ),
+                'tab'        => Controls_Manager::TAB_STYLE,
+            )
+        );
+
+        $this->add_responsive_control(
+            'wrapper_padding',
+            array(
+                'label'      => __( 'Padding', 'auxin-portfolio' ),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => array( 'px', '%' ),
+                'selectors'  => array(
+                    '{{WRAPPER}} .entry-main' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                )
+            )
+        );
+
+        $this->add_responsive_control(
+            'item_margin_bottom',
+            array(
+                'label' => __( 'Item Bottom space', 'auxin-portfolio' ),
+                'type'  => Controls_Manager::SLIDER,
+                'range' => array(
+                    'px' => array(
+                        'max' => 100
+                    )
+                ),
+				'default' => array(
+					'unit' => 'px',
+					'size' => 30,
+                ),
+                'selectors' => array(
+                    '{{WRAPPER}} .aux-iso-item' => 'margin-bottom: {{SIZE}}{{UNIT}} !important;'
+                ),
+            )
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            array(
+                'name' => 'entry_box_bg_color',
+                'label' => __( 'Entry Box Background', 'auxin-portfolio' ),
+                'types' => array( 'classic'),
+                'condition'    => array(
+                    'item_style' => array('classic', 'classic-lightbox', 'classic-lightbox-boxed'),
+                ),
+                'selector' => '{{WRAPPER}} .entry-main',
+            )
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            array(
+                'name' => 'entry_box_border_color',
+                'label' => __( 'Entry Box Border Color', 'auxin-portfolio' ),
+                'condition'    => array(
+                    'item_style' => array('classic', 'classic-lightbox', 'classic-lightbox-boxed'),
+                ),
+                'selector' => '{{WRAPPER}} .entry-main',
+            )
+        );
+
+
+        $this->end_controls_section();
+
         // Auxin hook for registering general controls
         do_action( 'auxin/elementor/register_controls', $this );
     }
@@ -972,42 +1044,43 @@ class Recent_Portfolios_Grid extends Widget_Base {
         $settings = $this->get_settings_for_display();
 
         $args = array(
-            'cat'                         => $settings['cat'],
-            'num'                         => auxin_get_control_size( $settings['num'] ),
-            'only_posts__in'              => $settings['only_posts__in'],
-            'include'                     => $settings['include'],
-            'exclude'                     => $settings['exclude'],
-            'offset'                      => auxin_get_control_size( $settings['offset'] ),
-            'order_by'                    => $settings['order_by'],
-            'order'                       => $settings['order'],
-            'exclude_without_media'       => $settings['exclude_without_media'],
-            'display_like'                => $settings['display_like'],
-            'deeplink'                    => $settings['deeplink'],
-            'deeplink_slug'               => $settings['deeplink_slug'],
-            'show_filters'                => $settings['show_filters'],
-            'filter_by'                   => $settings['filter_by'],
-            'filter_style'                => $settings['filter_style'],
-            'filter_align'                => $settings['filter_align'],
-            'reveal_transition_duration'  => auxin_get_control_size( $settings['reveal_transition_duration'] ),
-            'reveal_between_delay'        => auxin_get_control_size( $settings['reveal_between_delay'] ),
-            'hide_transition_duration'    => auxin_get_control_size( $settings['hide_transition_duration'] ),
-            'hide_between_delay'          => auxin_get_control_size( $settings['hide_between_delay'] ),
+            'cat'                        => $settings['cat'],
+            'num'                        => auxin_get_control_size( $settings['num'] ),
+            'only_posts__in'             => $settings['only_posts__in'],
+            'include'                    => $settings['include'],
+            'exclude'                    => $settings['exclude'],
+            'offset'                     => auxin_get_control_size( $settings['offset'] ),
+            'order_by'                   => $settings['order_by'],
+            'order'                      => $settings['order'],
+            'exclude_without_media'      => $settings['exclude_without_media'],
+            'display_like'               => $settings['display_like'],
+            'deeplink'                   => $settings['deeplink'],
+            'deeplink_slug'              => $settings['deeplink_slug'],
+            'show_filters'               => $settings['show_filters'],
+            'filter_by'                  => $settings['filter_by'],
+            'filter_style'               => $settings['filter_style'],
+            'filter_align'               => $settings['filter_align'],
+            'reveal_transition_duration' => auxin_get_control_size( $settings['reveal_transition_duration'] ),
+            'reveal_between_delay'       => auxin_get_control_size( $settings['reveal_between_delay'] ),
+            'hide_transition_duration'   => auxin_get_control_size( $settings['hide_transition_duration'] ),
+            'hide_between_delay'         => auxin_get_control_size( $settings['hide_between_delay'] ),
 
-            'item_style'                  => $settings['item_style'],
+            'item_style'                 => $settings['item_style'],
 
-            'paginate'                    => $settings['paginate'],
-            'perpage'                     => $settings['perpage'],
-            'show_title'                  => $settings['display_title'],
-            'show_info'                   => $settings['show_info'],
-            'image_aspect_ratio'          => $settings['image_aspect_ratio'],
-            'space'                       => auxin_get_control_size( $settings['space'] ),
-            'desktop_cnum'                => $settings['columns'],
-            'tablet_cnum'                 => $settings['columns_tablet'],
-            'phone_cnum'                  => $settings['columns_mobile'],
-            'layout'                      => 'grid',
+            'paginate'                   => $settings['paginate'],
+            'perpage'                    => $settings['perpage'],
+            'show_title'                 => $settings['display_title'],
+            'show_info'                  => $settings['show_info'],
+            'image_aspect_ratio'         => $settings['image_aspect_ratio'],
+            'space'                      => auxin_get_control_size( $settings['space'] ),  
+            'desktop_cnum'               => $settings['columns'],
+            'tablet_cnum'                => $settings['columns_tablet'],
+            'phone_cnum'                 => $settings['columns_mobile'],
+            'layout'                     => 'grid',
 
-            'loadmore_type'               => $settings['loadmore_type'],
-            'loadmore_label'              => $settings['loadmore_label']
+            'loadmore_type'              => $settings['loadmore_type'],
+            'loadmore_label'             => $settings['loadmore_label'],
+
         );
 
         echo auxin_widget_recent_portfolios_grid_callback( $args );

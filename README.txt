@@ -7,7 +7,7 @@ Tags: phlox, gallery, elementor, siteorigin, portfolio, averta, auxin, fullwidth
 Requires PHP: 5.4
 Requires at least: 4.6
 Tested up to: 4.9.7
-Stable tag: 1.6.8
+Stable tag: 1.6.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -136,6 +136,9 @@ Bugs can be reported in our [support forums](http://support.averta.net/en/item/p
 
 == Changelog ==
 
+= Version 1.6.9 / (31.07.2018) =
+- [Fix]: Minor bugs fixed.
+
 = Version 1.6.7 / (05.07.2018) =
 - [New]: Adding custom CSS field to elementor elements.
 - [Fix]: Minor bugs fixed.
@@ -222,6 +225,5 @@ Bugs can be reported in our [support forums](http://support.averta.net/en/item/p
 
 == Upgrade Notice ==
 
-= 1.6.7 =
-- [New]: Adding custom CSS field to elementor elements.
+= 1.6.9 =
 - [Fix]: Minor bugs fixed.
