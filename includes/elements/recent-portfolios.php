@@ -1048,7 +1048,11 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     }
 
     // apply boxed style to items
-    $is_boxed = in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) ;
+    if( ! empty( $called_from ) && 'elementor' == $called_from ){
+        $is_boxed = false;
+    } else {
+        $is_boxed = in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) && ( $entry_background_color || $entry_border_color );
+    }
 
     $isoxin_attrs   = 'data-lazyload="true" data-space="'.esc_attr( $space ).'" data-pagination="'. ( $paginate ? 'true' : 'false' ) . '" data-deeplink="'. ( $deeplink ? 'true' : 'false' ) . '"';
     $isoxin_attrs  .= ' data-slug="'. esc_attr( $deeplink_slug ).'" data-perpage="'.esc_attr( $perpage ).'" data-layout="'.esc_attr( $isotope_layout ).'"';

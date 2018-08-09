@@ -1058,7 +1058,9 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             'desktop_cnum'               => $settings['columns'],
             'tablet_cnum'                => $settings['columns_tablet'],
             'phone_cnum'                 => $settings['columns_mobile'],
+
             'layout'                     => 'masonry',
+            'called_from'                => 'elementor',
 
             'loadmore_type'              => $settings['loadmore_type'],
             'loadmore_label'             => $settings['loadmore_label'],

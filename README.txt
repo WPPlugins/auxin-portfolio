@@ -6,8 +6,8 @@ License URI: http://www.gnu.org/licenses/gpl.html
 Tags: phlox, gallery, elementor, siteorigin, portfolio, averta, auxin, fullwidth, masonry, timeline, projects, showcase, minimal, wix, flat
 Requires PHP: 5.4
 Requires at least: 4.6
-Tested up to: 4.9.7
-Stable tag: 1.6.9
+Tested up to: 4.9.8
+Stable tag: 1.7.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -136,7 +136,7 @@ Bugs can be reported in our [support forums](http://support.averta.net/en/item/p
 
 == Changelog ==
 
-= Version 1.6.9 / (31.07.2018) =
+= Version 1.7.0 / (09.08.2018) =
 - [Fix]: Minor bugs fixed.
 
 = Version 1.6.7 / (05.07.2018) =

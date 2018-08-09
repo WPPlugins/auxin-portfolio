@@ -1072,11 +1072,13 @@ class Recent_Portfolios_Grid extends Widget_Base {
             'show_title'                 => $settings['display_title'],
             'show_info'                  => $settings['show_info'],
             'image_aspect_ratio'         => $settings['image_aspect_ratio'],
-            'space'                      => auxin_get_control_size( $settings['space'] ),  
+            'space'                      => auxin_get_control_size( $settings['space'] ),
             'desktop_cnum'               => $settings['columns'],
             'tablet_cnum'                => $settings['columns_tablet'],
             'phone_cnum'                 => $settings['columns_mobile'],
+
             'layout'                     => 'grid',
+            'called_from'                => 'elementor',
 
             'loadmore_type'              => $settings['loadmore_type'],
             'loadmore_label'             => $settings['loadmore_label'],
