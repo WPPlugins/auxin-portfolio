@@ -76,20 +76,17 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
 
     ob_start();
 
-    if( gettype( $cat ) === "string" ) {
-        if( empty( $cat ) || $cat == " " ) {
-            $tax_args = array();
-        } else {
-            $tax_args = array(
-                array(
-                    'taxonomy' => 'portfolio-cat',
-                    'field'    => 'term_id',
-                    'terms'    => explode( ",", $cat)
-                )
-            );
-        }
+    if( empty( $cat ) || $cat == " " || ( is_array( $cat ) && in_array( " ", $cat ) ) ) {
+        $tax_args = array();
+    } else {
+        $tax_args = array(
+            array(
+                'taxonomy' => 'portfolio-cat',
+                'field'    => 'term_id',
+                'terms'    => ! is_array( $cat ) ? explode( ",", $cat ) : $cat
+            )
+        );
     }
-
 
     global $wp_query;
 

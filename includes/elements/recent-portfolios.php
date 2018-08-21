@@ -908,20 +908,17 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
 
     ob_start();
 
-    if( gettype( $cat ) === "string" ) {
-        if( empty( $cat ) || $cat == " " ) {
-            $tax_args = array();
-        } else {
-            $tax_args = array(
-                array(
-                    'taxonomy' => 'portfolio-cat',
-                    'field'    => 'term_id',
-                    'terms'    => explode( ",", $cat)
-                )
-            );
-        }
+    if( empty( $cat ) || $cat == " " || ( is_array( $cat ) && in_array( " ", $cat ) ) ) {
+        $tax_args = array();
+    } else {
+        $tax_args = array(
+            array(
+                'taxonomy' => 'portfolio-cat',
+                'field'    => 'term_id',
+                'terms'    => ! is_array( $cat ) ? explode( ",", $cat ) : $cat
+            )
+        );
     }
-
 
     global $wp_query;
 
@@ -1093,7 +1090,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
                             $cat = array( $cat );
                         }
 
-                        if ( ( empty( $cat ) || $cat == " " ) || in_array( $term->term_id, $cat ) ) {
+                        if ( ( empty( $cat ) || $cat == " " || ( is_array( $cat ) && in_array( " ", $cat ) ) ) || in_array( $term->term_id, $cat ) ) {
                             $list_output .= '<li data-filter="'.$term->slug.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
                         }
                     } else {
