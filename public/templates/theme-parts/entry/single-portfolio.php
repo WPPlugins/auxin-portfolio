@@ -40,7 +40,6 @@
             $header_styles          = in_array( $info_pos, array('right', 'left') ) ? '' : $header_styles ;
 
             // Meta data options -----------------------------
-
             if( $display_cat ) {
                 // get portfolio categories
                 $tax_name = 'portfolio-cat';
@@ -67,7 +66,7 @@
             // print the portfolio metadata
             $metafields = json_decode( auxin_get_option( 'portfolio_metadata_list_1' ), true );
 
-            if (is_array( $metafields ) && !array_filter($metafields) ) {
+            if ( is_array( $metafields ) && ! empty( $metafields ) ) {
                     $display_metafields = true;
             } else { $display_metafields = false; }
 

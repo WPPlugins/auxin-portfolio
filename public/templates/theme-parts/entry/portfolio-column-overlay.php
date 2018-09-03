@@ -1,9 +1,9 @@
  <?php
     $tile_skin_scheme =  ! isset( $tile_skin ) || 'darken' === $tile_skin  ? 'aux-white' : 'aux-black';
     $tile_skin_hover  =  ! isset( $tile_skin ) || 'darken' === $tile_skin  ? 'aux-black' : 'aux-white';
-
+    
     // validate the boolean variables
-    $show_title = auxin_is_true( $show_title );
+    $show_title = auxin_is_true( $display_title );
     $show_info  = auxin_is_true( $show_info );
 ?>
                         <article <?php post_class( 'aux-item-overlay' . ' ' . $hover_classes . '  ' . $item_inner_classes ); ?> >
@@ -35,31 +35,32 @@
 
                                     </div>
                                     <?php } ?>
-
                                     <?php if( $show_title || $show_info ) { ?>
                                     <div class="entry-main">
 
-                                        <?php if( $show_title ) { ?>
-                                        <h3 class="aux-portfolio-item-title aux-hover-move-up">
+                                    <?php if( $show_title ) { ?>
+                                    <header class="entry-header">
+                                        <h3 class="entry-title aux-hover-move-up">
                                             <a href="<?php echo !empty( $the_link ) ? $the_link : get_permalink(); ?>">
                                                 <?php echo !empty( $the_name ) ? $the_name : get_the_title(); ?>
                                             </a>
                                         </h3>
-                                        <?php } ?>
-
-                                        <?php if( $show_info ) { ?>
-                                            <div class="entry-tax aux-hover-move-up aux-delay-1x">
-                                                <?php // the_category(' '); we can use this template tag, but customizable way is needed! ?>
-                                                <?php $tax_name = 'portfolio-cat';
-                                                      if( $cat_terms = wp_get_post_terms( $post->ID, $tax_name ) ){
-                                                          foreach( $cat_terms as $term ){
-                                                              echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
-                                                          }
-                                                      }
-                                                ?>
-                                            </div>
-                                        <?php } ?>
-
+                                    </header>
+                                    <?php } ?>
+                                    <?php if( $show_info ) { ?>
+                                    <div class="entry-info aux-hover-move-up aux-delay-1x">
+                                        <span class="entry-tax">
+                                            <?php // the_category(' '); we can use this template tag, but customizable way is needed! ?>
+                                            <?php $tax_name = 'portfolio-cat';
+                                                if( $cat_terms = wp_get_post_terms( $post->ID, $tax_name ) ){
+                                                    foreach( $cat_terms as $term ){
+                                                        echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
+                                                    }
+                                                }
+                                            ?>
+                                        </span>
+                                    </div>
+                                    <?php } ?>
                                     </div>
                                     <?php } ?>
                             </div>

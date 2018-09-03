@@ -640,7 +640,7 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
                 'label' => __( 'Color', 'auxin-portfolio' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => array(
-                    '{{WRAPPER}} .aux-portfolio-item-title a, {{WRAPPER}} .entry-title a' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .entry-header .entry-title a' => 'color: {{VALUE}};',
                 )
             )
         );
@@ -660,7 +660,7 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
                 'label' => __( 'Color', 'auxin-portfolio' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => array(
-                    '{{WRAPPER}} .aux-portfolio-item-title a:hover, {{WRAPPER}} .entry-title a:hover' => 'color:{{VALUE}};',
+                    '{{WRAPPER}} .entry-header .entry-title a:hover' => 'color:{{VALUE}};',
                 )
             )
         );
@@ -674,7 +674,7 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
             array(
                 'name' => 'title_typography',
                 'scheme' => Scheme_Typography::TYPOGRAPHY_1,
-                'selector' => '{{WRAPPER}} .aux-portfolio-item-title, {{WRAPPER}} .entry-title'
+                'selector' => '{{WRAPPER}} .entry-header .entry-title a'
             )
         );
 
@@ -689,7 +689,7 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
                     ),
                 ),
                 'selectors' => array(
-                    '{{WRAPPER}} .aux-portfolio-item-title, {{WRAPPER}} .entry-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .entry-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
                 )
             )
         );

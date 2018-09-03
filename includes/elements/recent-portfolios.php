@@ -65,7 +65,10 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'class'             => 'cat',
                 'value'             => ' ', // should use the taxonomy name
                 'admin_label'       => false,
-                'dependency'        => '',
+                'dependency'        => array(
+                    'element'       => 'filter_by',
+                    'value'         => array( 'portfolio-cat' )
+                ),
                 'weight'            => '',
                 'group'             => 'Query',
                 'edit_field_class'  => ''
@@ -412,31 +415,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                     'overlay-lightbox-boxed' =>  __('Overlay title with lightbox style 2', 'auxin-portfolio' ),
                 )
             ),
-            array(
-                'heading'           => __('Insert portfolio title','auxin-portfolio' ),
-                'description'       => '',
-                'param_name'        => 'show_title',
-                'type'              => 'aux_switch',
-                'value'             => '1',
-                'class'             => '',
-                'admin_label'       => false,
-                'dependency'        => '',
-                'weight'            => '',
-                'group'             => '',
-                'edit_field_class'  => ''
-            ),
-            array(
-                'heading'           => __('Insert portfolio meta','auxin-portfolio' ),
-                'description'       => '',
-                'param_name'        => 'show_info',
-                'type'              => 'aux_switch',
-                'value'             => '1',
-                'class'             => '',
-                'admin_label'       => false,
-                'weight'            => '',
-                'group'             => '',
-                'edit_field_class'  => ''
-            ),
+
             array(
                 'heading'           => __('Show filters','auxin-portfolio' ),
                 'description'       => '',
@@ -473,7 +452,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'heading'           => __('Filter Control Alignment', 'auxin-portfolio'),
                 'param_name'        => 'filter_align',
                 'type'              => 'aux_visual_select',
-                'def_value'         => 'aux-center',
+                'def_value'         => 'aux-left',
                 'holder'            => '',
                 'choices'           => array(
                     'aux-left'      => array(
@@ -502,7 +481,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'description'       => __('Style of filter buttons.', 'auxin-portfolio' ),
                 'param_name'        => 'filter_style',
                 'type'              => 'aux_visual_select',
-                'def_value'         => 'aux-slideup',
+                'def_value'         => 'slideup',
                 'holder'            => '',
                 'dependency'        => array(
                     'element'       => 'show_filters',
@@ -512,36 +491,36 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'group'             => 'Filter',
                 'edit_field_class'  => '',
                 'choices'           => array(
-                    'aux-slideup'      => array(
+                    'slideup'      => array(
                         'label'     => __('Slide up' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterSlideUp2.webm webm'
                     ),
-                    'aux-fill'    => array(
+                    'fill'    => array(
                         'label'     => __('Fill' , 'auxin-portfolio'),
                         'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterFill.webm webm'
                     ),
-                    'aux-cube'     => array(
+                    'cube'     => array(
                         'label'     => __('Cube' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterCube.webm webm'
                     ),
-                    'aux-underline'     => array(
+                    'underline'     => array(
                         'label'     => __('Underline' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.mp4 mp4'
                     ),
-                    'aux-overlay'    => array(
+                    'overlay'    => array(
                         'label'     => __('Float frame' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterFloatFrame.webm webm'
                     ),
-                    'aux-bordered'     => array(
+                    'bordered'     => array(
                         'label'     => __('Borderd' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterBordered.mp4 mp4'
                     ),
-                    'aux-overlay aux-underline-anim'     => array(
+                    'underline-anim'     => array(
                         'label'     => __('Float underline' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.webm webm'
                     ),
-                    'aux-dropdown-filter'     => array(
-                        'label'     => __('DropDown' , 'auxin-portfolio'),
+                    'dropdown'     => array(
+                        'label'     => __('Dropdown' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.webm webm'
                     ),
                 ),
@@ -595,52 +574,6 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'edit_field_class'  => ''
             ),
             array(
-                'heading'           => __('Display like button','auxin-portfolio' ),
-                'description'       => sprintf(__('Enable it to display %s like button%s on gride template blog. Please note WP Ulike plugin needs to be activaited to use this option.', 'auxin-portfolio'), '<strong>', '</strong>'),
-                'param_name'        => 'display_like',
-                'type'              => 'aux_switch',
-                'value'             => '1',
-                'holder'            => '',
-                'class'             => 'display_like',
-                'admin_label'       => false,
-                'dependency'        => array(
-                    'element'       => 'item_style',
-                    'value'         => array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' )
-                ),
-                'weight'            => '',
-                'group'             => '',
-                'edit_field_class'  => ''
-            ),
-            array(
-                'heading'           => __('Deeplink', 'auxin-portfolio' ),
-                'description'       => __('Enables the deeplink feature, it updates URL based on page and filter status.', 'auxin-portfolio' ),
-                'param_name'        => 'deeplink',
-                'type'              => 'aux_switch',
-                'value'             => '0',
-                'class'             => '',
-                'admin_label'       => false,
-                'weight'            => '',
-                'group'             => '',
-                'edit_field_class'  => ''
-            ),
-            array(
-                'heading'           => __('Deeplink slug', 'auxin-portfolio' ),
-                'description'       => __('Specifies the deeplink slug value in address bar.', 'auxin-portfolio' ),
-                'param_name'        => 'deeplink_slug',
-                'type'              => 'textfield',
-                'value'             => uniqid('portfolio-'),
-                'holder'            => '',
-                'class'             => '',
-                'admin_label'       => false,
-                'dependency'        => array(
-                    'element'       => 'deeplink',
-                    'value'         => '1'
-                ),
-                'weight'            => '',
-                'group'             => '' ,
-                'edit_field_class'  => ''
-            ),
-            array(
                 'heading'           => __('Paginate','auxin-portfolio' ),
                 'description'       => __('Paginates the portfolio items', 'auxin-portfolio' ),
                 'param_name'        => 'paginate',
@@ -649,7 +582,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'class'             => '',
                 'admin_label'       => false,
                 'weight'            => '',
-                'group'             => '',
+                'group'             => 'Paginate',
                 'edit_field_class'  => ''
             ),
             array(
@@ -665,7 +598,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                     'value'         => '1'
                 ),
                 'weight'            => '',
-                'group'             => '',
+                'group'             => 'Paginate',
                 'edit_field_class'  => ''
             ),
             array(
@@ -805,6 +738,77 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'edit_field_class'  => ''
             ),
             array(
+                'heading'           => __('Insert portfolio title','auxin-portfolio' ),
+                'description'       => '',
+                'param_name'        => 'display_title',
+                'type'              => 'aux_switch',
+                'value'             => '1',
+                'class'             => '',
+                'admin_label'       => false,
+                'dependency'        => '',
+                'weight'            => '',
+                'group'             => 'Layout',
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Insert portfolio meta','auxin-portfolio' ),
+                'description'       => '',
+                'param_name'        => 'show_info',
+                'type'              => 'aux_switch',
+                'value'             => '1',
+                'class'             => '',
+                'admin_label'       => false,
+                'weight'            => '',
+                'group'             => 'Layout',
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Display like button','auxin-portfolio' ),
+                'description'       => sprintf(__('Enable it to display %s like button%s on gride template blog. Please note WP Ulike plugin needs to be activaited to use this option.', 'auxin-portfolio'), '<strong>', '</strong>'),
+                'param_name'        => 'display_like',
+                'type'              => 'aux_switch',
+                'value'             => '1',
+                'holder'            => '',
+                'class'             => 'display_like',
+                'admin_label'       => false,
+                'dependency'        => array(
+                    'element'       => 'item_style',
+                    'value'         => array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' )
+                ),
+                'weight'            => '',
+                'group'             => 'Layout',
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Deeplink', 'auxin-portfolio' ),
+                'description'       => __('Enables the deeplink feature, it updates URL based on page and filter status.', 'auxin-portfolio' ),
+                'param_name'        => 'deeplink',
+                'type'              => 'aux_switch',
+                'value'             => '0',
+                'class'             => '',
+                'admin_label'       => false,
+                'weight'            => '',
+                'group'             => 'Layout',
+                'edit_field_class'  => ''
+            ),
+            array(
+                'heading'           => __('Deeplink slug', 'auxin-portfolio' ),
+                'description'       => __('Specifies the deeplink slug value in address bar.', 'auxin-portfolio' ),
+                'param_name'        => 'deeplink_slug',
+                'type'              => 'textfield',
+                'value'             => uniqid('portfolio-'),
+                'holder'            => '',
+                'class'             => '',
+                'admin_label'       => false,
+                'dependency'        => array(
+                    'element'       => 'deeplink',
+                    'value'         => '1'
+                ),
+                'weight'            => '',
+                'group'             => 'Layout' ,
+                'edit_field_class'  => ''
+            ),
+            array(
                 'heading'           => __('Extra class name','auxin-portfolio' ),
                 'description'       => __('If you wish to style particular content element differently, then use this field to add a class name and then refer to it in your css file.', 'auxin-portfolio' ),
                 'param_name'        => 'extra_classes',
@@ -848,7 +852,6 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         'exclude'                     => '', // exclude these post IDs from result. array or string comma separated
         'posts_per_page'              => -1,
         'offset'                      => '',
-        'paged'                       => '',
         'order_by'                    => 'date',
         'order'                       => 'DESC',
         'exclude_without_media'       => 0,
@@ -870,7 +873,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         'entry_border_color'          => '',
         'paginate'                    => 1,
         'perpage'                     => 10,
-        'show_title'                  => 1,
+        'display_title'               => true,
         'show_info'                   => 1,
         'image_aspect_ratio'          => 0.75,
         'space'                       => 30,
@@ -878,18 +881,22 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
         'tablet_cnum'                 => 'inherit',
         'phone_cnum'                  => '1',
         'layout'                      => 'grid',
-        'tax_args'                    => '',
         'tag'                         => '',
         'extra_classes'               => '',
         'extra_column_classes'        => '',
         'custom_el_id'                => '',
+        'template_part_file'    => 'recent-portfolio',
+        'extra_template_path'   =>  AUXPFO_PUB_DIR . '/templates/elements',
         'universal_id'                => '',
+        'query_args'                  => array(),
+        'terms'                       => ' ',
         'reset_query'                 => true,
         'use_wp_query'                => false, // true to use the global wp_query, false to use internal custom query
         'wp_query_args'               => array(), // additional wp_query args
         'loadmore_type'               => '', // 'next' (more button), 'scroll', 'next-prev'
         'loadmore_label'              => 'text',
         'loadmore_per_page'           => '',
+        'term_field'                       => 'slug',
         'base'                        => 'aux_recent_portfolios_grid',
         'base_class'                  => 'aux-widget-recent-portfolios'
     );
@@ -897,360 +904,33 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     $result = auxin_get_widget_scafold( $atts, $default_atts, $shortcode_content );
     extract( $result['parsed_atts'] );
 
-    // Validate the boolean variables
-    $exclude_without_media = auxin_is_true( $exclude_without_media );
-    $display_like          = auxin_is_true( $display_like );
-    $deeplink              = auxin_is_true( $deeplink );
-    $show_filters          = auxin_is_true( $show_filters );
-    $paginate              = auxin_is_true( $paginate );
-    $show_title            = auxin_is_true( $show_title );
-    $show_info             = auxin_is_true( $show_info );
-
     ob_start();
-
-    if( empty( $cat ) || $cat == " " || ( is_array( $cat ) && in_array( " ", $cat ) ) ) {
-        $tax_args = array();
-    } else {
-        $tax_args = array(
-            array(
-                'taxonomy' => 'portfolio-cat',
-                'field'    => 'term_id',
-                'terms'    => ! is_array( $cat ) ? explode( ",", $cat ) : $cat
-            )
-        );
-    }
-
-    global $wp_query;
-
-    if( ! $use_wp_query ) {
-        // create wp_query to get latest items -----------
-        $args = array(
-            'post_type'             => 'portfolio',
-            'orderby'               => $order_by,
-            'order'                 => $order,
-            'offset'                => $offset,
-            'paged'                 => $paged,
-            'tax_query'             => $tax_args,
-            'post_status'           => 'publish',
-            'posts_per_page'        => $num ? $num : -1,
-            'ignore_sticky_posts'   => 1,
-
-            'include_posts__in'     => $include, // include posts in this list
-            'posts__not_in'         => $exclude, // exclude posts in this list
-            'posts__in'             => $only_posts__in, // only posts in this list
-
-            'exclude_without_media' => $exclude_without_media
-        );
-
-        // ---------------------------------------------------------------------
-
-        // add the additional query args if available
-        if( $wp_query_args ){
-            $args = wp_parse_args( $args, $wp_query_args );
-        }
-
-        // pass the args through the auxin query parser
-        $wp_query = new WP_Query( auxin_parse_query_args( $args ) );
-    }
-
-    $post_counter      = 0;
-    $items_classes     = '';
-    $isoxin_attrs      = '';
-    $item_classes      = '';
-    $isotope_id        = uniqid();
-    $phone_break_point = 767;
-    $crop              = true;
-    $isotope_layout     = 'fitRows';
-    $is_tiles          = 'tiles' == $layout;
-
+    
     // widget header ------------------------------
     echo $result['widget_header'];
     echo $result['widget_title'];
 
-    if ( 'masonry' == $layout ) {
-        $crop = false;
-        $isotope_layout = 'masonry';
-    } elseif ( $is_tiles ) {
-        // in tiles we use tiles_item_style instead
-        $item_style = $tiles_item_style;
-        $isotope_layout = 'packery';
-        $space = 0;
-    }
-
-    // check item style and define related variables
-    switch ( $item_style ) {
-        case 'classic-lightbox':
-            $frame_effect_classes = 'aux-frame-darken aux-frame-zoom';
-            $hover_classes = 'aux-hover-active aux-hover-twoway';
-            $show_lightbox = true;
-            $template_file = 'column';
-            break;
-        case 'classic-lightbox-boxed':
-            $frame_effect_classes = 'aux-frame-boxed-darken aux-frame-zoom';
-            $hover_classes = 'aux-hover-active aux-hover-twoway';
-            $show_lightbox = true;
-            $template_file = 'column';
-            break;
-        case 'overlay':
-            $frame_effect_classes = 'aux-frame-darken aux-frame-zoom';
-            $hover_classes = 'aux-hover-active';
-            $show_lightbox = false;
-            $template_file = 'column-overlay';
-            break;
-        case 'overlay-boxed':
-            $frame_effect_classes = 'aux-frame-boxed-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
-            $hover_classes = 'aux-hover-active';
-            $show_lightbox = false;
-            $template_file = 'column-overlay';
-            break;
-        case 'overlay-lightbox':
-            $frame_effect_classes = 'aux-frame-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
-            $hover_classes = 'aux-hover-active aux-hover-twoway';
-            $show_lightbox = true;
-            $template_file = 'column-overlay';
-            break;
-        case 'overlay-lightbox-boxed':
-            $frame_effect_classes = 'aux-frame-boxed-darken' . ( $is_tiles ? '' : ' aux-frame-zoom');
-            $hover_classes = 'aux-hover-active aux-hover-twoway';
-            $show_lightbox = true;
-            $template_file = 'column-overlay';
-            break;
-        default:
-            $frame_effect_classes = '';
-            $hover_classes = '';
-            $show_lightbox = false;
-            $template_file = 'column';
-    }
-
-        // generate columns class
-    if ( $is_tiles ) {
-        $items_classes = 'aux-tiles-layout aux-ajax-view aux-isotope-animated aux-portfolio-columns';
-        $column_media_width = auxin_get_content_column_width( 4, $space, $content_width );
-    } else {
-        $tablet_cnum = ('inherit' == $tablet_cnum  ) ? $desktop_cnum : $tablet_cnum ;
-        // $tablet_cnum = 'inherit' != $tablet_cnum ? $tablet_cnum : $desktop_cnum;
-        // $phone_cnum  = 'inherit' != $phone_cnum  ? $phone_cnum : $tablet_cnum;
-
-        $items_classes = 'aux-isotope-layout aux-ajax-view aux-layout-grid aux-isotope-animated aux-no-gutter aux-portfolio-columns aux-row';
-        $items_classes .= ' aux-de-col' . $desktop_cnum;
-        $items_classes .= ' aux-tb-col' . $tablet_cnum;
-        $items_classes .= ' aux-mb-col' . $phone_cnum;
-        $items_classes .= 'grid' === $layout ? ' aux-match-height' : '';
-        $column_media_width  = auxin_get_content_column_width( $desktop_cnum, $space, $content_width );
-        $column_media_height = 'masonry' == $layout ? 0 : $column_media_width * $image_aspect_ratio;
-    }
-
-    if ( $show_lightbox ) {
-        $items_classes .= ' aux-lightbox-gallery';
-    }
-
-    // apply boxed style to items
-    if( ! empty( $called_from ) && 'elementor' == $called_from ){
-        $is_boxed = false;
-    } else {
-        $is_boxed = in_array( $item_style, array( 'classic', 'classic-lightbox', 'classic-lightbox-boxed' ) ) && ( $entry_background_color || $entry_border_color );
-    }
-
-    $isoxin_attrs   = 'data-lazyload="true" data-space="'.esc_attr( $space ).'" data-pagination="'. ( $paginate ? 'true' : 'false' ) . '" data-deeplink="'. ( $deeplink ? 'true' : 'false' ) . '"';
-    $isoxin_attrs  .= ' data-slug="'. esc_attr( $deeplink_slug ).'" data-perpage="'.esc_attr( $perpage ).'" data-layout="'.esc_attr( $isotope_layout ).'"';
-    $isoxin_attrs  .= ' data-reveal-transition-duration="'. esc_attr( $reveal_transition_duration ).'" data-reveal-between-delay="'.esc_attr( $reveal_between_delay ).'"';
-    $isoxin_attrs  .= ' data-hide-transition-duration="'. esc_attr( $hide_transition_duration ).'" data-hide-between-delay="'.esc_attr( $hide_between_delay ).'"';
-
-    $have_posts = $wp_query->have_posts();
-
-    if( $have_posts ){
-
-        // show filters
-        if ( $show_filters && ! $skip_wrappers ) {
-
-            $terms = get_terms(
-                array(
-                    'taxonomy'   => $filter_by,
-                    'meta_query' => array(
-                        'relation' => 'OR',
-                        array(
-                            'meta_key' => 'tax_position',
-                        )
-                    ),
-                    'orderby' => 'tax_position',
-                    'hide_empty' => true
-                )
-            );
-
-
-            if ( $terms ) {
-
-                $list_output  = '<ul>';
-                $list_output .= '<li class="aux-active-item" data-filter="all"><a href="#"><span data-select="' . __('all', 'auxin-portfolio') . '">' . __('all', 'auxin-portfolio') . '</span></a></li>';
-
-                foreach ( $terms as $term ) {
-                    if( $filter_by === "portfolio-cat" ) {
-
-                        if( (! is_array( $cat) ) && !( empty( $cat ) || $cat == " " ) ) {
-                            $cat = array( $cat );
-                        }
-
-                        if ( ( empty( $cat ) || $cat == " " || ( is_array( $cat ) && in_array( " ", $cat ) ) ) || in_array( $term->term_id, $cat ) ) {
-                            $list_output .= '<li data-filter="'.$term->slug.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
-                        }
-                    } else {
-                        $list_output .= '<li data-filter="'.$term->slug.'"><a href="#"><span data-select="'.$term->name.'">'.$term->name.'</span></a></li>';
-                    }
-                }
-
-                $output_classes  = 'aux-isotope-filters aux-filters ' . $filter_style . ' ' . $filter_align . ' ';
-                $output_classes .= 'aux-dropdown-filter' != $filter_style ? 'aux-togglable ': '';
-
-                $filter_output   = '<div class="' . esc_attr( trim( $output_classes ) ) . '" data-isotope-id="' . esc_attr( $isotope_id ) . '">' ;
-                $filter_output  .= 'aux-dropdown-filter' != $filter_style ? '<div class="aux-select-overlay"></div>': '';
-                $filter_output  .= 'aux-dropdown-filter' === $filter_style ? '<span class="aux-filter-by"> ' . __('Category:', 'auxin-portfolio') . ' <span class="aux-filter-name"> ' . __('all', 'auxin-portfolio') . ' </span></span>': '';
-                $filter_output  .= $list_output . '</ul>';
-                $filter_output  .= '</div>';
-
-                echo $filter_output;
-            }
-
-        }
-
-        echo ! $skip_wrappers ? sprintf( '<div id="%s" data-element-id="%s" class="%s" %s> %s', esc_attr( $isotope_id ), esc_attr( $universal_id ), esc_attr( $items_classes ), $isoxin_attrs, '<div class="aux-items-loading"><div class="aux-loading-loop"><svg class="aux-circle" width="100%" height="100%" viewBox="0 0 42 42"><circle class="aux-stroke-bg" r="20" cx="21" cy="21" fill="none"></circle><circle class="aux-progress" r="20" cx="21" cy="21" fill="none" transform="rotate(-90 21 21)"></circle></svg></div></div>' ) : '';
-
-        while ( $wp_query->have_posts() ) {
-
-            // break the loop if it is reached to the limit
-            if ( ! $num || $post_counter < $num ) {
-                $post_counter ++;
-            } else {
-                break;
-            }
-
-            $wp_query->the_post();
-            $post = $wp_query->post;
-            $item_classes = '';
-
-            if ( $is_tiles ) {
-                $item_pattern_info = auxin_get_tile_pattern( $tile_style_pattern, $post_counter - 1, $column_media_width );
-                $post_vars = auxpfo_get_portfolio_config(
-                    $post,
+   if ( $show_filters && ! $skip_wrappers ) { 
+           
+            // Filter Markup
+            auxin_filter_output( array(
+                'taxonomy'   => $filter_by,
+                'meta_query' => array(
+                    'relation' => 'OR',
                     array(
-                        'request_from'    => 'archive',
-                        'media_width'     => $phone_break_point,
-                        'media_size'      => $item_pattern_info['size'],
-                        'upscale_image'   => true,
-                        'preloadable'     => true,
-                        'preload_preview' => false,
-                        'crop'            => true,
-                        'add_image_hw'    => true, // whether add width and height attr or not
-                        'image_sizes'     => $item_pattern_info['image_sizes'],
-                        'srcset_sizes'    => $item_pattern_info['srcset_sizes']
+                        'meta_key' => 'tax_position',
                     )
-                );
+                ),
+                'orderby' => 'tax_position',
+                'hide_empty' => true,
+                'include'    => $cat,
+                ), $filter_style, $filter_align, 'aux-ajax-filters' );
 
-                $item_classes = $item_pattern_info['classname'];
-                $item_inner_classes = 'aux-keep-aspect';
-            } else {
-                $post_vars = auxpfo_get_portfolio_config(
-                    $post,
-                    array(
-                        'request_from'    => 'archive',
-                        'media_width'     => $phone_break_point,
-                        'media_size'      => array( 'width' => $column_media_width, 'height' =>  $column_media_height ),
-                        'preloadable'     => null, // pass null to disable lazyloading while respecting the "sizes" => "auto"
-                        'preload_preview' => false,
-                        'crop'            => $crop,
-                        'add_image_hw'    => true, // whether add width and height attr or not
-                        'image_sizes'     => 'auto',
-                        'srcset_sizes'    => 'auto'
-                    )
-                );
-                $item_classes = 'aux-col';
-                $item_inner_classes = '';
-            }
-
-            unset( $post_vars['show_title'] );
-
-            extract( $post_vars );
-
-            if ( !$has_attach ) {
-                $post_counter --;
-                continue;
-            }
-
-            if ( $show_filters ) {
-                $filters = wp_get_post_terms( $post->ID, $filter_by );
-                foreach ( $filters as $filter ) {
-                    $item_classes .= ' '. $filter->slug;
-                }
-            }
-
-            // boxed appearance
-            if ( $is_boxed ) {
-                $item_classes .= ' aux-entry-boxed';
-            }
-
-            if( ! empty( $loadmore_type ) ) {
-                $item_classes  .= ' aux-ajax-item';
-            }
-
-            $lightbox_attrs = 'data-elementor-open-lightbox="no" ';
-            // Lightbox attributes
-            if ( $show_lightbox ) {
-                $attach_id = get_post_thumbnail_id($post->ID);
-                $image_primary_meta = wp_get_attachment_metadata( $attach_id );
-                $lightbox_attrs .= 'data-original-width="' . $image_primary_meta['width'] . '" data-original-height="' . $image_primary_meta['height'] . '" ' .
-                                  'data-caption="' . auxin_attachment_caption( $attach_id ) . '"';
-            }
-
-            if ( $paginate && $post_counter > $perpage ) {
-                ?><div class="aux-iso-item aux-iso-hidden aux-loading <?php echo $item_classes; ?>"><?php
-            } else {
-                ?><div class="aux-iso-item aux-loading <?php echo $item_classes; ?>"><?php
-            }
-            include auxin_get_template_file( 'theme-parts/entry/portfolio', $template_file, AUXPFO()->template_path() );
-            ?></div><?php
-        }
-
-        if( ! $skip_wrappers ) {
-            // End tag for aux-ajax-view wrapper
-            echo '</div>';
-            // Execute load more functionality
-            if( $wp_query->found_posts > $loadmore_per_page ) {
-                echo auxin_get_load_more_controller( $loadmore_type, $loadmore_label );
-            }
-
-        } else {
-            // Get post counter in the query
-            echo '<span class="aux-post-count hidden">'.$wp_query->post_count.'</span>';
-        }
-
-        if ( $is_boxed ) {
-            // Set background color style
-            $entry_background_color = $entry_background_color   ? "background-color: $entry_background_color;" : '';
-            // Set border color style
-            $entry_border_color     = $entry_border_color       ? "border-color: $entry_border_color;" : '';
-
-            if ( !empty( $entry_background_color ) || !empty( $entry_border_color ) ) {
-                echo sprintf(
-                    '<style>
-                    .page .aux-widget-recent-portfolios .entry-main  { %s %s }
-                    </style>',
-                    $entry_background_color,
-                    $entry_border_color
-                );
-            }
-        }
-
-    } // End if have_posts
-
-
-    if( $reset_query ){
-        wp_reset_query();
     }
 
-    // return false if no result found
-    if( ! $have_posts ){
-        ob_get_clean();
-        return false;
-    }
+    include_once auxin_get_template_file( $template_part_file, '', $extra_template_path );
+    echo auxin_recent_portfolio( $result['parsed_atts'] );
+    echo '<script type="text/javascript">var ' . $universal_id . 'AjaxConfig = ' . wp_json_encode( $result['parsed_atts'] ) . ';</script>';
 
     // widget footer ------------------------------
     echo $result['widget_footer'];

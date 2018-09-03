@@ -757,7 +757,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
                 'label' => __( 'Color', 'auxin-portfolio' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => array(
-                    '{{WRAPPER}} .aux-portfolio-item-title a' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .entry-header .entry-title a' => 'color: {{VALUE}};',
                 ),
                 'condition' => array(
                     'display_title' => 'yes'
@@ -783,7 +783,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
                 'label' => __( 'Color', 'auxin-portfolio' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => array(
-                    '{{WRAPPER}} .aux-portfolio-item-title a:hover' => 'color:{{VALUE}};',
+                    '{{WRAPPER}} .entry-header .entry-title a:hover' => 'color:{{VALUE}};',
                 ),
                 'condition' => array(
                     'display_title' => 'yes'
@@ -800,7 +800,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
             array(
                 'name' => 'title_typography',
                 'scheme' => Scheme_Typography::TYPOGRAPHY_1,
-                'selector' => '{{WRAPPER}} .aux-portfolio-item-title',
+                'selector' => '{{WRAPPER}} .entry-header .entry-title a',
                 'condition' => array(
                     'display_title' => 'yes'
                 )
@@ -818,7 +818,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
                     ),
                 ),
                 'selectors' => array(
-                    '{{WRAPPER}} .aux-portfolio-item-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}}  .entry-header' => 'margin-bottom: {{SIZE}}{{UNIT}};',
                 ),
                 'condition' => array(
                     'display_title' => 'yes'
@@ -1069,7 +1069,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
 
             'paginate'                   => $settings['paginate'],
             'perpage'                    => $settings['perpage'],
-            'show_title'                 => $settings['display_title'],
+        'display_title'                 => $settings['display_title'],
             'show_info'                  => $settings['show_info'],
             'image_aspect_ratio'         => $settings['image_aspect_ratio'],
             'space'                      => auxin_get_control_size( $settings['space'] ),
