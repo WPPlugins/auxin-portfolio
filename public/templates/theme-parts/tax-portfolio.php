@@ -16,6 +16,9 @@ $per_page         = get_option( 'posts_per_page' );
 
 // if template type is masonry
 if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
+    global $query_string;
+    
+    $query_string = explode( '=', $query_string );
 
      $args = array(
         'posts_per_page'              => -1,
@@ -30,6 +33,8 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
         'show_filters'                => false,
         'show_title'                  => true,
         'show_info'                   => true,
+        'filter_by'                   => $query_string[0],
+        'terms'                       => $query_string[1],
         'image_aspect_ratio'          => auxin_get_option( 'portfolio_taxonomy_image_aspect_ratio'),
         'space'                       => auxin_get_option( 'portfolio_taxonomy_grid_space') ,
         'desktop_cnum'                => auxin_get_option( 'portfolio_taxonomy_column_number' ),
@@ -68,7 +73,7 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
     $q_args = '&paged='. $paged. '&posts_per_page='. get_option( 'posts_per_page' );
 
     // query the posts
-    query_posts( $query_string . $q_args );
+    query_posts( $query_string . $q_args ); 
     // does this query has result?
     $result = have_posts();
 }

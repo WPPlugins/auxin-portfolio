@@ -16,8 +16,8 @@
                                 <?php if( $show_lightbox ) { ?>
                                 <div class="aux-overlay-content">
                                     <div class="aux-portfolio-overlay-buttons">
-                                        <div class="aux-lightbox-btn aux-hover-circle-plus aux-delay-2x">
-                                            <a href="<?php echo auxin_get_the_attachment_url( $post->ID, 'full' )?>" <?php echo $lightbox_attrs; ?> >
+                                        <div class="aux-hover-circle-plus aux-delay-2x">
+                                            <a href="<?php echo auxin_get_the_attachment_url( $post->ID, 'full' )?>" <?php echo $lightbox_attrs; ?>  class="aux-lightbox-btn">
                                                 <div class="aux-arrow-nav aux-round aux-hover-slide aux-outline aux-semi-small aux-white">
                                                     <span class="aux-overlay"></span>
                                                     <span class="aux-svg-arrow aux-medium-plus aux-white"></span>

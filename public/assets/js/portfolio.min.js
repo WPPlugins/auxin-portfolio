@@ -1,4 +1,4 @@
-/*! Auxin portfolio - v1.7.2 (2018-09-03)
+/*! Auxin portfolio - v1.7.2 (2018-09-16)
  *  All required plugins 
  *  http://averta.net/phlox/
  */

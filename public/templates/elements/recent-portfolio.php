@@ -177,15 +177,15 @@ function auxin_recent_portfolio( $args= array() ) {
 
     $wrapper_classes .= $show_lightbox ? ' aux-lightbox-gallery' : '';
 
-    if( gettype( $args['terms'] ) === "string" ) {
-        if( empty( $args['terms'] ) || $args['terms'] == " " ) {
+    if( gettype( $terms ) === "string" ) {
+        if( empty( $terms ) || $terms == " " ) {
             $tax_args = array();
         } else {
             $tax_args = array(
                 array(
                     'taxonomy' => $filter_by,
                     'field'    => 'slug',
-                    'terms'    => explode( ",", $args['terms'])
+                    'terms'    => explode( ",", $terms)
                 )
             );
         }

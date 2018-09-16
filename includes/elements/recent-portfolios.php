@@ -481,7 +481,7 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'description'       => __('Style of filter buttons.', 'auxin-portfolio' ),
                 'param_name'        => 'filter_style',
                 'type'              => 'aux_visual_select',
-                'def_value'         => 'slideup',
+                'def_value'         => 'aux-slideup',
                 'holder'            => '',
                 'dependency'        => array(
                     'element'       => 'show_filters',
@@ -491,36 +491,36 @@ function auxin_get_recent_portfolios_master_array( $master_array ) {
                 'group'             => 'Filter',
                 'edit_field_class'  => '',
                 'choices'           => array(
-                    'slideup'      => array(
+                    'aux-slideup'      => array(
                         'label'     => __('Slide up' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterSlideUp2.webm webm'
                     ),
-                    'fill'    => array(
+                    'aux-fill'    => array(
                         'label'     => __('Fill' , 'auxin-portfolio'),
                         'video_src' => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterFill.webm webm'
                     ),
-                    'cube'     => array(
+                    'aux-cube'     => array(
                         'label'     => __('Cube' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterCube.webm webm'
                     ),
-                    'underline'     => array(
+                    'aux-underline'     => array(
                         'label'     => __('Underline' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.mp4 mp4'
                     ),
-                    'overlay'    => array(
+                    'aux-overlay'    => array(
                         'label'     => __('Float frame' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterFloatFrame.webm webm'
                     ),
-                    'bordered'     => array(
+                    'aux-bordered'     => array(
                         'label'     => __('Borderd' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterBordered.mp4 mp4'
                     ),
-                    'underline-anim'     => array(
+                    'aux-overlay aux-underline-anim'     => array(
                         'label'     => __('Float underline' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.webm webm'
                     ),
-                    'dropdown'     => array(
-                        'label'     => __('Dropdown' , 'auxin-portfolio'),
+                    'aux-dropdown-filter'     => array(
+                        'label'     => __('DropDown' , 'auxin-portfolio'),
                         'video_src'     => AUXPFO_ADMIN_URL . '/assets/images/preview/FilterUnderline.webm webm'
                     ),
                 ),
@@ -910,7 +910,7 @@ function auxin_widget_recent_portfolios_grid_callback( $atts, $shortcode_content
     echo $result['widget_header'];
     echo $result['widget_title'];
 
-   if ( $show_filters && ! $skip_wrappers ) { 
+   if ( auxin_is_true($show_filters) && ! $skip_wrappers ) { 
            
             // Filter Markup
             auxin_filter_output( array(
