@@ -5,9 +5,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
  */
 
 if ( ! class_exists( 'AUXPFO' ) ) :
@@ -125,8 +125,8 @@ class AUXPFO {
 
         }
 
-        // include the template parts only on frontend or during saving the page by siteorigin page builder
-        if( ! is_admin() || ! empty( $_POST['_sopanels_nonce'] ) ){
+        // include the template parts only on frontend
+        if( ! is_admin() ){
             include 'includes/index.php';
         }
 
@@ -139,13 +139,8 @@ class AUXPFO {
     * @return void
     */
     public function init(){
-
-        // @deprecate version 5.0
-        global $wp_version;
-        if ( version_compare( $wp_version, '4.6', '<' ) ) {
-            // Load plugin text domain
-            $this->load_plugin_textdomain();
-        }
+      // Load plugin text domain
+      $this->load_plugin_textdomain();
     }
 
 

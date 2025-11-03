@@ -1,16 +1,10 @@
 <?php
 namespace Auxin\Plugin\Portfolio\Elementor\Elements;
 
-use Elementor\Plugin;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
-use Elementor\Post_CSS_File;
-use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
-use Elementor\Scheme_Color;
-use Elementor\Scheme_Typography;
-use Elementor\Utils;
-use Elementor\Control_Media;
+use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Background;
 
@@ -55,6 +49,11 @@ class Recent_Portfolios_Grid extends Widget_Base {
     public function get_title() {
         return __('Grid Portfolios', 'auxin-portfolio' );
     }
+
+    public function has_widget_inner_wrapper(): bool {
+        return true;
+    }
+
 
     /**
      * Get widget icon.
@@ -105,7 +104,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
         );
 
         // Then create a list
-        $list  = array( ' ' => __('All Categories', 'auxin-portfolio' ) ) ;
+        $list  = array();
 
         if ( ! is_wp_error( $terms ) && is_array( $terms ) ){
             foreach ( $terms as $key => $value ) {
@@ -124,7 +123,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
      * @since 1.0.0
      * @access protected
      */
-    protected function _register_controls() {
+    protected function register_controls() {
 
         /*-------------------------------------------------------------------*/
         /*  Layout TAB
@@ -182,6 +181,18 @@ class Recent_Portfolios_Grid extends Widget_Base {
         );
 
         $this->add_control(
+            'display_read_more',
+            array(
+                'label'        => __('Display Read More', 'auxin-portfolio' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'On', 'auxin-portfolio' ),
+                'label_off'    => __( 'Off', 'auxin-portfolio' ),
+                'return_value' => 'yes',
+                'default'      => 'no'
+            )
+        );
+
+        $this->add_control(
             'display_like',
             array(
                 'label'        => __('Display like button', 'auxin-portfolio' ),
@@ -217,6 +228,18 @@ class Recent_Portfolios_Grid extends Widget_Base {
             )
         );
 
+        $this->add_control(
+            'use_ajax',
+            array(
+                'label'        => __('Ajax Compatibility', 'auxin-portfolio' ),
+                'description'  => __('Using the Ajax feature Makes the performance better', 'auxin-portfolio' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'On', 'auxin-portfolio' ),
+                'label_off'    => __( 'Off', 'auxin-portfolio' ),
+                'default'      => 'no'
+            )
+        );
+
         $this->end_controls_section();
 
         /*-------------------------------------------------------------------*/
@@ -237,11 +260,11 @@ class Recent_Portfolios_Grid extends Widget_Base {
             'cat',
             array(
                 'label'       => __('Categories', 'auxin-portfolio'),
-                'description' => __('Specifies a category that you want to show posts from it.', 'auxin-portfolio' ),
+                'description' => __('Specifies a category that you want to show posts from it. In order to choose the all categories leave the field empty', 'auxin-portfolio' ),
                 'type'        => Controls_Manager::SELECT2,
                 'multiple'    => true,
                 'options'     => $this->get_terms(),
-                'default'     => array( ' ' ),
+                'default'     => array(),
             )
         );
 
@@ -388,23 +411,23 @@ class Recent_Portfolios_Grid extends Widget_Base {
         $this->add_control(
             'filter_align',
             array(
-                'label'       => __('Filter Control Alignment', 'auxin-portfolio'),
-                'description' => __('Filter by categories or tags', 'auxin-portfolio' ),
+                'label'       => __('Alignment', 'auxin-portfolio'),
+                'description' => __('Set the alignment for filters', 'auxin-portfolio' ),
                 'type'        => Controls_Manager::CHOOSE,
                 'style_items' => 'max-width:30%;',
                 'default'     => 'aux-left',
                 'options'     => array(
                     'aux-left' => array(
                         'title' => __( 'Left', 'auxin-portfolio' ),
-                        'icon'  => 'fa fa-align-left',
+                        'icon'  => 'eicon-text-align-left',
                     ),
                     'aux-center' => array(
                         'title' => __( 'Center', 'auxin-portfolio' ),
-                        'icon'  => 'fa fa-align-center',
+                        'icon'  => 'eicon-text-align-center',
                     ),
                     'aux-right' => array(
                         'title' => __( 'Right', 'auxin-portfolio' ),
-                        'icon'  => 'fa fa-align-right',
+                        'icon'  => 'eicon-text-align-right',
                     )
                 ),
                 'devices'      => array('desktop'),
@@ -421,7 +444,6 @@ class Recent_Portfolios_Grid extends Widget_Base {
                 'description' => __('Style of filter buttons.', 'auxin-portfolio' ),
                 'type'        => 'aux-visual-select',
                 'default'     => 'aux-slideup',
-                'style_items' => 'max-width:200px;',
                 'options'     => array(
                     'aux-slideup'      => array(
                         'label'     => __('Slide up' , 'auxin-portfolio'),
@@ -461,6 +483,146 @@ class Recent_Portfolios_Grid extends Widget_Base {
                 )
             )
         );
+
+        $this->start_controls_tabs( 
+            'filters_colors',
+            array(
+                'condition' => array(
+                    'filter_style!' => 'aux-dropdown-filter',
+                )
+            )
+        );
+
+        $this->start_controls_tab(
+            'filters_color_normal',
+            array(
+                'label' => __( 'Normal' , 'auxin-portfolio' )
+            )
+        );
+
+        $this->add_control(
+            'filters_color',
+            array(
+                'label' => __( 'Color', 'auxin-portfolio' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => array(
+                    '{{WRAPPER}} .aux-filters:not(.aux-slideup) li > a span, {{WRAPPER}} .aux-filters.aux-slideup li > a span:before' => 'color: {{VALUE}};',
+                )
+            )
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            array(
+                'name' => 'filters_typography',
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
+                'selector' => '{{WRAPPER}} .aux-filters li > a'
+            )
+        );
+
+        $this->add_responsive_control(
+            'filters_padding',
+            array(
+                'label'      => __( 'Padding', 'auxin-portfolio' ),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => array( 'px', '%' ),
+                'selectors'  => array(
+                    '{{WRAPPER}} .aux-filters li > a > span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                )
+            )
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'filters_color_hover',
+            array(
+                'label' => __( 'Hover' , 'auxin-portfolio' )
+            )
+        );
+
+        $this->add_control(
+            'filters_hover_color',
+            array(
+                'label' => __( 'Color', 'auxin-portfolio' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => array(
+                    '{{WRAPPER}} .aux-filters:not(.aux-slideup) li:hover > a span, {{WRAPPER}} .aux-filters.aux-slideup li:hover > a span:before' => 'color: {{VALUE}};',
+                )
+            )
+        );
+        
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            array(
+                'name' => 'filters_hover_typography',
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
+                'selector' => '{{WRAPPER}} .aux-filters li:hover > a'
+            )
+        );
+
+        $this->add_responsive_control(
+            'filters_hover_padding',
+            array(
+                'label'      => __( 'Padding', 'auxin-portfolio' ),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => array( 'px', '%' ),
+                'selectors'  => array(
+                    '{{WRAPPER}} .aux-filters li:hover > a > span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                )
+            )
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'filters_color_active',
+            array(
+                'label' => __( 'Active' , 'auxin-portfolio' )
+            )
+        );
+
+        $this->add_control(
+            'filters_active_color',
+            array(
+                'label' => __( 'Color', 'auxin-portfolio' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => array(
+                    '{{WRAPPER}} .aux-filters li > a.aux-selected span:after, {{WRAPPER}} .aux-filters:not(.aux-slideup) li > a.aux-selected span' => 'color: {{VALUE}};',
+                )
+            )
+        );
+        
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            array(
+                'name' => 'filters_active_typography',
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
+                'selector' => '{{WRAPPER}} .aux-filters li > a.aux-selected'
+            )
+        );
+
+        $this->add_responsive_control(
+            'filters_active_padding',
+            array(
+                'label'      => __( 'Padding', 'auxin-portfolio' ),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => array( 'px', '%' ),
+                'selectors'  => array(
+                    '{{WRAPPER}} .aux-filters li > a.aux-selected > span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                )
+            )
+        );
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
 
         $this->end_controls_section();
 
@@ -625,7 +787,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
             'space',
             array(
                 'label'       => __('Space', 'auxin-portfolio' ),
-                'description' => __('Specifies space between items in pixels.', 'auxin-portfolio' ),
+                'description' => __('Specifies horizontal space between items (pixel).', 'auxin-portfolio' ),
                 'label_block' => true,
                 'type'        => Controls_Manager::NUMBER,
                 'default'     => '30',
@@ -641,10 +803,26 @@ class Recent_Portfolios_Grid extends Widget_Base {
                 'type'        => Controls_Manager::SELECT,
                 'default'     => '0.75',
                 'options'     => array(
-                    '0.75' => __('Horizontal 4:3' , 'auxin-portfolio'),
-                    '0.56' => __('Horizontal 16:9', 'auxin-portfolio'),
-                    '1.00' => __('Square 1:1'     , 'auxin-portfolio'),
-                    '1.33' => __('Vertical 3:4'   , 'auxin-portfolio')
+                    '0.75'   => __('Horizontal 4 : 3' , 'auxin-portfolio'),
+                    '0.56'   => __('Horizontal 16: 9', 'auxin-portfolio'),
+                    '1.00'   => __('Square 1     : 1'     , 'auxin-portfolio'),
+                    '1.33'   => __('Vertical 3   : 4'   , 'auxin-portfolio'),
+                    'custom' => __('Custom'   , 'auxin-portfolio')
+                )
+            )
+        );
+
+        $this->add_control(
+            'image_aspect_ratio_custom',
+            array(
+                'label'       => __('Custom image aspect ratio', 'auxin-portfolio' ),
+                'label_block' => true,
+                'type'        => Controls_Manager::NUMBER,
+                'default'     => 1,
+                'min'         => 0,
+                'step'        => 0.5,
+                'condition'  => array(
+                    'image_aspect_ratio' => 'custom'
                 )
             )
         );
@@ -799,7 +977,9 @@ class Recent_Portfolios_Grid extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name' => 'title_typography',
-                'scheme' => Scheme_Typography::TYPOGRAPHY_1,
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
                 'selector' => '{{WRAPPER}} .entry-header .entry-title a',
                 'condition' => array(
                     'display_title' => 'yes'
@@ -828,6 +1008,152 @@ class Recent_Portfolios_Grid extends Widget_Base {
 
         $this->end_controls_section();
 
+        /*  Read More Section
+        /*-------------------------------------*/
+
+        $this->start_controls_section(
+            'read_more_style_section',
+            array(
+                'label'      => __( 'Read More', 'auxin-portfolio' ),
+                'tab'        => Controls_Manager::TAB_STYLE,
+                'condition' => array(
+                    "display_read_more" => 'yes'
+                ),
+            )
+        );
+
+        // Read More Text
+
+        $this->start_controls_tabs( 'read_more_colors' );
+
+        $this->start_controls_tab(
+            'read_more_color_normal',
+            array(
+                'label' => __( 'Normal' , 'auxin-portfolio' ),
+                'condition' => array(
+                    'display_read_more' => 'yes'
+                )
+            )
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            array(
+                'name' => 'read-more-background-normal',
+                'label' => __( 'Read More Background', 'auxin-portfolio' ),
+                'types' => array( 'classic', 'gradient' ),
+                'condition'    => array(
+                    'display_read_more' => 'yes'
+                ),
+                'selector' => '{{WRAPPER}} .entry-read-more span',
+            )
+        );
+
+        $this->add_control(
+            'read_more_color',
+            array(
+                'label' => __( 'Color', 'auxin-portfolio' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => array(
+                    '{{WRAPPER}} .entry-read-more a' => 'color: {{VALUE}};',
+                ),
+                'condition' => array(
+                    'display_read_more' => 'yes'
+                )
+            )
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'read_more_color_hover',
+            array(
+                'label' => __( 'Hover' , 'auxin-portfolio' ),
+                'condition' => array(
+                    'display_read_more' => 'yes'
+                )
+            )
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            array(
+                'name' => 'read-more-background-hover',
+                'label' => __( 'Read More Background', 'auxin-portfolio' ),
+                'types' => array( 'classic', 'gradient' ),
+                'condition'    => array(
+                    'display_read_more' => 'yes'
+                ),
+                'selector' => '{{WRAPPER}} .entry-read-more span:hover',
+            )
+        );
+
+        $this->add_control(
+            'read_more_hover_color',
+            array(
+                'label' => __( 'Color', 'auxin-portfolio' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => array(
+                    '{{WRAPPER}} .entry-read-more a:hover' => 'color:{{VALUE}};',
+                ),
+                'condition' => array(
+                    'display_read_more' => 'yes'
+                )
+            )
+        );
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            array(
+                'name' => 'read_more_typography',
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
+                'selector' => '{{WRAPPER}} .entry-read-more a',
+                'condition' => array(
+                    'display_read_more' => 'yes'
+                )
+            )
+        );
+
+        $this->add_responsive_control(
+            'read_more_padding',
+            array(
+                'label'      => __( 'Padding', 'auxin-portfolio' ),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => array( 'px', '%' ),
+                'selectors'  => array(
+                    '{{WRAPPER}} .entry-read-more span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                )
+            )
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            array(
+                'name' => 'read_more_border',
+                'label' => __( 'Read More Border', 'auxin-portfolio' ),
+                'selector' => '{{WRAPPER}} .entry-read-more span',
+            )
+        );
+
+        $this->add_responsive_control(
+            'read_more_border_radius',
+            array(
+                'label'      => __( 'Border Radius', 'auxin-portfolio' ),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => array( 'px', '%' ),
+                'selectors'  => array(
+                    '{{WRAPPER}} .entry-read-more span' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+                )
+            )
+        );
+
+        $this->end_controls_section();
 
         /*  Categories Section
         /*-------------------------------------*/
@@ -910,7 +1236,9 @@ class Recent_Portfolios_Grid extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name'      => 'info_typography',
-                'scheme'    => Scheme_Typography::TYPOGRAPHY_1,
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
                 'selector'  => '{{WRAPPER}} .entry-tax',
                 'condition' => array(
                     'show_info' => 'yes'
@@ -1043,6 +1371,8 @@ class Recent_Portfolios_Grid extends Widget_Base {
 
         $settings = $this->get_settings_for_display();
 
+        $display_read_more = $settings['display_read_more'] == 'yes' ? true : false;
+
         $args = array(
             'cat'                        => $settings['cat'],
             'num'                        => auxin_get_control_size( $settings['num'] ),
@@ -1055,6 +1385,7 @@ class Recent_Portfolios_Grid extends Widget_Base {
             'exclude_without_media'      => $settings['exclude_without_media'],
             'display_like'               => $settings['display_like'],
             'deeplink'                   => $settings['deeplink'],
+            'use_ajax'                   => $settings['use_ajax'],
             'deeplink_slug'              => $settings['deeplink_slug'],
             'show_filters'               => $settings['show_filters'],
             'filter_by'                  => $settings['filter_by'],
@@ -1069,9 +1400,10 @@ class Recent_Portfolios_Grid extends Widget_Base {
 
             'paginate'                   => $settings['paginate'],
             'perpage'                    => $settings['perpage'],
-        'display_title'                 => $settings['display_title'],
+            'display_title'              => $settings['display_title'],
             'show_info'                  => $settings['show_info'],
-            'image_aspect_ratio'         => $settings['image_aspect_ratio'],
+            'display_read_more'          => $display_read_more,
+            'image_aspect_ratio'         => $settings['image_aspect_ratio'] !== 'custom' ? $settings['image_aspect_ratio'] : $settings['image_aspect_ratio_custom'] ,
             'space'                      => auxin_get_control_size( $settings['space'] ),
             'desktop_cnum'               => $settings['columns'],
             'tablet_cnum'                => $settings['columns_tablet'],
@@ -1082,7 +1414,6 @@ class Recent_Portfolios_Grid extends Widget_Base {
 
             'loadmore_type'              => $settings['loadmore_type'],
             'loadmore_label'             => $settings['loadmore_label'],
-
         );
 
         echo auxin_widget_recent_portfolios_grid_callback( $args );

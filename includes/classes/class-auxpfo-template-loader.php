@@ -5,9 +5,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
  */
 
 // no direct access allowed
@@ -45,7 +45,7 @@ class Auxpfo_Template_Loader {
 
             if ( is_tax( 'portfolio-cat' ) || is_tax( 'portfolio-tag' ) ) {
                 $file = 'taxonomy-' . $term->taxonomy . '.php';
-            } else {
+            } elseif ( !is_search() ) {
                 $file = 'archive-portfolio.php';
             }
 
@@ -53,7 +53,7 @@ class Auxpfo_Template_Loader {
             $find[] = AUXPFO()->template_path() . 'taxonomy-' . $term->taxonomy . '.php';
             $find[] = AUXPFO()->template_path() . $file;
 
-        } elseif ( is_post_type_archive( 'portfolio' ) ) {
+        } elseif ( is_post_type_archive( 'portfolio' ) && !is_search() ) {
 
             $find[] = AUXPFO()->template_path() . 'archive-portfolio.php';
         }

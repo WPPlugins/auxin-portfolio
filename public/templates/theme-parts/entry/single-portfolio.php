@@ -1,7 +1,10 @@
 <?php
     global $post;
 
-    $post_vars = auxpfo_get_portfolio_config( $post, array( 'request_from' => 'single' ) );
+    $post_vars = auxpfo_get_portfolio_config( $post, array( 
+        'request_from' => 'single' ,
+        'media_size'   => auxin_get_option( 'portfolio_single_image_size', '' ),
+    ) );
     extract( $post_vars );
 ?>
 
@@ -32,8 +35,9 @@
                 $layout_mg        = ' aux-layout-margin' ;
                 $layout_bg_markup = '<div class="layout-bg" style=" ' . esc_attr ( $layout_bg ) . ' "></div>';
             }
-
-            $info_layout_font_color = 'light' == $info_layout_font_color ? ' aux-text-color-light' : 'aux-text-color-dark' ;
+            if ( ! empty( $info_layout_font_color ) && $info_pos != 'default' ) {
+                $info_layout_font_color = 'light' == $info_layout_font_color ? ' aux-text-color-light' : 'aux-text-color-dark' ;   
+            }
             $header_class           = isset ( $layout_mg ) ? esc_attr ( $info_layout_font_color )  . esc_attr ( $layout_mg ) : esc_attr ( $info_layout_font_color );
 
             $header_styles          = isset ( $layout_bg ) ? 'style="'. esc_attr( $layout_bg ) . '"' : '' ;
@@ -78,7 +82,11 @@
 
             if( $sticky_sidebar ) {
                 // 45 is the space between site header and the side area
-                $sticky_header_height = ( auxin_get_option('site_header_top_sticky') ? auxin_get_option('site_header_container_scaled_height') : 0 ) + 45 ;
+                $sticky_header_height = 45;
+                if ( auxin_get_option('site_header_top_sticky') ) {
+                    $header_height = auxin_get_option('site_header_container_scaled_height');
+                    $sticky_header_height += empty( $header_height ) ? 0 : $header_height ;
+                }
         ?>
         <div class="entry-side aux-sticky-position <?php echo esc_attr( $header_class );?>" <?php echo $header_styles ;?>  data-boundry-target=".content .portfolio.hentry" data-sticky-move-method="after" data-boundaries="true" data-use-transform="true" data-sticky-margin="<?php echo $sticky_header_height; ?>">
         <?php } else { ?>
@@ -111,7 +119,7 @@
                 echo '<div class="entry-meta-data"><dl>';
 
                 if( $display_cat ){
-                    printf( '<dt>%s</dt><dd><span class="entry-tax">', __( 'Categories:', 'auxin-portfolio' ) );
+                    printf( '<dt>%s</dt><dd><span class="entry-tax">', __( 'Categories', 'auxin-portfolio' ) );
                     foreach( $cat_terms as $term ){
                          echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.esc_attr__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
                     }
@@ -119,7 +127,7 @@
                 }
 
                 if( $display_tag ) {
-                    printf( '<dt>%s</dt><dd><span class="entry-tax">', __( 'Tags:', 'auxin-portfolio' ) );
+                    printf( '<dt>%s</dt><dd><span class="entry-tax">', __( 'Tags', 'auxin-portfolio' ) );
                     foreach( $tag_terms as $term ){
                          echo '<a href="'. get_term_link( $term->slug, $tax_name_tag ) .'" title="'. esc_attr__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
                     }

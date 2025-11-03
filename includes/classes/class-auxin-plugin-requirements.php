@@ -178,14 +178,14 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
                     $active_plugins = get_option( 'active_plugins' );
 
                     // Change the plugins load order
-                    foreach ( $resolved_plugins_load_order as $plugin_basename ) {
-                        if( ( $key = array_search( $plugin_basename, $active_plugins ) ) !== false ) {
-                            unset( $active_plugins[ $key ] );
+                    $active_plugins_reordered = $resolved_plugins_load_order;
+                    foreach( $active_plugins as $plugin_basename ) {
+                        if ( !in_array( $plugin_basename, $active_plugins_reordered ) ) {
+                            $active_plugins_reordered[] = $plugin_basename;
                         }
-                        $active_plugins[] = $plugin_basename;
                     }
 
-                    update_option( 'active_plugins', $active_plugins );
+                    update_option( 'active_plugins', $active_plugins_reordered );
                 }
 
             }
@@ -200,6 +200,12 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
          */
         function check_plugins_requirement(){
 
+            // check if oxygen builder is active then bypass loading auxin portfolio
+            if( $this->is_plugin_active( 'oxygen/functions.php' ) ){
+                $this->requirements_passed = false;
+                return;
+            }
+            
             if( empty( $this->requirements['plugins'] ) ){
                 return;
             }
@@ -220,7 +226,8 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
                         ){
 
                             $this->admin_notices[] = sprintf(
-                                __( '%s plugin is required in order to use this plugin. Please install and activate the plugin.', 'auxin-portfolio' ),
+                                __( '%s plugin is required in order to use this plugin. Please install and activate the plugin.', 'auxin-portfolio' ).
+                                ' <a href="https://docs.phlox.pro/article/210-update-phlox-pro/" target="_blank">'. __('How to upgrade', 'auxin-portfolio') . '</a>',
                                 '<strong>'. $plugin_requirement['name'] . '</strong>'
                             );
 
@@ -325,7 +332,8 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
 
                             if( version_compare( $plugin_info['Version'], constant( $theme_requirement['theme_requires_const'] ), '<' ) ){
                                 $this->admin_notices['theme'] .= sprintf(
-                                    __( '%s theme requires %s plugin version %s or higher in order to function property. Your current plugin version is %s, please update it to latest version.', 'auxin-portfolio' ),
+                                    __( '%s theme requires %s plugin version %s or higher in order to function property. Your current plugin version is %s, please update it to latest version.', 'auxin-portfolio' ).
+                                    ' <a href="https://docs.phlox.pro/article/210-update-phlox-pro/" target="_blank">'. __('How to upgrade', 'auxin-portfolio') . '</a>',
                                     THEME_NAME_I18N,
                                     '<strong>'. $plugin_info['Name'] . '</strong>',
                                     '<strong>'. constant( $theme_requirement['theme_requires_const'] ) . '</strong>',
@@ -349,7 +357,8 @@ if( ! class_exists( 'Auxin_Plugin_Requirements' ) ){
                             $theme_requirement['update_anchor_end']   = ! empty( $theme_requirement['update_link'] ) ? '</a>' : '';
 
                             $this->admin_notices['theme'] .= sprintf(
-                                __( 'The plugin requires %s theme version %s or higher in order to function property. Your current theme version is %s, please %s update to latest version %s.', 'auxin-portfolio' ),
+                                __( 'The plugin requires %s theme version %s or higher in order to function property. Your current theme version is %s, please %s update to latest version %s.', 'auxin-portfolio' ).
+                                ' <a href="https://docs.phlox.pro/article/210-update-phlox-pro/" target="_blank">'. __('How to upgrade', 'auxin-portfolio') . '</a>',
                                 '<strong>'. $theme_requirement['name'] . '</strong>',
                                 '<strong>'. $theme_requirement['version'] . '</strong>',
                                 '<strong>'. $theme_data->Version . '</strong>',

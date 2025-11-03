@@ -5,9 +5,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
  */
 
 
@@ -18,9 +18,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
  */
 function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
@@ -143,6 +143,23 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             )
         ),
         'post_js'     => '$(".single-portfolio main.aux-single .aux-primary .type-portfolio").alterClass( "aux-text-align-*", "aux-text-align-" + to );',
+    );
+
+    $options[] = array(
+        'title'       => __( 'Image Size', 'auxin-portfolio' ),
+        'description' => __( 'Select size of featured image', 'auxin-portfolio' ),
+        'id'          => 'portfolio_single_image_size',
+        'section'     => 'portfolio-section-single',
+        'transport'   => 'refresh',
+        'type'        => 'select',
+        'choices'     => array(
+            ''              => __( 'Default', 'auxin-portfolio' ),
+            'medium'        => __( 'Medium', 'auxin-portfolio' ),
+            'medium_large'  => __( 'Medium Large', 'auxin-portfolio'),
+            'large'         => __( 'Large', 'auxin-portfolio'),
+            'full'          => __( 'Original', 'auxin-portfolio'),
+        ),
+        'default'     => '',
     );
 
     $options[] =    array(
@@ -279,29 +296,429 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'type'        => 'switch'
     );
 
-    $options[] =    array(
-        'title'       => __('Display like button', 'auxin-portfolio'),
-        'description' => __( 'Enable it to display the like button. Please note that you should have "ulike" plugin installed for this feature.'),
-        'id'          => 'show_portfolio_single_like',
+    $options[] = array(
+        'title'       => __( 'Share Type', 'auxin-portfolio' ),
+        'description' => __( 'Enable it to display text instead of icon.', 'auxin-portfolio' ),
+        'id'          => 'portfolio_single_share_button_type',
         'section'     => 'portfolio-section-single',
-        'dependency'  => '',
         'transport'   => 'postMessage',
+        'type'        => 'select',
+        'choices'     => array(
+            'icon'    => __( 'Icon', 'auxin-portfolio' ),
+            'text'    => __( 'Text', 'auxin-portfolio' )
+        ),
+        'dependency'  => array(
+            array(
+                'id'      => 'show_portfolio_single_share_like_section',
+                'value'   => array('1'),
+                'operator'=> ''
+            ),
+            array(
+                'id'      => 'show_portfolio_single_share',
+                'value'   => array('1'),
+                'operator'=> ''
+            )
+        ),
+        'default'     => 'icon',
+    );
+
+    $options[] = array(
+        'title'       => __( 'Share Button Icon', 'auxin-portfolio' ),
+        'id'          => 'portfolio_single_share_button_icon',
+        'section'     => 'portfolio-section-single',
+        'transport'   => 'refresh',
+        'type'        => 'icon',
+        'default'     => 'auxicon-share',
         'dependency'  => array(
             array(
                  'id'      => 'show_portfolio_single_share_like_section',
-                 'value'   => '1'
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+            array(
+                'id'      => 'show_portfolio_single_share',
+                'value'   => array('1'),
+                'operator'=> ''
+            ),
+            array(
+                'id'      => 'portfolio_single_share_button_type',
+                'value'   => array('icon'),
+                'operator'=> ''
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Icon Color', 'auxin-portfolio' ),
+        'description'   => __( 'Share icon color','auxin-portfolio' ),
+        'id'            => 'portfolio_single_share_button_icon_color',
+        'section'       => 'portfolio-section-single',
+        'transport'     => 'postMessage',
+        'type'          => 'color',
+        'selectors'     => '.single-portfolio .aux-single-portfolio-share span::before',
+        'placeholder'   => 'color:{{VALUE}};',
+        'default'       => '',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_single_share_like_section',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+            array(
+                'id'      => 'show_portfolio_single_share',
+                'value'   => array('1'),
+                'operator'=> ''
+            ),
+            array(
+                'id'      => 'portfolio_single_share_button_type',
+                'value'   => array('icon'),
+                'operator'=> ''
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'         => __( 'Icon Hover Color', 'auxin-portfolio' ),
+        'description'   => __( 'Share icon hover color','auxin-portfolio' ),
+        'id'            => 'portfolio_single_share_button_icon_hover_color',
+        'section'       => 'portfolio-section-single',
+        'transport'     => 'postMessage',
+        'type'          => 'color',
+        'selectors'     => '.single-portfolio .aux-single-portfolio-share span:hover::before',
+        'placeholder'   => 'color:{{VALUE}};',
+        'default'       => '',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_single_share_like_section',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+            array(
+                'id'      => 'show_portfolio_single_share',
+                'value'   => array('1'),
+                'operator'=> ''
+            ),
+            array(
+                'id'      => 'portfolio_single_share_button_type',
+                'value'   => array('icon'),
+                'operator'=> ''
+            )
+        )
+    );
+
+    $options[] = array(
+        'title'       => __( 'Share Button Icon Size', 'auxin-portfolio' ),
+        'id'          => 'portfolio_single_share_button_icon_size',
+        'section'     => 'portfolio-section-single',
+        'transport'   => 'postMessage',
+        'type'        => 'text',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_single_share_like_section',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+            array(
+                'id'      => 'show_portfolio_single_share',
+                'value'   => array('1'),
+                'operator'=> ''
+            ),
+            array(
+                'id'      => 'portfolio_single_share_button_type',
+                'value'   => array('icon'),
+                'operator'=> ''
             )
         ),
-        'partial'     => array(
-            'selector'              => '.single-portfolio .aux-single .content',
-            'container_inclusive'   => false,
-            'render_callback'       => function(){
-                auxpfo_get_template_part( 'theme-parts/entry/single', 'portfolio');
+        'style_callback' => function( $value = null ){
+            if( ! $value ){
+                $value = esc_attr( auxin_get_option( 'portfolio_single_share_button_icon_size' ) );
             }
-        ),
-        'default'     => '1',
-        'type'        => 'switch'
+            if( ! is_numeric( $value ) ){
+                $value = 10;
+            }
+            return $value ? ".single-portfolio .aux-single-portfolio-share span::before { font-size:{$value}px; }" : '';
+        }
     );
+
+    $options[] = array(
+        'title'          => __( 'Share Button Margin', 'auxin-portfolio' ),
+        'id'             => 'portfolio_single_share_button_margin',
+        'section'        => 'portfolio-section-single',
+        'type'           => 'responsive_dimensions',
+        'selectors'      => '.single-portfolio .aux-single-portfolio-share',
+        'transport'      => 'postMessage',
+        'placeholder'    => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_single_share_like_section',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+            array(
+                'id'      => 'show_portfolio_single_share',
+                'value'   => array('1'),
+                'operator'=> ''
+            ),
+            array(
+                'id'      => 'portfolio_single_share_button_type',
+                'value'   => array('icon'),
+                'operator'=> ''
+            )
+        ),
+    );
+
+    if ( class_exists( 'wp_ulike' ) ) {
+        $options[] =    array(
+            'title'       => __('Display like button', 'auxin-portfolio'),
+            'description' => __( 'Enable it to display the like button. Please note that you should have "ulike" plugin installed for this feature.'),
+            'id'          => 'show_portfolio_single_like',
+            'section'     => 'portfolio-section-single',
+            'dependency'  => '',
+            'transport'   => 'postMessage',
+            'dependency'  => array(
+                array(
+                    'id'      => 'show_portfolio_single_share_like_section',
+                    'value'   => '1'
+                )
+            ),
+            'partial'     => array(
+                'selector'              => '.single-portfolio .aux-single .content',
+                'container_inclusive'   => false,
+                'render_callback'       => function(){
+                    auxpfo_get_template_part( 'theme-parts/entry/single', 'portfolio');
+                }
+            ),
+            'default'     => '1',
+            'type'        => 'switch'
+        );
+
+        $options[] = array(
+            'title'       => __( 'Like Type', 'auxin-portfolio' ),
+            'description' => __( 'Enable it to display text instead of icon.', 'auxin-portfolio' ),
+            'id'          => 'portfolio_single_like_button_type',
+            'section'     => 'portfolio-section-single',
+            'transport'   => 'postMessage',
+            'type'        => 'select',
+            'choices'     => array(
+                'icon'  => __( 'Icon', 'auxin-portfolio' ),
+                'text'  => __( 'Text', 'auxin-portfolio' )
+            ),
+            'dependency'  => array(
+                array(
+                    'id'      => 'show_portfolio_single_share_like_section',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => 'show_portfolio_single_like',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                )
+            ),
+            'default'     => 'icon',
+        );
+
+        $options[] =    array(
+            'title'       => __('Show "likes" label ', 'auxin-portfolio'),
+            'description' => __( 'Enable to show "Likes" label in front of like icon after clicking on it.', 'auxin-portfolio' ),
+            'id'          => 'show_portfolio_single_like_label',
+            'section'     => 'portfolio-section-single',
+            'dependency'  => '',
+            'transport'   => 'postMessage',
+            'dependency'  => array(
+                array(
+                    'id'      => 'show_portfolio_single_share_like_section',
+                    'value'   => '1'
+                ),
+                array(
+                    'id'      => 'show_portfolio_single_like',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => 'portfolio_single_like_button_type',
+                    'value'   => array('icon'),
+                    'operator'=> ''
+                )
+            ),
+            'default'     => '1',
+            'type'        => 'switch'
+        );
+
+        $options[] = array(
+            'title'       => __( 'Like Icon', 'auxin-portfolio' ),
+            'id'          => 'portfolio_single_like_icon',
+            'section'     => 'portfolio-section-single',
+            'transport'   => 'refresh',
+            'type'        => 'icon',
+            'default'     => 'auxicon-heart-2',
+            'dependency'  => array(
+                array(
+                     'id'      => 'show_portfolio_single_share_like_section',
+                     'value'   => array('1'),
+                     'operator'=> ''
+                ),
+                array(
+                    'id'      => 'show_portfolio_single_like',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => 'portfolio_single_like_button_type',
+                    'value'   => array('icon'),
+                    'operator'=> ''
+                )
+            )
+        );
+
+        $options[] = array(
+            'title'         => __( 'Icon Liked Color', 'auxin-portfolio' ),
+            'description'   => __( 'Like icon color','auxin-portfolio' ),
+            'id'            => 'portfolio_single_like_icon_color',
+            'section'       => 'portfolio-section-single',
+            'transport'     => 'postMessage',
+            'type'          => 'color',
+            'selectors'     => '.single-portfolio .wp_ulike_is_liked button::before, .single-portfolio .wp_ulike_is_unliked.wp_ulike_is_liked button::before, .single-portfolio .wp_ulike_is_not_liked.wp_ulike_is_liked button::before',
+            'placeholder'   => 'color:{{VALUE}};',
+            'default'       => '',
+            'dependency'  => array(
+                array(
+                     'id'      => 'show_portfolio_single_share_like_section',
+                     'value'   => array('1'),
+                     'operator'=> ''
+                ),
+                array(
+                    'id'      => 'show_portfolio_single_like',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => 'portfolio_single_like_button_type',
+                    'value'   => array('icon'),
+                    'operator'=> ''
+                )
+            )
+        );
+
+        $options[] = array(
+            'title'         => __( 'Icon Not Liked Color', 'auxin-portfolio' ),
+            'description'   => __( 'Like icon color','auxin-portfolio' ),
+            'id'            => 'portfolio_single_not_like_icon_color',
+            'section'       => 'portfolio-section-single',
+            'transport'     => 'postMessage',
+            'type'          => 'color',
+            'selectors'     => '.single-portfolio .wp_ulike_is_unliked button::before, .single-portfolio .wp_ulike_is_not_liked button:before ',
+            'placeholder'   => 'color:{{VALUE}};',
+            'default'       => '',
+            'dependency'  => array(
+                array(
+                     'id'      => 'show_portfolio_single_share_like_section',
+                     'value'   => array('1'),
+                     'operator'=> ''
+                ),
+                array(
+                    'id'      => 'show_portfolio_single_like',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => 'portfolio_single_like_button_type',
+                    'value'   => array('icon'),
+                    'operator'=> ''
+                )
+            )
+        );
+
+        $options[] = array(
+            'title'         => __( 'Icon Hover Color', 'auxin-portfolio' ),
+            'description'   => __( 'Like icon hover color','auxin-portfolio' ),
+            'id'            => 'portfolio_single_like_icon_hover_color',
+            'section'       => 'portfolio-section-single',
+            'transport'     => 'postMessage',
+            'type'          => 'color',
+            'selectors'     => '.single-portfolio .wp_ulike_general_class button:hover::before',
+            'placeholder'   => 'color:{{VALUE}};',
+            'default'       => '',
+            'dependency'  => array(
+                array(
+                     'id'      => 'show_portfolio_single_share_like_section',
+                     'value'   => array('1'),
+                     'operator'=> ''
+                ),
+                array(
+                    'id'      => 'show_portfolio_single_like',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => 'portfolio_single_like_button_type',
+                    'value'   => array('icon'),
+                    'operator'=> ''
+                )
+            )
+        );
+
+        $options[] = array(
+            'title'       => __( 'Like Button Icon Size', 'auxin-portfolio' ),
+            'id'          => 'portfolio_single_like_icon_size',
+            'section'     => 'portfolio-section-single',
+            'transport'   => 'postMessage',
+            'type'        => 'text',
+            'dependency'  => array(
+                array(
+                     'id'      => 'show_portfolio_single_share_like_section',
+                     'value'   => array('1'),
+                     'operator'=> ''
+                ),
+                array(
+                    'id'      => 'show_portfolio_single_like',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => 'portfolio_single_like_button_type',
+                    'value'   => array('icon'),
+                    'operator'=> ''
+                )
+            ),
+            'style_callback' => function( $value = null ){
+                if( ! $value ){
+                    $value = esc_attr( auxin_get_option( 'portfolio_single_like_icon_size' ) );
+                }
+                if( ! is_numeric( $value ) ){
+                    $value = 10;
+                }
+                return $value ? ".single-portfolio .wp_ulike_general_class button::before { font-size:{$value}px; }" : '';
+            }
+        );
+
+        $options[] = array(
+            'title'          => __( 'Like Button Margin', 'auxin-portfolio' ),
+            'id'             => 'portfolio_single_like_margin',
+            'section'        => 'portfolio-section-single',
+            'type'           => 'responsive_dimensions',
+            'selectors'      => '.single-portfolio .wp_ulike_general_class button',
+            'transport'      => 'postMessage',
+            'placeholder'    => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+            'dependency'  => array(
+                array(
+                     'id'      => 'show_portfolio_single_share_like_section',
+                     'value'   => array('1'),
+                     'operator'=> ''
+                ),
+                array(
+                    'id'      => 'show_portfolio_single_like',
+                    'value'   => array('1'),
+                    'operator'=> ''
+                ),
+                array(
+                    'id'      => 'portfolio_single_like_button_type',
+                    'value'   => array('icon'),
+                    'operator'=> ''
+                )
+            ),
+        );
+    }
 
     $options[] =    array(
         'title'       => __('Skin for Next & Previous Links', 'auxin-portfolio'),
@@ -905,6 +1322,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             }
         ),
         'type'          => 'color',
+        'selectors'     => ' ',
         'default'       => '',
         'dependency'    => array(
             array(
@@ -1023,20 +1441,10 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
     $options[] = array(
-        'title'         => __( 'Breadcrumb Separator', 'auxin-portfolio' ),
-        'description'   => __( 'Enable it to display separator between breadcrumb parts.', 'auxin-portfolio' ),
-        'id'            => 'portfolio_title_bar_bread_sep_style',
-        'section'       => 'portfolio-section-single-titlebar',
-        'transport'     => 'postMessage',
-        'partial'       => array(
-            'selector'              => '.single-portfolio .aux-customizer-page-title-container',
-            'container_inclusive'   => false,
-            'render_callback'       => function(){
-                auxin_the_main_title_section( array( 'has_helper_wrapper' => false ) );
-            }
-        ),
-        'type'          => 'radio-image',
-        'default'       => 'gt',
+        'title'       => __( 'Breadcrumb Separator Icon', 'auxin-portfolio' ),
+        'description' => '',
+        'id'          => 'portfolio_title_bar_bread_sep_style',
+        'section'     => 'portfolio-section-single-titlebar',
         'dependency'    => array(
             array(
                  'id'      => 'portfolio_title_bar_show',
@@ -1054,20 +1462,16 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                  'operator'=> '=='
             )
         ),
-        'choices'       => array(
-            'gt' => array(
-                'label'     => esc_html__( 'Greater Than (>)', 'auxin-portfolio' ),
-                'css_class' => 'axiAdminIcon-breadcrumb-divider2'
-            ),
-            'slash' => array(
-                'label'     => __( 'Slash', 'auxin-portfolio' ),
-                'css_class' => 'axiAdminIcon-breadcrumb-divider1',
-            ),
-            'arrow' => array(
-                'label'     => __( 'Arrow', 'auxin-portfolio' ),
-                'css_class' => 'axiAdminIcon-breadcrumb-divider3'
-            )
-        )
+        'default'     => 'auxicon-chevron-right-1',
+        'transport'   => 'postMessage',
+        'partial'       => array(
+            'selector'              => '.single-portfolio .aux-customizer-page-title-container',
+            'container_inclusive'   => false,
+            'render_callback'       => function(){
+                auxin_the_main_title_section( array( 'has_helper_wrapper' => false ) );
+            }
+        ),
+        'type'        => 'icon'
     );
 
     $options[] = array(
@@ -1127,6 +1531,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             }
         ),
         'type'          => 'color',
+        'selectors'     => ' ',
         'default'       => '',
         'dependency'    => array(
             array(
@@ -1330,6 +1735,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
             }
         ),
         'type'          => 'color',
+        'selectors'     => ' ',
         'default'       => '',
         'dependency'    => array(
             array(
@@ -1564,6 +1970,22 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
     );
 
     $options[] = array(
+        'title'          => __( 'Title Typography', 'auxin-portfolio' ),
+        'id'             => 'portfolio_related_posts_title_typography',
+        'section'        => 'portfolio-section-single-related',
+        'type'           => 'group_typography',
+        'selectors'      => '.single-portfolio .aux-widget-related-posts .hentry .entry-title a',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_related_posts',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            )
+        ),
+        'transport'      => 'postMessage',
+    );
+
+    $options[] = array(
         'title'       => __('Label of Related Section', 'auxin-portfolio'),
         'description' => __('Specifies the label of related items section.', 'auxin-portfolio'),
         'id'          => 'portfolio_related_posts_label',
@@ -1580,6 +2002,23 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'default'     => __( 'Related Projects/Works', 'auxin-portfolio' ),
         'type'        => 'text'
     );
+
+    $options[] = array(
+        'title'          => __( 'Label Typography', 'auxin-portfolio' ),
+        'id'             => 'portfolio_related_posts_label_typography',
+        'section'        => 'portfolio-section-single-related',
+        'type'           => 'group_typography',
+        'selectors'      => '.single-portfolio .aux-widget-related-posts .widget-title',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_related_posts',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            )
+        ),
+        'transport'      => 'postMessage',
+    );
+
 
     $options[] = array(
         'title'       => __( 'Image aspect ratio', 'auxin-portfolio' ),
@@ -1717,6 +2156,27 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'type'        => 'switch'
     );
 
+    $options[] = array(
+        'title'          => __( 'Category Terms Typography', 'auxin-portfolio' ),
+        'id'             => 'portfolio_related_posts_terms_typography',
+        'section'        => 'portfolio-section-single-related',
+        'type'           => 'group_typography',
+        'selectors'      => '.single-portfolio .aux-widget-related-posts .hentry .entry-tax a',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_related_posts',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+            array(
+                'id'      => 'portfolio_related_posts_display_taxonomies',
+                'value'   => array('1'),
+                'operator'=> ''
+           )
+        ),
+        'transport'      => 'postMessage',
+    );
+
     $options[] =    array(
         'title'       => __('Display The Button Under Related Items', 'auxin-portfolio'),
         'description' => __('You can specific to show the button under related items', 'auxin-portfolio'),
@@ -1813,6 +2273,39 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'default'     => __( "Browse All Projects", 'auxin-portfolio' )
     );
 
+    $options[] = array(
+        'title'          => __( 'Button Typography', 'auxin-portfolio' ),
+        'id'             => 'portfolio_related_posts_button_typography',
+        'section'        => 'portfolio-section-single-related',
+        'type'           => 'group_typography',
+        'selectors'      => '.single-portfolio .aux-related-container-more .aux-related-btn-more',
+        'dependency'  => array(
+            array(
+                 'id'      => 'show_portfolio_related_posts',
+                 'value'   => array('1'),
+                 'operator'=> ''
+            ),
+            array(
+                'id'      => 'portfolio_single_all_related_items_btn_display',
+                'value'   => array('1'),
+                'operator'=> ''
+           )
+        ),
+        'transport'      => 'postMessage',
+    );
+
+    $options[] = array(
+        'title'       => __( 'Button Background', 'auxin-portfolio' ),
+        'id'          => 'portfolio_related_posts_button_bg',
+        'section'     => 'portfolio-section-single-related',
+        'transport'      => 'postMessage',
+        'selectors'   => array(
+            '.single-portfolio .aux-related-container-more .aux-related-btn-more' => 'background-image:{{VALUE}};'
+        ),
+        'default'   => '',
+        'type'      => 'gradient'
+    );
+
     /*$options[] = array( 'title'     => __('View All button link', 'auxin-portfolio'),
                         'description'   => __('Specifies a link for "view all" button to portfolio listing page (the button that comes at the end of latest from portfolio element ) ', 'auxin-portfolio'),
                         'id'        => 'portfolio_view_all_btn_link',
@@ -1833,6 +2326,31 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'preview_link' => auxin_get_post_type_archive_shortlink('portfolio')
     );
 
+    $options[] =    array(
+        'title'       => __( 'Custom Page For Archive', 'auxin-portfolio' ),
+        'description' => __( 'Enable this option to select custom page for archive page', 'auxin-portfolio' ),
+        'id'          => 'portfolio_show_custom_archive_link',
+        'section'     => 'portfolio-section-archive',
+        'transport'   => 'postMessage',
+        'type'        => 'switch',
+        'default'     => '0'
+    );
+
+    $options[] = array(
+        'title'       => __( 'Select Page', 'auxin-portfolio' ),
+        'id'          => 'portfolio_custom_archive_link',
+        'section'     => 'portfolio-section-archive',
+        'dependency'  => array(
+            array(
+                'id'      => 'portfolio_show_custom_archive_link',
+                'value'   => '1',
+                'operator'=> '=='
+            )
+        ),
+        'type'        => 'select',
+        'choices'     => auxin_list_pages(),
+        'transport'   => 'postMessage'
+    );
 
     $options[] = array(
         'title'       => __('Portfolio Template', 'auxin-portfolio'),
@@ -2000,7 +2518,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
     $options[] = array(
         'title'       => __('Space', 'auxin-portfolio'),
-        'description' => __('Specifies space between items in pixels.', 'auxin-portfolio'),
+        'description' => __('Specifies horizontal space between items (pixel).', 'auxin-portfolio'),
         'id'          => 'portfolio_archive_grid_space',
         'section'     => 'portfolio-section-archive',
         'dependency'  => array(
@@ -2183,6 +2701,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'description' => __( 'Specifies the background color for entry box.', 'auxin-portfolio' ),
         'section'     => 'portfolio-section-archive',
         'type'        => 'color',
+        'selectors'   => '.post-type-archive-portfolio .aux-entry-boxed .entry-main',
+        'placeholder' => 'background-color:{{VALUE}};',
         'dependency'  => array(
             array(
                 'id'      => 'show_portfolio_entry_box_colors',
@@ -2200,12 +2720,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                 'operator'=> '=='
             )
         ),
-        'style_callback' => function( $value = null ){
-            if( ! $value ){
-                $value = esc_attr( auxin_get_option( 'portfolio_classic_entry_box_background_color' ) );
-            }
-            return empty( $value ) ? '' : ".post-type-archive-portfolio .aux-entry-boxed .entry-main { background-color: $value; }";
-        },
         'transport' => 'postMessage',
         'default'   => '#FFFFFF'
     );
@@ -2216,6 +2730,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'description' => __( 'Specifies the border color for entry box.', 'auxin-portfolio' ),
         'section'     => 'portfolio-section-archive',
         'type'        => 'color',
+        'selectors'   => '.post-type-archive-portfolio .aux-entry-boxed .entry-main',
+        'placeholder' => 'border-color:{{VALUE}} !important;',
         'dependency'  => array(
             array(
                 'id'      => 'show_portfolio_entry_box_colors',
@@ -2233,12 +2749,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                 'operator'=> '=='
             )
         ),
-        'style_callback' => function( $value = null ){
-            if( ! $value ){
-                $value = esc_attr( auxin_get_option( 'portfolio_classic_entry_box_border_color' ) );
-            }
-            return empty( $value ) ? '' : ".post-type-archive-portfolio .aux-entry-boxed .entry-main { border-color: $value !important; }";
-        },
         'transport' => 'postMessage',
         'default'   => '#EAEAEA'
     );
@@ -2267,6 +2777,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'description' => __( 'Specifies the background color for entry box.', 'auxin-portfolio' ),
         'section'     => 'portfolio-section-archive',
         'type'        => 'color',
+        'selectors'   => '.post-type-archive-portfolio .aux-item-land .aux-land-side',
+        'placeholder' => 'background-color:{{VALUE}};',
         'dependency'  => array(
             array(
                 'id'      => 'show_portfolio_land_side_entry_box_colors',
@@ -2279,12 +2791,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                 'operator'=> '=='
             )
         ),
-        'style_callback' => function( $value = null ){
-            if( ! $value ){
-                $value = esc_attr( auxin_get_option( 'portfolio_land_side_background_color' ) );
-            }
-            return empty( $value ) ? '' : ".post-type-archive-portfolio .aux-item-land .aux-land-side { background-color: $value; }";
-        },
         'transport' => 'postMessage',
         'default'   => '#FFFFFF'
     );
@@ -2295,6 +2801,8 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'description' => __( 'Specifies the border color for entry box.', 'auxin-portfolio' ),
         'section'     => 'portfolio-section-archive',
         'type'        => 'color',
+        'selectors'   => '.post-type-archive-portfolio .aux-item-land .aux-land-side',
+        'placeholder' => 'border-color:{{VALUE}} !important;',
         'dependency'  => array(
             array(
                 'id'      => 'show_portfolio_land_side_entry_box_colors',
@@ -2307,12 +2815,6 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
                 'operator'=> '=='
             )
         ),
-        'style_callback' => function( $value = null ){
-            if( ! $value ){
-                $value = esc_attr( auxin_get_option( 'portfolio_land_side_border_color' ) );
-            }
-            return empty( $value ) ? '' : ".post-type-archive-portfolio .aux-item-land .aux-land-side { border-color: $value !important; }";
-        },
         'transport' => 'postMessage',
         'default'   => '#EAEAEA'
     );
@@ -2697,7 +3199,7 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
 
     $options[] = array(
         'title'       => __('Space', 'auxin-portfolio'),
-        'description' => __('Specifies space between items in pixels.', 'auxin-portfolio'),
+        'description' => __('Specifies horizontal space between items (pixel).', 'auxin-portfolio'),
         'id'          => 'portfolio_taxonomy_grid_space',
         'section'     => 'portfolio-section-taxonomy',
         'dependency'  => array(
@@ -2952,6 +3454,81 @@ function auxin_define_portfolio_theme_options( $fields_sections_list ){
         'default'       => '[{"id":"url", "label":"Project URL", "value":"Project URL"},{"id":"client", "label":"Client", "value":"Client"},{"id":"release_date", "label":"Release Date", "value":"Release Date"}]'
     );
 
+    // -------------------------------------------------------------------------
+
+    $sections[] = array(
+        'id'          => 'portfolio-section-single-appearance',
+        'parent'      => 'portfolio-section', // section parent's id
+        'title'       => __( 'Single Portfolio Appearance', 'auxin-portfolio'),
+        'description' => __( 'Single Portfolio Appearance', 'auxin-portfolio')
+    );
+
+    $options[] = array(
+        'title'          => __( 'Content', 'auxin-portfolio' ),
+        'id'             => 'single_portfolio_content_typography',
+        'section'        => 'portfolio-section-single-appearance',
+        'type'           => 'group_typography',
+        'selectors'      => '.aux-single .type-portfolio .entry-content',
+        'transport'      => 'postMessage',
+    );
+
+    $options[] = array(
+        'title'          => __( 'Overview Title', 'auxin-portfolio' ),
+        'id'             => 'single_portfolio_overview_title_typography',
+        'section'        => 'portfolio-section-single-appearance',
+        'type'           => 'group_typography',
+        'selectors'      => '.aux-single .type-portfolio .entry-side-title > h1',
+        'transport'      => 'postMessage',
+    );
+
+    $options[] = array(
+        'title'          => __( 'Overview Content', 'auxin-portfolio' ),
+        'id'             => 'single_portfolio_overview_content_typography',
+        'section'        => 'portfolio-section-single-appearance',
+        'type'           => 'group_typography',
+        'selectors'      => '.aux-single .type-portfolio .entry-side-overview',
+        'transport'      => 'postMessage',
+    );
+
+    $options[] = array(
+        'title'          => __( 'Meta', 'auxin-portfolio' ),
+        'id'             => 'single_portfolio_meta_typography',
+        'section'        => 'portfolio-section-single-appearance',
+        'type'           => 'group_typography',
+        'selectors'      => '.aux-single .type-portfolio .entry-meta-data dt',
+        'transport'      => 'postMessage',
+    );
+
+    $options[] = array(
+        'title'          => __( 'Meta Terms', 'auxin-portfolio' ),
+        'id'             => 'single_portfolio_meta_terms_typography',
+        'section'        => 'portfolio-section-single-appearance',
+        'type'           => 'group_typography',
+        'selectors'      => '.aux-single .type-portfolio .entry-meta-data dd, .aux-single .type-portfolio .entry-meta-data .entry-tax > a',
+        'transport'      => 'postMessage',
+    );
+
+    $options[] = array(
+        'title'          => __( 'Launch Button', 'auxin-portfolio' ),
+        'id'             => 'single_portfolio_lunch_btn_typography',
+        'section'        => 'portfolio-section-single-appearance',
+        'type'           => 'group_typography',
+        'selectors'      => '.aux-single .type-portfolio .entry-meta-data .aux-button',
+        'transport'      => 'postMessage',
+    );
+
+    $options[] = array(
+        'title'       => __( 'Launch Button Background', 'auxin-portfolio' ),
+        'id'          => 'single_portfolio_lunch_btn_bg',
+        'section'     => 'portfolio-section-single-appearance',
+        'transport'      => 'postMessage',
+        'selectors'   => array(
+            '.aux-single .type-portfolio .entry-meta-data .aux-button' => 'background-image:{{VALUE}};'
+        ),
+        'default'   => '',
+        'type'      => 'gradient'
+    );
+
     return array( 'fields' => $options, 'sections' => $sections );
 }
 
@@ -3005,8 +3582,7 @@ add_action( 'init', 'auxpfo_init_portfolio_post_type_and_metafields' );
 if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php' ) ) {
 
     function auxpfo_respond_for_liked_data( $value, $id ) {
-
-        if( get_post_type( $id ) === 'portfolio' ){
+        if( auxin_is_true( auxin_get_option( 'show_portfolio_single_like_label' ) ) ){
             return __( 'Likes', 'auxin-portfolio' ) . ' (' . $value . ')' ;
         } else {
             return $value;
@@ -3033,6 +3609,19 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php' ) ) {
 
 // Portfolio single ------------------------------------------------------------
 
+function auxpfo_change_like_icon ( $args ) {
+    $like_class = ( 'icon' == $like_type = auxin_get_option( 'portfolio_single_like_button_type', 'icon' ) ) ? ' aux-icon ' . auxin_get_option( 'portfolio_single_like_icon', 'auxicon-heart-2' ) : 'aux-has-text';
+
+    $args['button_class'] .= ' ' . $like_class;
+    if ( $like_type == 'text' ) {
+        $args['button_type'] = 'text';
+        $args['button_text'] = __( 'Like', 'auxin-portfolio' );
+    } else {
+        $args['button_type'] = 'image';
+    }
+    return $args;
+}
+
 /**
  * Adding share and like buttons to single portfolio actions section
  *
@@ -3041,13 +3630,18 @@ if ( auxin_is_plugin_active( 'wp-ulike/wp-ulike.php' ) ) {
 function auxpfo_add_single_portfolio_actions( $show_like_btn, $show_share_btn ){
 
     if( function_exists( 'wp_ulike' ) && $show_like_btn ){
-        wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'button_type' => 'image', 'wrapper_class' => 'aux-wpulike' ) );
+        add_filter( 'wp_ulike_add_templates_args', 'auxpfo_change_like_icon', 1, 1 );
+        wp_ulike( 'get', array( 'style' => 'wpulike-heart', 'wrapper_class' => 'aux-wpulike aux-wpulike-portfolio' ) );
+        remove_filter( 'wp_ulike_add_templates_args', 'auxpfo_change_like_icon', 1 );
     }
     if( $show_share_btn ) {
     ?>
+        <?php $share_icon = auxin_get_option( 'portfolio_single_share_button_icon', 'auxicon-share' ) ; ?>
          <div class="aux-single-portfolio-share">
              <div class="aux-tooltip-socials aux-tooltip-dark aux-socials aux-icon-left aux-medium">
-                 <span class="aux-icon auxicon-share"></span>
+                 <?php if ( auxin_get_option( 'portfolio_single_share_button_type', 'icon' ) == 'icon' ) { ?>
+                    <span class="aux-icon <?php echo esc_attr( $share_icon );?>"></span>
+                 <?php } ?>
                  <span class="aux-text"><?php _e( 'Share', 'auxin-portfolio' ); ?></span>
              </div>
          </div>
@@ -3119,6 +3713,7 @@ function auxpfo_single_portfolio_related_items( $post ){
             'preview_mode'                => $preview_mode,
             'extra_classes'               => auxin_is_true( $do_align_center ) ? 'aux-text-align-center': '',
             'display_categories'          => $display_categories,
+            'exclude'                     => $post->ID,
             'container_start_tag'         => '<div class="aux-container aux-related-container aux-fold">',
         );
         echo auxpfo_get_portfolio_related_posts( $defaults );
@@ -3203,7 +3798,7 @@ add_action( 'wp', 'auxpfo_related_portfolios_location');
  * @return string   Portfolio single page layout
  */
 function auxpfo_single_portfolio_no_sidebar( $layout, $post ){
-    if( "portfolio" == get_post_type( $post ) ){
+    if( "portfolio" == get_post_type( $post ) && !is_post_type_archive( 'portfolio' ) && !is_tax( [ 'portfolio-cat', 'portfolio-tag'] ) ) {
         return "no-sidebar";
     }
     return $layout;
@@ -3232,3 +3827,16 @@ function auxpfo_exclude_posts_without_media( $query ){
 
 }
 add_action('pre_get_posts','auxpfo_exclude_posts_without_media');
+
+/** 
+ * Add portfolio active post type
+ *
+ * @param  array $active_post_types  The list of allowed post types
+ * @return array
+ */
+function auxpfo_allow_portfolio_active_post_types( $active_post_types ){
+    $active_post_types['portfolio'] = true;
+
+    return $active_post_types;
+}
+add_filter( 'auxin_active_post_types', 'auxpfo_allow_portfolio_active_post_types' );

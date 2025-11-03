@@ -33,6 +33,12 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
         'hide_between_delay'          => '30',
         'item_style'                  => 'classic',
         'perpage'                     => 10,
+        'carousel_navigation_control_text_next' => __('Next', 'auxin-portfolio'),
+        'carousel_navigation_control_text_prev' => __('Previous', 'auxin-portfolio') , 
+        'preloadable'                 => false,
+        'preload_preview'             => true,
+        'preload_bgcolor'             => '',
+        
         'show_title'                  => 1,
         'show_info'                   => 1,
         'image_aspect_ratio'          => 0.75,
@@ -63,7 +69,11 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
         'base'                        => 'aux_recent_portfolios_grid_carousel',
         'base_class'                  => 'aux-widget-recent-portfolios-carousel'
     );
-
+    
+    if ( !isset( $atts['carousel_space' ] ) && isset( $atts['space'] ) ) {
+        $atts['carousel_space'] = $atts['space'];
+    }
+    
     $result = auxin_get_widget_scafold( $atts, $default_atts, $shortcode_content );
     extract( $result['parsed_atts'] );
 
@@ -71,7 +81,7 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
     $exclude_without_media = auxin_is_true( $exclude_without_media );
     $display_like          = auxin_is_true( $display_like );
     $deeplink              = auxin_is_true( $deeplink );
-    $show_title            = auxin_is_true( $show_title );
+    $display_title         = auxin_is_true( $show_title );
     $show_info             = auxin_is_true( $show_info );
 
     ob_start();
@@ -125,7 +135,7 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
     $items_classes      = '';
     $column_class       = '';
     $phone_break_point  = 767;
-    $tablet_break_point = 992;
+    $tablet_break_point = 1025;
 
     // widget header ------------------------------
     echo $result['widget_header'];
@@ -197,7 +207,7 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
     $carousel_attrs .= ' data-wrap-controls="true"';
     $carousel_attrs .= ' data-bullets="' . ('bullets' == $carousel_navigation_control ? 'true' : 'false') . '"';
     $carousel_attrs .= ' data-bullet-class="aux-bullets aux-small aux-mask"';
-    $carousel_attrs .= ' data-arrows="' . ('arrows' == $carousel_navigation_control ? 'true' : 'false') . '"';
+    $carousel_attrs .= ' data-arrows="' . ( in_array( $carousel_navigation_control, array( 'arrows', 'text' ) ) ? 'true' : 'false') . '"';
     $carousel_attrs .= ' data-same-height="true"';
 
     if ( 'inherit' != $tablet_cnum || 'inherit' != $phone_cnum ) {
@@ -216,7 +226,7 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
             $wp_query->the_post();
             $post         = $wp_query->post;
             $column_class = 'aux-mc-item';
-             $item_inner_classes = '';
+            $item_inner_classes = '';
 
             $post_vars = auxin_get_post_type_media_args(
                 $post,
@@ -229,7 +239,9 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
                     'image_from_content' => ! $exclude_without_media, // whether to try to get image from content or not
                     'add_image_hw'       => false, // whether add width and height attr or not
                     'no_gallery'         => true,
-                    'preloadable'        => true,
+                    'preloadable'        => $preloadable,
+                    'preload_preview'    => $preload_preview,
+                    'preload_bgcolor'    => $preload_bgcolor,
                     'image_sizes'        => 'auto',
                     'srcset_sizes'       => 'auto'
                 ),
@@ -251,7 +263,16 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
             echo    '</div>';
 
         }
-        if ( 'bullets' != $carousel_navigation_control ) {
+        if ( 'text' === $carousel_navigation_control ) { ?>
+            <div class="aux-carousel-controls">
+                <div class="aux-next-arrow">
+                    <span class="aux-text-arrow"> <?php echo esc_html( $carousel_navigation_control_text_next ) ;?> </span>
+                </div>
+                <div class="aux-prev-arrow">
+                    <span class="aux-text-arrow"> <?php echo esc_html( $carousel_navigation_control_text_prev ) ;?> </span>
+                </div>
+            </div> <?php
+        } else if ( 'arrows' === $carousel_navigation_control ) {
             if ( 'boxed' === $carousel_nav_control_skin ) :?>
                 <div class="aux-carousel-controls">
                     <div class="aux-next-arrow aux-arrow-nav aux-outline aux-hover-fill">
@@ -275,7 +296,7 @@ function auxin_widget_recent_portfolios_grid_carousel_callback( $atts, $shortcod
                 </div>
             <?php  endif;
         }
-
+        
         echo '</div></div>';
 
     } // End if have_posts

@@ -12,42 +12,50 @@ $template_type = strstr( $portfolio_taxonomy_template, '-', true );
 
 // posts perpage
 $per_page         = get_option( 'posts_per_page' );
-
+$portfolio_per_page = auxin_get_option( 'portfolio_archive_items_perpage', 12 );
 
 // if template type is masonry
 if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
-    global $query_string;
-    
-    $query_string = explode( '=', $query_string );
 
-     $args = array(
-        'posts_per_page'              => -1,
-        'paged'                       => '',
+    $queried_object = get_queried_object();
+    $args = array(
+        'posts_per_page'              => $portfolio_per_page,
+        'paged'                       => $paged,
         'order_by'                    => 'menu_order date',
         'order'                       => 'desc',
         'display_like'                => auxin_get_option( 'show_portfolio_taxonomy_like_button' ),
         'deeplink'                    => false,
         'item_style'                  => auxin_get_option( 'portfolio_taxonomy_grid_item_type' ),
-        'paginate'                    => false,
-        'perpage'                     => false,
+        'paginate'                    => 1,
+        'perpage'                     => $portfolio_per_page,
         'show_filters'                => false,
         'show_title'                  => true,
         'show_info'                   => true,
-        'filter_by'                   => $query_string[0],
-        'terms'                       => $query_string[1],
+        'filter_by'                   => $queried_object->taxonomy,
+        'term'                        => '',
         'image_aspect_ratio'          => auxin_get_option( 'portfolio_taxonomy_image_aspect_ratio'),
         'space'                       => auxin_get_option( 'portfolio_taxonomy_grid_space') ,
         'desktop_cnum'                => auxin_get_option( 'portfolio_taxonomy_column_number' ),
         'tablet_cnum'                 => auxin_get_option( 'portfolio_taxonomy_column_number_tablet' ),
         'phone_cnum'                  => auxin_get_option( 'portfolio_taxonomy_column_number_mobile' ),
         'layout'                      => $template_type,
-        'tag'                         => '',
         'extra_classes'               => '',
         'custom_el_id'                => '',
         'reset_query'                 => false,
         'use_wp_query'                => true, // true to use the global wp_query, false to use internal custom query
-        'base_class'                  => 'aux-widget-recent-portfolios'
+        'base_class'                  => 'aux-widget-recent-portfolios',
+        'called_from'                 => 'taxonomy',
+        'num'                         => $portfolio_per_page,
+        'override_global_query'       => true
     );
+
+    if ( $queried_object->taxonomy == 'portfolio-cat' ) {
+        $args['cat'] = $queried_object->term_id;
+    } elseif ( $queried_object->taxonomy == 'portfolio-tag' ) {
+        $args['tag'] = $queried_object->term_id;
+    } elseif ( $queried_object->taxonomy == 'portfolio-filter' ) {
+        $args['filter'] = $queried_object->term_id;
+    }
 
     if( 'masonry' == $template_type ){
         unset( $args['image_aspect_ratio'] );

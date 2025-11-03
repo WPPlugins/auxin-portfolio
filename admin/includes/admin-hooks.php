@@ -17,3 +17,11 @@ function auxpfo_after_plugin_update(){
     }
 }
 add_action( "admin_init", "auxpfo_after_plugin_update");
+
+
+/**
+ * Set the uncategorized category for newest portfolios
+ * 
+ * @return void
+ */
+add_action( 'save_post_portfolio' , 'auxin_set_uncategorized_term' , 10, 2 );

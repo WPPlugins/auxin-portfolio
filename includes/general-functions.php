@@ -4,9 +4,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
  */
 
 
@@ -45,8 +45,9 @@ if ( ! function_exists('auxpfo_get_portfolio_config') ) {
         $defaults = array(
             'request_from'    => 'archive',
             'content_width'   => '',
-            'preloadable'     => true,
+            'preloadable'     => false,
             'preload_preview' => false,
+            'preload_bgcolor' => '',
             'media_size'      => '', // large, medium, thumbnail
             'aspect_ratio'    => 1,
             'add_image_hw'    => true, // whether to add with and height attrs to image
@@ -174,8 +175,9 @@ if ( ! function_exists('auxpfo_get_portfolio_config') ) {
 
                 $size = array( 'width' => $media_size['width'], 'height' => $media_size['height'] );
             } else {
-                $size = auxin_wp_get_image_size( $media_size );
-                $size = array( 'width' => $size['width'], 'height' => $size['height'] );
+                if( $size = auxin_wp_get_image_size( $media_size ) ){
+                    $size = array( 'width' => $size['width'], 'height' => $size['height'] );
+                }
             }
         } else {
             $size = array( 'width' => $media_width, 'height' => $media_width * $aspect_ratio );
@@ -193,6 +195,7 @@ if ( ! function_exists('auxpfo_get_portfolio_config') ) {
                         'crop'            => $crop,
                         'preloadable'     => $preloadable,
                         'preload_preview' => $preload_preview,
+                        'preload_bgcolor' => $preload_bgcolor,
                         'add_hw'          => $add_image_hw,
                         'image_sizes'     => $image_sizes,
                         'srcset_sizes'    => $srcset_sizes,
@@ -210,7 +213,10 @@ if ( ! function_exists('auxpfo_get_portfolio_config') ) {
             $args['has_attach'] = ! auxin_get_post_meta( $post, '_no_feature_image_in_single', 0 );
 
             if( $args['has_attach'] ){
-                $args['the_media']  = get_the_post_thumbnail( $post->ID, 'large' );
+                if ( function_exists( 'auxin_maybe_create_image_size' ) ) {
+                    auxin_maybe_create_image_size( get_post_thumbnail_id( $post->ID ), $media_size );
+                }
+                $args['the_media']  = get_the_post_thumbnail( $post->ID, $media_size );
                 $args['has_attach'] = ! empty( $args['the_media'] );
             }
         }

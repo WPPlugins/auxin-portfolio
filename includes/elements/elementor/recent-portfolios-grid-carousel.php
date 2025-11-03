@@ -1,17 +1,10 @@
 <?php
 namespace Auxin\Plugin\Portfolio\Elementor\Elements;
 
-use Elementor\Plugin;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
-use Elementor\Post_CSS_File;
-use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
-use Elementor\Scheme_Color;
-use Elementor\Scheme_Typography;
-use Elementor\Utils;
-use Elementor\Control_Media;
-use Elementor\Group_Control_Border;
+use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Group_Control_Background;
 
 
@@ -55,6 +48,11 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
     public function get_title() {
         return __('Grid Carousel Portfolios', 'auxin-portfolio' );
     }
+
+    public function has_widget_inner_wrapper(): bool {
+        return true;
+    }
+
 
     /**
      * Get widget icon.
@@ -124,7 +122,7 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
      * @since 1.0.0
      * @access protected
      */
-    protected function _register_controls() {
+    protected function register_controls() {
 
         /*-------------------------------------------------------------------*/
         /*  Layout TAB
@@ -196,6 +194,45 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
         );
 
         $this->add_control(
+            'preloadable',
+            array(
+                'label'        => __('Preload image','auxin-portfolio' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'On', 'auxin-portfolio' ),
+                'label_off'    => __( 'Off', 'auxin-portfolio' ),
+                'return_value' => 'yes',
+                'default'      => 'no'
+            )
+        );
+
+        $this->add_control(
+            'preload_preview',
+            array(
+                'label'        => __('While loading image display','auxin-portfolio' ),
+                'label_block'  => true,
+                'type'         => Controls_Manager::SELECT,
+                'options'      => auxin_get_preloadable_previews(),
+                'return_value' => 'yes',
+                'default'      => 'yes',
+                'condition'    => array(
+                    'preloadable' => 'yes'
+                )
+            )
+        );
+
+        $this->add_control(
+            'preload_bgcolor',
+            array(
+                'label'     => __( 'Placeholder color while loading image', 'auxin-portfolio' ),
+                'type'      => Controls_Manager::COLOR,
+                'condition' => array(
+                    'preloadable'     => 'yes',
+                    'preload_preview' => array('simple-spinner', 'simple-spinner-light', 'simple-spinner-dark')
+                )
+            )
+        );
+
+        $this->add_control(
             'deeplink',
             array(
                 'label'        => __('Deeplink', 'auxin-portfolio' ),
@@ -242,7 +279,32 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
                 'options'     => array(
                     ''        => __('None', 'auxin-portfolio'),
                     'arrows'  => __('Arrows', 'auxin-portfolio'),
-                    'bullets' => __('Bullets', 'auxin-portfolio')
+                    'bullets' => __('Bullets', 'auxin-portfolio'),
+                    'text'    => __('Text', 'auxin-portfolio'),
+                )
+            )
+        );
+
+        $this->add_control(
+            'carousel_navigation_control_text_next',
+            array(
+                'label'       => __('Next Button', 'auxin-portfolio'),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __('Next', 'auxin-portfolio') ,
+                'condition'   => array(
+                    'carousel_navigation_control' => 'text'
+                )
+            )
+        );
+
+        $this->add_control(
+            'carousel_navigation_control_text_prev',
+            array(
+                'label'       => __('Previous Button', 'auxin-portfolio'),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __('Prev', 'auxin-portfolio'),
+                'condition'   => array(
+                    'carousel_navigation_control' => 'text'
                 )
             )
         );
@@ -518,7 +580,7 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
             'space',
             array(
                 'label'       => __('Space', 'auxin-portfolio' ),
-                'description' => __('Specifies space between items in pixels.', 'auxin-portfolio' ),
+                'description' => __('Specifies horizontal space between items (pixel).', 'auxin-portfolio' ),
                 'label_block' => true,
                 'type'        => Controls_Manager::NUMBER,
                 'default'     => '30',
@@ -534,10 +596,26 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
                 'type'        => Controls_Manager::SELECT,
                 'default'     => '0.75',
                 'options'     => array(
-                    '0.75' => __('Horizontal 4:3' , 'auxin-portfolio'),
-                    '0.56' => __('Horizontal 16:9', 'auxin-portfolio'),
-                    '1.00' => __('Square 1:1'     , 'auxin-portfolio'),
-                    '1.33' => __('Vertical 3:4'   , 'auxin-portfolio')
+                    '0.75'   => __('Horizontal 4:3'     , 'auxin-portfolio'),
+                    '0.56'   => __('Horizontal 16:9',   'auxin-portfolio'),
+                    '1.00'   => __('Square     1:1'     , 'auxin-portfolio'),
+                    '1.33'   => __('Vertical   3:4'     , 'auxin-portfolio'),
+                    'custom' => __('Custom'    ,        'auxin-portfolio'),
+                )
+            )
+        );
+
+        $this->add_control(
+            'image_aspect_ratio_custom',
+            array(
+                'label'       => __('Custom image aspect ratio', 'auxin-portfolio' ),
+                'label_block' => true,
+                'type'        => Controls_Manager::NUMBER,
+                'default'     => 1,
+                'min'         => 0,
+                'step'        => 0.5,
+                'condition'  => array(
+                    'image_aspect_ratio' => 'custom'
                 )
             )
         );
@@ -673,7 +751,9 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name' => 'title_typography',
-                'scheme' => Scheme_Typography::TYPOGRAPHY_1,
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
                 'selector' => '{{WRAPPER}} .entry-header .entry-title a'
             )
         );
@@ -759,7 +839,9 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name'      => 'info_typography',
-                'scheme'    => Scheme_Typography::TYPOGRAPHY_1,
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
                 'selector'  => '{{WRAPPER}} .entry-tax'
             )
         );
@@ -797,6 +879,77 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
         );
 
         $this->end_controls_section();
+
+        /*  Image Section
+        /*-------------------------------------*/
+
+        $this->start_controls_section(
+            'carousel_style_section',
+            array(
+                'label'     => __( 'Carousel', 'auxin-portfolio' ),
+                'tab'       => Controls_Manager::TAB_STYLE,
+                'condition'    => array(
+                    'carousel_navigation_control' => 'text'
+                )
+            )
+        );
+
+        $this->start_controls_tabs( 'carousel_colors' );
+
+        $this->start_controls_tab(
+            'carousel_color_normal',
+            array(
+                'label' => __( 'Normal' , 'auxin-portfolio' )
+            )
+        );
+
+        $this->add_control(
+            'carousel_color',
+            array(
+                'label' => __( 'Color', 'auxin-portfolio' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => array(
+                    '{{WRAPPER}} .aux-mc-arrows .aux-text-arrow' => 'color: {{VALUE}};',
+                )
+            )
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'carousel_color_hover',
+            array(
+                'label' => __( 'Hover' , 'auxin-portfolio' )
+            )
+        );
+
+        $this->add_control(
+            'carousel_hover_color',
+            array(
+                'label' => __( 'Color', 'auxin-portfolio' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => array(
+                    '{{WRAPPER}} .aux-mc-arrows .aux-text-arrow:hover' => 'color:{{VALUE}};',
+                )
+            )
+        );
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            array(
+                'name' => 'carousel_typography',
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
+                'selector' => '{{WRAPPER}} .aux-mc-arrows .aux-text-arrow'
+            )
+        );
+
+        $this->end_controls_section();
     }
 
     /**
@@ -819,16 +972,21 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
             'show_title'                  => $settings['show_title'],
             'display_like'                => $settings['display_like'],
             'show_info'                   => $settings['show_info'],
+            'preloadable'                 => $settings['preloadable'],
+            'preload_preview'             => $settings['preload_preview'],
+            'preload_bgcolor'             => $settings['preload_bgcolor'],
             'deeplink'                    => $settings['deeplink'],
             'deeplink_slug'               => $settings['deeplink_slug'],
 
             // Carousel section
-            'carousel_navigation'         => $settings['carousel_navigation'],
-            'button_style'                => $settings['button_style'],
-            'carousel_navigation_control' => $settings['carousel_navigation_control'],
-            'carousel_loop'               => $settings['carousel_loop'],
-            'carousel_autoplay'           => $settings['carousel_autoplay'],
-            'carousel_autoplay_delay'     => $settings['carousel_autoplay_delay'],
+            'carousel_navigation'                   => $settings['carousel_navigation'],
+            'button_style'                          => $settings['button_style'],
+            'carousel_navigation_control'           => $settings['carousel_navigation_control'],
+            'carousel_loop'                         => $settings['carousel_loop'],
+            'carousel_autoplay'                     => $settings['carousel_autoplay'],
+            'carousel_autoplay_delay'               => $settings['carousel_autoplay_delay'],
+            'carousel_navigation_control_text_next' => $settings['carousel_navigation_control_text_next'],
+            'carousel_navigation_control_text_prev' => $settings['carousel_navigation_control_text_prev'],
 
             'reveal_transition_duration'  => auxin_get_control_size( $settings['reveal_transition_duration'] ),
             'reveal_between_delay'        => auxin_get_control_size( $settings['reveal_between_delay'] ),
@@ -846,7 +1004,7 @@ class Recent_Portfolios_Grid_Carousel extends Widget_Base {
             'order'                       => $settings['order'],
             'exclude_without_media'       => $settings['exclude_without_media'],
 
-            'image_aspect_ratio'          => $settings['image_aspect_ratio'],
+            'image_aspect_ratio'          => $settings['image_aspect_ratio'] !== 'custom' ? $settings['image_aspect_ratio'] : $settings['image_aspect_ratio_custom'] ,
             'space'                       => auxin_get_control_size( $settings['space'] ),
             'item_style'                  => $settings['item_style'],
 

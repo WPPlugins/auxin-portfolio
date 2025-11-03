@@ -5,9 +5,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
  */
 
 function auxin_get_recent_portfolios_tiles_carousel_master_array( $master_array ) {
@@ -22,8 +22,6 @@ function auxin_get_recent_portfolios_tiles_carousel_master_array( $master_array 
         'weight'                        => 1,
         'is_widget'                     => false,
         'is_shortcode'                  => true,
-        'is_so'                         => true,
-        'is_vc'                         => true,
         'category'                      => THEME_NAME,
         'group'                         => '',
         'admin_enqueue_js'              => '',
@@ -417,6 +415,8 @@ add_filter( 'auxin_master_array_shortcodes', 'auxin_get_recent_portfolios_tiles_
  */
 function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortcode_content = null ){
 
+    global $aux_content_width;
+
     // Defining default attributes
     $default_atts = array(
         'title'                       => '', // header title
@@ -440,6 +440,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
         'button_style'                => 'pattern-1',
         'display_title'               => true,
         'show_info'                   => true,
+
         'extra_classes'               => '',
         'tax_args'                    => '',
         'extra_column_classes'        => '',
@@ -449,6 +450,8 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
         'universal_id'                => '',
         'reset_query'                 => true,
         'carousel_autoplay'           => false,
+        'carousel_autoplay_delay'     => '',
+        'carousel_navigation'         => 'peritem',
         'carousel_navigation_control' => 'arrows',
         'carousel_loop'               => 1,
         'use_wp_query'                => false, // true to use the global wp_query, false to use internal custom query
@@ -460,6 +463,14 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
 
     $result = auxin_get_widget_scafold( $atts, $default_atts, $shortcode_content );
     extract( $result['parsed_atts'] );
+
+    $acceptedTemplateFiles = apply_filters( 'auxin_recent_portfolios_tiles_accepted_template_files', [
+        'theme-parts/entry/post-tile'
+    ]);
+    
+    if ( ! in_array( $template_part_file, $acceptedTemplateFiles ) ) {
+        return;
+    }
 
     ob_start();
 
@@ -512,7 +523,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
     echo $result['widget_title'];
 
     $phone_break_point  = 767;
-    $tablet_break_point = 992;
+    $tablet_break_point = 1025;
 
     $show_comments      = true; // shows comments icon
     $post_counter       = 0;
@@ -558,15 +569,16 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
     $container_class    = 'aux-portfolio-columns master-carousel aux-no-js aux-mc-before-init aux-tile-' . esc_attr( $tile_skin ) . ' ';
     // genereate the master carousel attributes
     $carousel_attrs  =  'data-columns="1"';
+    $carousel_attrs .=  'data-speed="10"';
     $carousel_attrs .= ' data-autoplay="'. esc_attr( $carousel_autoplay ) .'"';
-    $carousel_attrs .= ' data-navigation="peritem"';
+    $carousel_attrs .= ' data-navigation="' . $carousel_navigation . '"';
     $carousel_attrs .= ' data-loop="' . esc_attr( $carousel_loop ) . '"';
     $carousel_attrs .= ' data-wrap-controls="true"';
     $carousel_attrs .= ' data-bullets="' . ('bullets' == $carousel_navigation_control ? 'true' : 'false') . '"';
     $carousel_attrs .= ' data-bullet-class="aux-bullets aux-small aux-mask"';
     $carousel_attrs .= ' data-arrows="' . ('arrows' == $carousel_navigation_control ? 'true' : 'false') . '"';
     $carousel_attrs .= ' data-same-height="false"';
-    $column_media_width = auxin_get_content_column_width( 4, 0, $content_width );
+    $carousel_attrs .= ' data-delay="' . $carousel_autoplay_delay .'"';
     $item_inner_classes = '';
     $have_posts = $wp_query->have_posts();
 
@@ -576,7 +588,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
         echo ! $skip_wrappers ? sprintf( '<div data-element-id="%s" class="%s" %s>', esc_attr( $universal_id ), esc_attr( $container_class ), $carousel_attrs ) : '';
 
         while ( $wp_query->have_posts() ) {
-            $item_pattern_info = auxin_get_tile_pattern( $tile_style_pattern, $post_counter, $column_media_width );
+            $item_pattern_info = auxin_get_tile_pattern( $tile_style_pattern, $post_counter, $aux_content_width );
 
             $post_counter++;
 
@@ -592,14 +604,15 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
             $post_vars = auxin_get_post_format_media(
                 $post,
                 array(
-                    'request_from'          => 'archive',
-                    'media_width'           => $phone_break_point,
-                    'media_size'            => 'large',
-                    'upscale_image'         => true,
-                    'image_from_content'    => ! $exclude_without_media,
-                    'ignore_formats'        => array( '*' ),
-                    'image_sizes'           => $item_pattern_info['image_sizes'],
-                    'srcset_sizes'          => $item_pattern_info['srcset_sizes']
+                    'request_from'       => 'archive',
+                    'media_width'        => $phone_break_point,
+                    'media_size'         => $item_pattern_info['size'],
+                    'upscale_image'      => true,
+                    'image_from_content' => ! $exclude_without_media,
+                    'ignore_formats'     => array( '*' ),
+                    'preloadable'        => false,
+                    'image_sizes'        => 'auto',
+                    'srcset_sizes'       => 'auto'
                 )
             );
             $item_classes = $item_pattern_info['classname'];
@@ -610,15 +623,15 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
 
             $the_format = get_post_format( $post );?>
 
-            <div class="aux-iso-item <?php echo $item_classes ;?>">
+            <div class="aux-iso-item <?php echo esc_attr( $item_classes ) ;?>">
             <?php
             include auxin_get_template_file( 'theme-parts/entry/portfolio', $tamplate_file, AUXPFO()->template_path() );?>
 
             </div><?php
 
             if ( ( $post_counter   %  $num ) == 0 ){
-            $post_counter = 0;
-            echo '</div>';
+                $post_counter = 0;
+                echo '</div>';
             }
 
         }
@@ -661,6 +674,7 @@ function auxin_widget_recent_portfolios_tiles_carousel_callback( $atts, $shortco
         } else {
             // Get post counter in the query
             echo '<span class="aux-post-count hidden">'.$wp_query->post_count.'</span>';
+            echo '<span class="aux-all-posts-count hidden">'.$wp_query->found_posts.'</span>';
         }
     }
 

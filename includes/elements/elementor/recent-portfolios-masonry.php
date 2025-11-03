@@ -1,16 +1,10 @@
 <?php
 namespace Auxin\Plugin\Portfolio\Elementor\Elements;
 
-use Elementor\Plugin;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
-use Elementor\Post_CSS_File;
-use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
-use Elementor\Scheme_Color;
-use Elementor\Scheme_Typography;
-use Elementor\Utils;
-use Elementor\Control_Media;
+use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Background;
 
@@ -54,6 +48,11 @@ class Recent_Portfolios_Masonry extends Widget_Base {
     public function get_title() {
         return __('Masonry Portfolios', 'auxin-portfolio' );
     }
+
+    public function has_widget_inner_wrapper(): bool {
+        return true;
+    }
+
 
     /**
      * Get widget icon.
@@ -104,7 +103,7 @@ class Recent_Portfolios_Masonry extends Widget_Base {
         );
 
         // Then create a list
-        $list  = array( ' ' => __('All Categories', 'auxin-portfolio' ) ) ;
+        $list  = array();
 
         if ( ! is_wp_error( $terms ) && is_array( $terms ) ){
             foreach ( $terms as $key => $value ) {
@@ -123,7 +122,7 @@ class Recent_Portfolios_Masonry extends Widget_Base {
      * @since 1.0.0
      * @access protected
      */
-    protected function _register_controls() {
+    protected function register_controls() {
 
         /*-------------------------------------------------------------------*/
         /*  Layout TAB
@@ -216,6 +215,18 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             )
         );
 
+        $this->add_control(
+            'use_ajax',
+            array(
+                'label'        => __('Ajax Compatibility', 'auxin-portfolio' ),
+                'description'  => __('Using the Ajax feature Makes the performance better', 'auxin-portfolio' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'label_on'     => __( 'On', 'auxin-portfolio' ),
+                'label_off'    => __( 'Off', 'auxin-portfolio' ),
+                'default'      => 'no'
+            )
+        );
+
         $this->end_controls_section();
 
         /*-------------------------------------------------------------------*/
@@ -236,11 +247,11 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             'cat',
             array(
                 'label'       => __('Categories', 'auxin-portfolio'),
-                'description' => __('Specifies a category that you want to show posts from it.', 'auxin-portfolio' ),
+                'description' => __('Specifies a category that you want to show posts from it. In order to choose the all categories leave the field empty', 'auxin-portfolio' ),
                 'type'        => Controls_Manager::SELECT2,
                 'multiple'    => true,
                 'options'     => $this->get_terms(),
-                'default'     => array( ' ' ),
+                'default'     => array(),
             )
         );
 
@@ -396,15 +407,15 @@ class Recent_Portfolios_Masonry extends Widget_Base {
                 'options'     => array(
                     'aux-left' => array(
                         'title' => __( 'Left', 'auxin-portfolio' ),
-                        'icon'  => 'fa fa-align-left',
+                        'icon'  => 'eicon-text-align-left',
                     ),
                     'aux-center' => array(
                         'title' => __( 'Center', 'auxin-portfolio' ),
-                        'icon'  => 'fa fa-align-center',
+                        'icon'  => 'eicon-text-align-center',
                     ),
                     'aux-right' => array(
                         'title' => __( 'Right', 'auxin-portfolio' ),
-                        'icon'  => 'fa fa-align-right',
+                        'icon'  => 'eicon-text-align-right',
                     )
                 ),
                 'devices'      => array('desktop'),
@@ -637,7 +648,7 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             'space',
             array(
                 'label'       => __('Space', 'auxin-portfolio' ),
-                'description' => __('Specifies space between items in pixels.', 'auxin-portfolio' ),
+                'description' => __('Specifies horizontal space between items (pixel).', 'auxin-portfolio' ),
                 'label_block' => true,
                 'type'        => Controls_Manager::NUMBER,
                 'default'     => '30',
@@ -802,7 +813,9 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name' => 'title_typography',
-                'scheme' => Scheme_Typography::TYPOGRAPHY_1,
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
                 'selector' => '{{WRAPPER}} .entry-header .entry-title a',
                 'condition' => array(
                     'display_title' => 'yes'
@@ -913,7 +926,9 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name'      => 'info_typography',
-                'scheme'    => Scheme_Typography::TYPOGRAPHY_1,
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
                 'selector'  => '{{WRAPPER}} .entry-tax',
                 'condition' => array(
                     'show_info' => 'yes'
@@ -1038,6 +1053,7 @@ class Recent_Portfolios_Masonry extends Widget_Base {
             'display_like'               => $settings['display_like'],
             'deeplink'                   => $settings['deeplink'],
             'deeplink_slug'              => $settings['deeplink_slug'],
+            'use_ajax'                   => $settings['use_ajax'],
             'show_filters'               => $settings['show_filters'],
             'filter_by'                  => $settings['filter_by'],
             'filter_style'               => $settings['filter_style'],

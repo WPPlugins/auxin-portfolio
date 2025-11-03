@@ -5,9 +5,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
 */
 
 // no direct access allowed
@@ -83,8 +83,9 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
             'menu_position'         => 30,
             'show_in_nav_menus'     => true,
             'menu_icon'             => 'dashicons-art',
-            'supports'              => array( 'title','editor','thumbnail','excerpt','page-attributes', 'revisions' ),
-            'has_archive'           => $archive_slug
+            'supports'              => array( 'title','editor','thumbnail','excerpt','page-attributes', 'revisions', 'custom-fields' ),
+            'has_archive'           => $archive_slug,
+            'show_in_rest'          => true
         );
 
         return register_post_type( $this->post_type, apply_filters( "auxin_register_post_type_args_{$this->post_type}", $args ) );
@@ -118,6 +119,7 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
             apply_filters( "auxin_taxonomy_post_types_for_{$tax_cat_name}" , array( $this->post_type ) ),
             apply_filters( "auxin_taxonomy_args_{$tax_cat_name}"       , array(
                 'hierarchical'          => true,
+                'tax_position'          => true,
                 'label'                 => __( 'Portfolio Categories', 'auxin-portfolio' ),
                 'labels'                => $cat_labels,
                 'show_ui'               => true,
@@ -132,7 +134,8 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
                 'rewrite'       => array(
                     'slug'          => get_theme_mod( $this->prefix.'permalink_'. $this->post_type. '_' .str_replace('-', '_', $tax_cat_name ) .'_structure', $tax_cat_name ),
                     'hierarchical'  => false
-                )
+                ),
+                'show_in_rest'          => true
             ) )
         );
 
@@ -180,7 +183,8 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
                 'rewrite'       => array(
                     'slug'          => get_theme_mod( $this->prefix.'permalink_'. $this->post_type. '_' .str_replace('-', '_', $tax_tag_name ).'_structure', $tax_tag_name ),
                     'hierarchical'  => false
-                )
+                ),
+                'show_in_rest'          => true
             ) )
         );
 
@@ -225,7 +229,8 @@ class Auxpfo_Post_Type_Portfolio extends Auxin_Post_Type_Base {
                     'delete_terms'      => "delete_{$this->post_type}_terms",
                     'assign_terms'      => "assign_{$this->post_type}_terms",
                 ),
-                'rewrite'  => false
+                'rewrite'  => false,
+                'show_in_rest'          => true
             ) )
         );
 

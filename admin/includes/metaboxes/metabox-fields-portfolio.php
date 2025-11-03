@@ -5,9 +5,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
 */
 
 // no direct access allowed
@@ -24,11 +24,35 @@ function auxin_push_metabox_models_portfolio( $models ){
     locate_template( AUXIN_CON . 'admin/metaboxes/metabox-fields-general-title-setting.php'  , true, true );
     locate_template( AUXIN_CON . 'admin/metaboxes/metabox-fields-general-advanced.php'       , true, true );
     locate_template( AUXIN_CON . 'admin/metaboxes/metabox-fields-general-layout.php'         , true, true );
+    include_once( AUXELS_DIR . '/admin/includes/metaboxes/metabox-fields-general-header-template.php' );
+    include_once( AUXELS_DIR . '/admin/includes/metaboxes/metabox-fields-general-header-template-settings.php' );
+    include_once( AUXELS_DIR . '/admin/includes/metaboxes/metabox-fields-general-footer-template.php' );
+    include_once( AUXELS_DIR . '/admin/includes/metaboxes/metabox-fields-general-footer-template-settings.php' );
 
     include_once( 'metabox-fields-portfolio-metadata.php'     );
     include_once( 'metabox-fields-portfolio-related.php'      );
 
     // Attach general common metabox models to hub
+    $models[] = array(
+        'model'     => auxin_metabox_fields_header_templates(),
+        'priority'  => 10
+    );
+
+    $models[] = array(
+        'model'     => auxin_metabox_fields_header_templates_settings(),
+        'priority'  => 10
+    );
+
+    $models[] = array(
+        'model'     => auxin_metabox_fields_footer_templates(),
+        'priority'  => 10
+    );
+
+    $models[] = array(
+        'model'     => auxin_metabox_fields_footer_templates_settings(),
+        'priority'  => 10
+    );
+
     $models[] = array(
         'model'     => auxin_metabox_fields_general_layout(),
         'priority'  => 10

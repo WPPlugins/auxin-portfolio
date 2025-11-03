@@ -1,17 +1,10 @@
 <?php
 namespace Auxin\Plugin\Portfolio\Elementor\Elements;
 
-use Elementor\Plugin;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
-use Elementor\Post_CSS_File;
-use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
-use Elementor\Scheme_Color;
-use Elementor\Scheme_Typography;
-use Elementor\Utils;
-use Elementor\Control_Media;
-use Elementor\Group_Control_Border;
+use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -54,6 +47,11 @@ class Recent_Portfolios_Tile_Carousel_Carousel extends Widget_Base {
     public function get_title() {
         return __('Tiles Carousel Portfolios', 'auxin-portfolio' );
     }
+
+    public function has_widget_inner_wrapper(): bool {
+        return true; 
+    }
+
 
     /**
      * Get widget icon.
@@ -123,7 +121,7 @@ class Recent_Portfolios_Tile_Carousel_Carousel extends Widget_Base {
      * @since 1.0.0
      * @access protected
      */
-    protected function _register_controls() {
+    protected function register_controls() {
 
         /*-------------------------------------------------------------------*/
         /*  Layout TAB
@@ -319,7 +317,7 @@ class Recent_Portfolios_Tile_Carousel_Carousel extends Widget_Base {
                 'label_on'     => __( 'On', 'auxin-portfolio' ),
                 'label_off'    => __( 'Off', 'auxin-portfolio' ),
                 'return_value' => 'yes',
-                'default'      => 'no'
+                'default'      => ''
             )
         );
 
@@ -608,7 +606,9 @@ class Recent_Portfolios_Tile_Carousel_Carousel extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name' => 'title_typography',
-                'scheme' => Scheme_Typography::TYPOGRAPHY_1,
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
                 'selector' => '{{WRAPPER}} .entry-header .entry-title a',
                 'condition' => array(
                     'display_title' => 'yes'
@@ -719,7 +719,9 @@ class Recent_Portfolios_Tile_Carousel_Carousel extends Widget_Base {
             Group_Control_Typography::get_type(),
             array(
                 'name'      => 'info_typography',
-                'scheme'    => Scheme_Typography::TYPOGRAPHY_1,
+                'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				],
                 'selector'  => '{{WRAPPER}} .entry-tax',
                 'condition' => array(
                     'show_info' => 'yes'

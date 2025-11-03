@@ -20,6 +20,13 @@
       <key name="portfolio_taxonomy_sidebar_position"/>
       <key name="portfolio_metadata_launch_label"/>
       <key name="portfolio_metadata_list_1"/>
+      <key name="portfolio_single_next_nav_label"/>
+      <key name="portfolio_single_prev_nav_label"/>
+      <key name="portfolio_single_next_prev_nav_btn_link"/>
+      <key name="portfolio_single_all_related_items_btn_url"/>
+      <key name="portfolio_single_all_related_items_btn_label"/>
+      <key name="portfolio_archive_titlebar_title_context"/>
+      <key name="portfolio_archive_breadcrumb_label"/>
     </key>
   </admin-texts>
 </wpml-config>

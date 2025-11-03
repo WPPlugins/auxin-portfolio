@@ -10,12 +10,11 @@ $template_type = strstr( $template_type_id, '-', true );
 // posts perpage
 $per_page         = get_option( 'posts_per_page' );
 
-
 if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
 
     $args = array(
         'posts_per_page'              => -1,
-        'paged'                       => '',
+        'paged'                       => $paged,
         'order_by'                    => 'menu_order date',
         'order'                       => 'desc',
         'num'                         => auxin_get_option( 'portfolio_archive_items_perpage' ),
@@ -38,7 +37,11 @@ if( in_array( $template_type, array('grid', 'masonry', 'tiles') ) ){
         'custom_el_id'                => '',
         'reset_query'                 => false,
         'use_wp_query'                => true, // true to use the global wp_query, false to use internal custom query
-        'base_class'                  => 'aux-widget-recent-portfolios'
+        'base_class'                  => 'aux-widget-recent-portfolios',
+        'called_from'                 => 'archive',
+        'term'                        => '',
+        'filter_by'                   => '',
+        'cat'                         => '',
     );
 
     if( 'masonry' == $template_type ){

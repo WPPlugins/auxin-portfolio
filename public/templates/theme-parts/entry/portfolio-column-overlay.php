@@ -5,9 +5,10 @@
     // validate the boolean variables
     $show_title = auxin_is_true( $display_title );
     $show_info  = auxin_is_true( $show_info );
+    $display_read_more = ! empty( $display_read_more ) ? auxin_is_true( $display_read_more ) : false ;
 ?>
                         <article <?php post_class( 'aux-item-overlay' . ' ' . $hover_classes . '  ' . $item_inner_classes ); ?> >
-                                <div class="entry-media <?php echo $frame_effect_classes . ' ' . $item_inner_classes ?>">
+                                <div class="entry-media <?php echo esc_attr( $frame_effect_classes . ' ' . $item_inner_classes ); ?>">
                                     <?php echo $the_media; ?>
                                 </div>
 
@@ -35,7 +36,7 @@
 
                                     </div>
                                     <?php } ?>
-                                    <?php if( $show_title || $show_info ) { ?>
+                                    <?php if( $show_title || $show_info || $display_read_more ) { ?>
                                     <div class="entry-main">
 
                                     <?php if( $show_title ) { ?>
@@ -51,13 +52,22 @@
                                     <div class="entry-info aux-hover-move-up aux-delay-1x">
                                         <span class="entry-tax">
                                             <?php // the_category(' '); we can use this template tag, but customizable way is needed! ?>
-                                            <?php $tax_name = 'portfolio-cat';
-                                                if( $cat_terms = wp_get_post_terms( $post->ID, $tax_name ) ){
-                                                    foreach( $cat_terms as $term ){
-                                                        echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
-                                                    }
+                                            <?php 
+                                            $tax_name = 'portfolio-cat';
+                                            $cat_terms = wp_get_post_terms( $post->ID, $tax_name );
+                                            if( ! is_wp_error( $cat_terms ) ){
+                                                foreach( $cat_terms as $term ){
+                                                    echo '<a href="'. get_term_link( $term->slug, $tax_name ) .'" title="'.__("View all posts in ", 'auxin-portfolio'). $term->name .'" rel="category" >'. $term->name .'</a>';
                                                 }
+                                            }
                                             ?>
+                                        </span>
+                                    </div>
+                                    <?php } ?>
+                                    <?php if( $display_read_more ) { ?>
+                                    <div class="entry-read-more aux-hover-move-up aux-delay-1x">
+                                        <span class="aux-read-more">
+                                            <a href="<?php echo get_permalink( $post->ID );?>"><?php echo esc_html__( 'Read More', 'auxin-portfolio' );?></a>                                            
                                         </span>
                                     </div>
                                     <?php } ?>

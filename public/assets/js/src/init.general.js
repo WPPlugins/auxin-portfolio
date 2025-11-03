@@ -6,10 +6,10 @@
             e.preventDefault();
             var $this   = $(this),
                 $container = $this.parents('.aux-widget-recent-portfolios').find('.aux-ajax-view'),
-                $ajaxSpinner = $this.parents('.aux-widget-recent-portfolios').find('.aux-items-loading');
+                
                 data = {
                     action  : 'aux_recent_portfolio_filter_content',
-                    term    : $this.data('filter'),
+                    term    : $this.data('category-id'),
                     taxonomy: $container.data('taxonomy'),
                     num     : $container.data('num'),
                     order   : $container.data('order'),
@@ -17,22 +17,38 @@
                     n       : $container.data('n'),
                     args    : eval($container.data('element-id') + 'AjaxConfig')
                 };
+                
+                $container.AuxIsotope( 'removeAll' );
+                $container.AuxIsotope( 'showLoading' );
 
                 $.post( auxpfo.ajax_url, data, function(res){
 
                     if ( res ) {
 
-                        setTimeout(function() {
-                            $container.AuxIsotope( 'removeAll' );
-                            $newItems = $(res);
+                        var $data = $(res.data)
 
-                            $newItems.each( function( index, element ) {
+                        setTimeout(function() {
+
+                            $data.each( function( index, element ) {
                                 $item = $(element);
-                                $container.AuxIsotope( 'insert', $item );
+
+                                if ( $item.hasClass('aux-iso-item') ) {
+
+                                    $container.AuxIsotope( 'insert', $item );
+
+                                    $item.AuxTwoWayHover();
+
+                                    $item.photoSwipe({
+                                            target: '.aux-lightbox-btn',
+                                            bgOpacity: 0.97,
+                                            shareEl: true
+                                        }
+                                    );
+
+                                }
+
                             });
 
-                            $container.find('.aux-hover-twoway').AuxTwoWayHover(); 
-                            
                         }, 1000);
                     }
 

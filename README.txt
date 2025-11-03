@@ -3,11 +3,11 @@ Contributors: averta, averta_support
 Donate link: http://phlox.pro/go/?utm_medium=donate-phlox&ref=averta&utm_source=wporg-auxin-portfolio
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
-Tags: phlox, gallery, elementor, siteorigin, portfolio, averta, auxin, fullwidth, masonry, timeline, projects, showcase, minimal, wix, flat
-Requires PHP: 5.4
-Requires at least: 4.6
-Tested up to: 4.9.8
-Stable tag: 1.7.4
+Tags: phlox, gallery, elementor, portfolio, averta, auxin, fullwidth, masonry, timeline, projects, showcase, minimal, wix, flat
+Requires PHP: 5.6
+Requires at least: 4.7
+Tested up to: 6.8.2
+Stable tag: 2.3.12
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -24,7 +24,6 @@ This plugin adds plenty of premium portfolio functionalities to Phlox theme that
 
 = Features =
 * Elementor Page builder support (6 Exclusive Portfolio Elements)
-* Siteorigin Page builder support (6 Exclusive Portfolio Elements)
 * Portfolio in Grid Layout
 * Portfolio in Grid Layout With Filter Options
 * Portfolio in Masonry Layout
@@ -136,6 +135,57 @@ Bugs can be reported in our [support forums](http://support.averta.net/en/item/p
 
 == Changelog ==
 
+
+= Version 2.3.12 / (31.09.2025) =
+- [Improvement]: Compatibility with Elementor optimized dom deprecation applied.
+
+= Version 2.3.10 / (25.06.2025) =
+- [Improvement]: Layout improvement for portfolio grid element applied.
+
+= Version 2.3.9 / (06.03.2025) =
+- [Fix]: Compatibility for WordPress 6.7.2 applied.
+
+= Version 2.3.7 / (12.12.2024) =
+- [Fix]: Compatibility improvements for Elementor 3.25.0 applied.
+
+= Version 2.3.5 / (30.10.2024) =
+- [Fix]: Compatibility for WordPress 6.6.2 applied.
+- [Fix]: Minor security bugs fixed.
+
+= Version 2.3.3 / (10.07.2024) =
+- [Fix]: Compatibility for WordPress 6.5.5 applied.
+
+= Version 2.3.2 / (23.11.2023) =
+- [Fix]: Minor bugs fixed.
+
+= Version 2.2.7 / (24.04.2022) =
+- [Fix]: Deprecated notices of new version of Elementor fixed.
+
+= Version 2.2.0 / (28.06.2021) =
+- [Fix]: An issue with displaying sidebar on portfolio category page fixed.
+
+= Version 2.0.0 / (11.05.2020) =
+- [New]: New option for changing the character limit of last breadcrumb text added.
+- [New]: New meta options for single portfolio page about customizing header template added.
+- [Fix]: Minor bugs fixed.
+
+= Version 1.8.6 / (10.02.2020) =
+- [Fix]: Adding Gutenburg support for portfolio single pages.
+
+= Version 1.8.0 / (18.09.2019) =
+- [Fix]: Minor bugs fixed.
+
+= Version 1.7.11 / (14.3.2019) =
+- [Fix]: Minor bugs fixed.
+
+= Version 1.7.8 / (27.12.2018) =
+- [Improvement]: Improvement in Ajax options.
+- [Fix]: Minor bugs fixed.
+
+= Version 1.7.5 / (14.11.2018) =
+- [Fix]: Introducing new portfolio element and new filter options.
+- [Fix]: Minor bugs fixed.
+
 = Version 1.7.4 / (16.09.2018) =
 - [Fix]: Minor bugs fixed.
 
@@ -223,10 +273,3 @@ Bugs can be reported in our [support forums](http://support.averta.net/en/item/p
 
 = Version 0.8.0 / (28.2.2017) =
 - Initial release
-
-
-
-== Upgrade Notice ==
-
-= 1.6.9 =
-- [Fix]: Minor bugs fixed.

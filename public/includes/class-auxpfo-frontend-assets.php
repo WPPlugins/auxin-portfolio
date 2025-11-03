@@ -5,9 +5,9 @@
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
  */
 
 /**
@@ -21,7 +21,7 @@ class AUXPFO_Frontend_Assets {
 	 */
 	public function __construct() {
         add_action( 'wp_enqueue_scripts', array( $this, 'load_scripts' ) );
-        add_action( 'wp_enqueue_scripts', array( $this, 'load_styles' ) );
+        add_action( 'wp_enqueue_scripts', array( $this, 'load_styles' ), 16 );
         add_action( 'wp_enqueue_scripts', array( $this, 'localize_scripts' ) );
     }
 

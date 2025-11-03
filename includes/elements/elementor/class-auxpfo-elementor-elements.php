@@ -9,9 +9,9 @@ namespace Auxin\Plugin\Portfolio\Elementor;
  * 
  * @package    Auxin
  * @license    LICENSE.txt
- * @author     
- * @link       http://averta.net/phlox/
- * @copyright  (c) 2010-2018 
+ * @author     averta
+ * @link       https://phlox.pro
+ * @copyright  (c) 2010-2025 averta
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -135,6 +135,12 @@ final class Elements {
         // Register controls, widgets, and categories
         add_action( 'auxin/core_elements/elementor/widgets_list', array( $this, 'register_widgets' ) );
 
+        // Register Elementor for portfolio post type
+        add_action( 'auxin_plugin_updated',  array( $this, 'aux_add_portfolio_support' ) );
+
+        // let Elementor pro override single portfolio template
+        add_filter( 'elementor/theme/need_override_location', array( $this, 'aux_elementor_pro_override_templates' ) );
+
         // Register Widget Styles
         // add_action( 'elementor/frontend/after_enqueue_styles'   , array( $this, 'widget_styles' ) );
 
@@ -143,6 +149,9 @@ final class Elements {
 
         // Register Admin Scripts
         // add_action( 'elementor/editor/before_enqueue_scripts'   , array( $this, 'editor_scripts' ) );
+
+        // Register dynamic tags
+        add_action( 'elementor/dynamic_tags/register', [ $this, 'register_tag' ] );
     }
 
     /**
@@ -153,33 +162,53 @@ final class Elements {
      * @access public
      */
     public function register_widgets( $widgets ) {
-
-        $widgets['410'] = array(
+        $widgets['310'] = array(
             'file'  => $this->dir_path . '/recent-portfolios-grid.php',
             'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Grid'
         );
 
-        $widgets['420'] = array(
+        $widgets['320'] = array(
             'file'  => $this->dir_path . '/recent-portfolios-masonry.php',
             'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Masonry'
         );
 
-        $widgets['430'] = array(
+        $widgets['330'] = array(
             'file'  => $this->dir_path . '/recent-portfolios-tile.php',
             'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Tile'
         );
 
-        $widgets['440'] = array(
+        $widgets['340'] = array(
             'file'  => $this->dir_path . '/recent-portfolios-tile-carousel.php',
             'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Tile_Carousel_Carousel'
         );
-        $widgets['450'] = array(
+        $widgets['350'] = array(
             'file'  => $this->dir_path . '/recent-portfolios-grid-carousel.php',
             'class' => __NAMESPACE__ . '\Elements\Recent_Portfolios_Grid_Carousel'
         );
 
         return $widgets;
     }
+
+    /**
+     * Register Post type
+     *
+     * Register Elementor for portfolio post type
+     *
+     * @access public
+     */
+    public function aux_add_portfolio_support() {
+        $post_types = get_option( 'elementor_cpt_support' );
+        
+        if( ! $post_types ) {
+            $post_types = [ 'page', 'post', 'portfolio' ]; 
+            update_option( 'elementor_cpt_support', $post_types ); 
+        } else if( ! in_array( 'portfolio', $post_types ) ) {
+            $post_types[] = 'portfolio'; //append to array
+            update_option( 'elementor_cpt_support', $post_types ); 
+        }
+         
+    }
+
 
     /**
      * Enqueue styles.
@@ -220,6 +249,50 @@ final class Elements {
         // Elementor Custom Style
     }
 
+    /**
+     * Override portfolio templates
+     *
+     * Let Elementor Pro override portfolio templates
+     *
+     * @access public
+     */
+    public function aux_elementor_pro_override_templates( $need_override_location ) {
+        
+        return ( ( ( is_single() && get_post_type() == 'portfolio' ) || is_post_type_archive( 'portfolio' ) ) || $need_override_location ) ;
+    }
+
+    /**
+	 * @param \Elementor\Core\DynamicTags\Manager $dynamic_tags
+	 */
+	public function register_tag( $dynamic_tags ) {
+
+        $tags = array(
+			'aux-portfolios-url' => array(
+                'file'  => AUXPFO_INC_DIR . '/elements/elementor/dynamic-tags/portfolios-url.php',
+				'class' => 'DynamicTags\Auxin_Portfolios_Url',
+				'group' => 'URL',
+				'title' => 'URL',
+			)
+        );
+
+        foreach ( $tags as $tags_type => $tags_info ) {
+            if( ! empty( $tags_info['file'] ) && ! empty( $tags_info['class'] ) ){
+				// In our Dynamic Tag we use a group named request-variables so we need
+				// To register that group as well before the tag
+				\Elementor\Plugin::instance()->dynamic_tags->register_group( $tags_info['group'] , [
+					'title' => $tags_info['title']
+				] );
+
+                include_once( $tags_info['file'] );
+                if( class_exists( $tags_info['class'] ) ){
+                    $class_name = $tags_info['class'];
+                } elseif( class_exists( __NAMESPACE__ . '\\' . $tags_info['class'] ) ){
+                    $class_name = __NAMESPACE__ . '\\' . $tags_info['class'];
+                }
+				$dynamic_tags->register( new $class_name() );
+            }
+        }
+	}
 }
 
 Elements::instance();
